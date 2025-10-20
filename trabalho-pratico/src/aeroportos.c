@@ -8,7 +8,7 @@ typedef enum airportTypes {
 	seaplane_base
 } AirportTypes;
 
-typedef struct airports {
+typedef struct airport {
 	char code[3]; // ABC, AZE
 	char* name;
 	char* city;
@@ -17,6 +17,6 @@ typedef struct airports {
 	float longitude;
 	char icao[3];
 	AirportTypes type;
-} Airports;
+} Airport;
 
 

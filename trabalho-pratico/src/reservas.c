@@ -2,7 +2,7 @@
 
 typedef struct reservation{
     char* reservationId;
-    char flightIds[2][7];
+    char* flightIds[7];
     int documentNumber[9];
     char* seat[3];
     int price;
@@ -12,28 +12,28 @@ typedef struct reservation{
 
 char* getReservationId(Reservation reservation){
     return reservation.reservationId;
-};
+}
 
-char* getFlightIds(Reservation reservation){
-    return reservation.flightIds;
-};
+char** getFlightIds(Reservation* reservation){
+    return reservation->flightIds;
+}
 
-char* getDocumentNumber(Reservation reservation){
-    return reservation.documentNumber;
-};
+int* getDocumentNumber(Reservation* reservation){
+    return reservation->documentNumber;
+}
 
-char* getSeat(Reservation reservation){
-    return reservation.seat;
-};
+char** getSeat(Reservation* reservation){
+    return reservation->seat;
+}
 
 int getPrice(Reservation reservation){
     return reservation.price;
-};
+}
 
 int getExtraLuggage(Reservation reservation){
     return reservation.extraLuggage;
-};
+}
 
 char* getQrCode(Reservation reservation){
     return reservation.qrCode;
-};
+}

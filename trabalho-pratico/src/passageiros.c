@@ -6,7 +6,7 @@ typedef enum gender {
 	O
 } Gender;
 
-typedef struct passengers {
+typedef struct passenger {
 	int documentNumber[9]; // len = 9
 	char* firstName;
 	char* lastName;
@@ -17,4 +17,4 @@ typedef struct passengers {
 	int phone;
 	char* address;
 	char* photo; // path
-} Passengers;
+} Passenger;

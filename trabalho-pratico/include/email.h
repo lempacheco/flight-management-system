@@ -1,6 +1,8 @@
 #ifndef EMAIL_H
 #define EMAIL_H
 
+#include <string.h>
+
 typedef struct email {
 	const char* value;
 } Email;

@@ -2,14 +2,14 @@
 #define RESERVAS_H
 
 
-typedef struct reservas Reservas;
+typedef struct reservation Reservation;
 
-char* getReservationId(Reservas);
-char* getFlightIds(Reservas);
-char* getDocumentNumber(Reservas);
-char* getSeat(Reservas);
-int getPrice(Reservas);
-int getExtraLuggage(Reservas);
-char* getQrCode(Reservas);
+char* getReservationId(Reservation);
+char** getFlightIds(Reservation*);
+int* getDocumentNumber(Reservation*);
+char** getSeat(Reservation*);
+int getPrice(Reservation);
+int getExtraLuggage(Reservation);
+char* getQrCode(Reservation);
 
 #endif

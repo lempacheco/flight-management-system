@@ -1,8 +1,7 @@
 #ifndef AEROPORTOS_H
 #define AEROPORTOS_H
 
-typedef struct aeroportos Aeroportos;
-
-
+typedef enum airportTypes AirportTypes;
+typedef struct airport Airport;
 
 #endif

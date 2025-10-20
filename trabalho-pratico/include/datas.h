@@ -1,22 +1,22 @@
-#ifndef DATE_H
-#define DATE_H
+#ifndef DATAS_H
+#define DATAS_H
 
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include "utils.h"
 
-typedef enum dateTimeType{
+typedef enum dateTimeTypes{
 	DATE, DATETIME, YEAR
-}DateTimeType;
+}DateTimeTypes;
 
 //date and time, in the format yyyy - mm - dd hh : mm.
 typedef struct datetime{
-	const char* value;
+	char* value;
 	DateTimeType type;
 }Datetime;
 
-int setDatetime(Datetime*, char*, char*, enum dateTimeType);
+int setDatetime(Datetime*, const char*, DateTimeTypes);
 int getDatetime(Datetime, char*);
 int getDate(Datetime, char*);
 int getTime(Datetime, char*);
