@@ -10,3 +10,30 @@ typedef struct reservation{
     char* qrCode;
 }Reservation;
 
+char* getReservationId(Reservation reservation){
+    return reservation.reservationId;
+};
+
+char* getFlightIds(Reservation reservation){
+    return reservation.flightIds;
+};
+
+char* getDocumentNumber(Reservation reservation){
+    return reservation.documentNumber;
+};
+
+char* getSeat(Reservation reservation){
+    return reservation.seat;
+};
+
+int getPrice(Reservation reservation){
+    return reservation.price;
+};
+
+int getExtraLuggage(Reservation reservation){
+    return reservation.extraLuggage;
+};
+
+char* getQrCode(Reservation reservation){
+    return reservation.qrCode;
+};
