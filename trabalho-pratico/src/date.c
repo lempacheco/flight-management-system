@@ -21,7 +21,7 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
 		
-		int year = getYear(value);
+		int year = string2Int(value, 4);
 		
 		int currentTime = time(NULL);
 		struct tm *t = localtime(&currentTime);
@@ -34,9 +34,9 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
 
-		int day = getDay(value);
-		int month = getMonth(value);
-		int year = getYear(value);
+		int day = string2Int(value[6], 2);
+		int month = getMonth(value[4], 2);
+		int year = getYear(value, 4);
 
 		if (day < 1 || day > 31) return 1;
 		if (month < 1 || month > 12) return 1;
@@ -54,11 +54,11 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
 
-		int day = getDay(value);
-		int month = getMonth(value);
-		int year = getYear(value);
-		int hour = getHour(value);
-		int minute = getMinute(value);
+		int day = string2Int(value[6], 2);
+		int month = string2Int(value[4], 2);
+		int year = string2Int(value, 4);
+		int hour = string2Int(value[8], 2);
+		int minute = string2Int(value[10], 2);
 
 		if (day < 1 || day > 31) return 1;
 		if (month < 1 || month > 12) return 1;
@@ -146,7 +146,7 @@ int getHour(Datetime datetime){
 	return string2Int(datetime.value[8], 2);
 }
 
-int getMinute(Datetime){
+int getMinute(Datetime datetime){
 	if (datetime.type != DATETIME) return NULL;
 	return string2Int(datetime.value[10], 2);
 }
