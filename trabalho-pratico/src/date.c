@@ -1,28 +1,18 @@
 #include "../include/date.h"
 
-//date and time, in the format yyyy - mm - dd hh : mm.
-typedef struct datetime{
-	const char* value;
-	DateTimeType type;
-}Datetime;
-
-typedef enum dateTimeType{
-	DATE, DATETIME, YEAR
-}DateTimeType;
-
 int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 	int len = strlen(value);
 
 	if (type == YEAR){
 		if(len != 4) return 1;
-		
+
 		int r=0;
-		for (int i=0; i<4 && r=0; i++)
+		for (int i=0; i<4 && r==0; i++)
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
-		
+
 		int year = string2Int(value, 4);
-		
+
 		int currentTime = time(NULL);
 		struct tm *t = localtime(&currentTime);
 		if (year > t->tm_year + 1900) return 1;
@@ -30,13 +20,13 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 		if(len != 8) return 1;
 
 		int r=0;
-		for (int i=0; i<8 && r=0; i++)
+		for (int i=0; i<8 && r==0; i++)
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
 
 		int day = string2Int(value[6], 2);
-		int month = getMonth(value[4], 2);
-		int year = getYear(value, 4);
+		int month = string2Int(value[4], 2);
+		int year = string2Int(value, 4);
 
 		if (day < 1 || day > 31) return 1;
 		if (month < 1 || month > 12) return 1;
@@ -50,7 +40,7 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 		if(len != 12) return 1;
 
 		int r=0;
-		for (int i=0; i<12 && r=0; i++)
+		for (int i=0; i<12 && r==0; i++)
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
 
@@ -75,14 +65,14 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 	}
 
 	datetime->value = malloc(sizeof(char)*len);
-	strcpy(datetime->value, date);
+	strcpy(datetime->value, value);
 	datetime->type = type;
 	return 0;
 }
 
 int getDatetime(Datetime datetime, char* r){
 	if (datetime.type != DATETIME) return 1;
-	
+
 	r = malloc(sizeof(char)*23);
 
 	strncpy(r, datetime.value, 4);
@@ -116,7 +106,7 @@ int getDate(Datetime datetime, char* r){
 
 int getTime(Datetime datetime, char* r){
 	if (datetime.type != DATETIME) return 1;
-	
+
 	r = malloc(sizeof(char)*8);
 
 	strncpy(r, datetime.value[8], 2);

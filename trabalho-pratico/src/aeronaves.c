@@ -4,7 +4,8 @@ typedef struct aircrafts {
 	char* identifier;
 	char* manufacturer;
 	char* model;
-	int year[4]; //struct data
+	Datetime year;
 	int capacity;
 	int range;
 } Aircrafts;
+
