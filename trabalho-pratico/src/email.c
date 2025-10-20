@@ -1,7 +1,28 @@
+#include "../include/email.h"
 
 typedef struct email {
-	char* username;
-	char* lstring;
-	char* rstring; //tem 2 ou 3 caracters
+	const char* value;
 } Email;
 
+char* getUsername (Email e, char* r) {
+	int i;
+	int len = strlen(e.value);
+
+	for (i=0; e.value[i] != '@'; i++);
+
+	strncpy(r, e.value, i);
+
+	return r;
+}
+
+char* getDomain (Email e, char* r){
+	int i;
+	int len = strlen(e.value);
+
+	for (i=0; e.value[i]!= '@'; i++);
+	int lenDomain = len - i;
+
+	strncpy(r, e.value, lenDomain);
+
+	return r;
+}

@@ -1,4 +1,6 @@
 #include "../include/passageiros.h"
+#include "../include/email.h"
+#include "../include/date.h"
 
 typedef enum gender {
 	M,
@@ -6,19 +8,15 @@ typedef enum gender {
 	O
 } Gender;
 
-typedef struct email {
-	char* email;
-} Email;
-
 typedef struct passengers {
-	int documentNumber[9];
+	int documentNumber[9]; // len = 9
 	char* firstName;
 	char* lastName;
-	Date dob;
+	Datetime dob;
 	char* nationality;
 	Gender gender;
 	Email email;
 	int phone;
 	char* address;
-	//photo;
+	char* photo; // path
 } Passengers;

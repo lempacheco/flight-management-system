@@ -15,14 +15,14 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 
 	if (type == YEAR){
 		if(len != 4) return 1;
-		
+
 		int r=0;
 		for (int i=0; i<4 && r=0; i++)
 			if (value[i] < '0' || value[i] > '9') r=1;
 		if (r==1) return 1;
-		
+
 		int year = getYear(value);
-		
+
 		int currentTime = time(NULL);
 		struct tm *t = localtime(&currentTime);
 		if (year > t->tm_year + 1900) return 1;
@@ -82,7 +82,7 @@ int setDateTime(Datetime* datetime, char* value, DateTimeType type){
 
 int getDatetime(Datetime datetime, char* r){
 	if (datetime.type != DATETIME) return 1;
-	
+
 	r = malloc(sizeof(char)*23);
 
 	strncpy(r, datetime.value, 4);
@@ -116,7 +116,7 @@ int getDate(Datetime datetime, char* r){
 
 int getTime(Datetime datetime, char* r){
 	if (datetime.type != DATETIME) return 1;
-	
+
 	r = malloc(sizeof(char)*8);
 
 	strncpy(r, datetime.value[8], 2);
