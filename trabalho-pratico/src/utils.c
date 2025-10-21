@@ -1,6 +1,6 @@
 #include "../include/utils.h"
 
-int string2Int(char* str, int N){
+int string2Int(const char* str, int N){
 	int i, j=0, p=1, r=0;
 	for (i=0; i<N; i++){
 		for (; j<i; j++){

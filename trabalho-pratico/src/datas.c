@@ -2,7 +2,7 @@
 
 typedef struct datetime{
 	const char* value;
-	DateTimeType type;
+	DateTimeTypes type;
 }Datetime;
 
 Datetime* newDateTime(int year, int month, int day, int hour, int minute, DateTimeTypes type){
@@ -74,7 +74,7 @@ int getYear(Datetime* datetime){
 }
 
 int getMonth(Datetime* datetime){
-	if (datetime.type == YEAR) return -1;
+	if (datetime->type == YEAR) return -1;
 	return string2Int(datetime->value+4, 2);
 }
 

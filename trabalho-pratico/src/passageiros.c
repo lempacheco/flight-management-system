@@ -10,7 +10,7 @@ typedef struct passenger {
 	int documentNumber[9]; // len = 9
 	char* firstName;
 	char* lastName;
-	Datetime dob;
+	Datetime* dob;
 	char* nationality;
 	Gender gender;
 	Email email;

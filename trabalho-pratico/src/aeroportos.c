@@ -1,13 +1,5 @@
 #include "../include/aeroportos.h"
 
-typedef enum airportTypes {
-	small_airport,
-	medium_airport,
-	large_airport,
-	heliport,
-	seaplane_base
-} AirportTypes;
-
 typedef struct airport {
 	char code[3]; // ABC, AZE
 	char* name;
