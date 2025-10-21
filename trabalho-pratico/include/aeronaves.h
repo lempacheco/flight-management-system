@@ -3,7 +3,7 @@
 
 #include "date.h"
 
-typedef struct aeronaves Aeronaves;
+typedef struct aircraft Aircraft;
 
 
 

@@ -1,12 +1,7 @@
 #include "../include/email.h"
 
-typedef struct email {
-	const char* value;
-} Email;
-
 char* getUsername (Email e, char* r) {
 	int i;
-	int len = strlen(e.value);
 
 	for (i=0; e.value[i] != '@'; i++);
 

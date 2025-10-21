@@ -4,7 +4,7 @@
 #include "email.h"
 #include "date.h"
 
-typedef struct passageiros Passageiros;
+typedef struct passenger Passenger;
 
 
 
