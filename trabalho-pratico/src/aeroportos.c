@@ -1,22 +1,52 @@
 #include "../include/aeroportos.h"
 
-typedef enum airportTypes {
-	small_airport,
-	medium_airport,
-	large_airport,
-	heliport,
-	seaplane_base
-} AirportTypes;
-
 typedef struct airport {
-	char code[3]; // ABC, AZE
-	char* name;
-	char* city;
-	char* country;
+	char code[4]; // ABC\0, AZE
+	const char* name;
+	const char* city;
+	const char* country;
 	float latitude;
 	float longitude;
-	char icao[3];
+	char icao[4];
 	AirportTypes type;
 } Airport;
 
+char* getCode(Airport* airport){
 
+	return airport->code;
+}
+
+const char* getName(Airport* airport){
+
+	return airport->name;
+}
+
+const char* getCity(Airport* airport){
+
+	return airport->city;
+}
+
+const char* getCountry(Airport* airport){
+
+	return airport->country;
+}
+
+float getLatitude(Airport* airport){
+
+	return airport->latitude;
+}
+
+float getLongitude(Airport* airport){
+	return airport->longitude;
+}
+
+char* getIcao(Airport* airport){
+
+	return airport->icao;
+}
+
+AirportTypes getAirportType(Airport* airport){
+	return airport->type;
+}
+
+/* int setAirport (Airport airport, ) */
