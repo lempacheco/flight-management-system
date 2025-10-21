@@ -1,139 +1,94 @@
 #include "../include/datas.h"
 
-int setDateTime(Datetime* datetime, char* value, DateTimeTypes type){
-	int len = strlen(value);
+typedef struct datetime{
+	const char* value;
+	DateTimeType type;
+}Datetime;
 
+Datetime* newDateTime(int year, int month, int day, int hour, int minute, DateTimeTypes type){
 	time_t currentTime = time(NULL);
 	struct tm *t = localtime(&currentTime);
+	
+	if (year > t->tm_year + 1900) return NULL;
+	
+	if (type != YEAR){
+		if (month < 1 || month > 12) return NULL;
+		if (day < 1 || day > 31) return NULL;
 
-	if (type == YEAR){
-		if(len != 4) return 1;
-
-		int r=0;
-		for (int i=0; i<4 && r==0; i++)
-			if (value[i] < '0' || value[i] > '9') r=1;
-		if (r==1) return 1;
-
-		int year = string2Int(value, 4);
-
-		if (year > t->tm_year + 1900) return 1;
-	}else if(type==DATE){
-		if(len != 8) return 1;
-
-		int r=0;
-		for (int i=0; i<8 && r==0; i++)
-			if (value[i] < '0' || value[i] > '9') r=1;
-		if (r==1) return 1;
-
-		int day = string2Int(value+6, 2);
-		int month = string2Int(value+4, 2);
-		int year = string2Int(value, 4);
-
-		if (day < 1 || day > 31) return 1;
-		if (month < 1 || month > 12) return 1;
-
-		if (year > t->tm_year + 1900) return 1;
-		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) return 1;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) return 1;
-	}else{
-		if(len != 12) return 1;
-
-		int r=0;
-		for (int i=0; i<12 && r==0; i++)
-			if (value[i] < '0' || value[i] > '9') r=1;
-		if (r==1) return 1;
-
-		int day = string2Int(value+6, 2);
-		int month = string2Int(value+4, 2);
-		int year = string2Int(value, 4);
-		int hour = string2Int(value+8, 2);
-		int minute = string2Int(value+10, 2);
-
-		if (day < 1 || day > 31) return 1;
-		if (month < 1 || month > 12) return 1;
-		if (hour < 0 || hour > 23) return 1;
-		if (minute < 0 || minute > 59) return 1;
-
-		if (year > t->tm_year + 1900) return 1;
-		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) return 1;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) return 1;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour > t->tm_hour) return 1;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour == t->tm_hour && minute > t->tm_min) return 1;
+		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) return NULL;
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) return NULL;
 	}
+	if (type==DATETIME){
+		if (hour < 0 || hour > 23) return NULL;
+		if (minute < 0 || minute > 59) return NULL;
 
-	datetime->value = malloc(sizeof(char)*len);
-	strcpy(datetime->value, value);
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour > t->tm_hour) return NULL;
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour == t->tm_hour && minute > t->tm_min) return NULL;
+	}
+	
+	Datetime* datetime = malloc(sizeof(struct datetime));
+	
+	int len;
+	if (type == YEAR) len = 5;
+	else if (type == DATE) len = 15;
+	else len = 23;
+
+	char* r = malloc(sizeof(char)*len);
+
+	strcpy(r, int2String(year, 4));
+	if (type != YEAR){
+		strcpy(r+4, " - ");
+		strcpy(r+7, int2String(month, 2));
+		strcpy(r+9, " - ");
+		strcpy(r+12, int2String(day, 2));
+	}
+	if (type == DATETIME){
+		strcpy(r+14, " ");
+		strcpy(r+15, int2String(hour, 2));
+		strcpy(r+17, " : ");
+		strcpy(r+20, int2String(minute, 2));
+	}
+	r[len-1] = '\0';
+
+	datetime->value = strdup(r);
+
 	datetime->type = type;
-	return 0;
+
+	return datetime;
 }
 
-int getDatetime(Datetime datetime, char* r){
-	if (datetime.type != DATETIME) return 1;
+const char* getDatetime(Datetime* datetime){
+	if (datetime->type != DATETIME) return NULL;
 
-	r = malloc(sizeof(char)*23);
-
-	strncpy(r, datetime.value, 4);
-	strcpy(r+4, " − ");
-	strncpy(r+7, datetime.value+4, 2);
-	strcpy(r+9, " − ");
-	strncpy(r+12, datetime.value+6, 2);
-	strcpy(r+14, " ");
-	strncpy(r+15, datetime.value+8, 2);
-	strcpy(r+17, " - ");
-	strncpy(r+19, datetime.value+10, 2);
-	strcpy(r+22, "\0");
-
-	return 0;
+	return datetime->value;
 }
 
-int getDate(Datetime datetime, char* r){
-	if (datetime.type == YEAR) return 1;
-
-	r = malloc(sizeof(char)*15);
-
-	strncpy(r, datetime.value, 4);
-	strcpy(r+4, " − ");
-	strncpy(r+7, datetime.value+4, 2);
-	strcpy(r+9, " − ");
-	strncpy(r+12, datetime.value+6, 2);
-	strcpy(r+14, "\0");
-
-	return 0;
+const char* getDate(Datetime* datetime){
+	if (datetime->type != DATE) return NULL;
+	
+	return datetime->value;
 }
 
-int getTime(Datetime datetime, char* r){
-	if (datetime.type != DATETIME) return 1;
-
-	r = malloc(sizeof(char)*8);
-
-	strncpy(r, datetime.value+8, 2);
-	strcpy(r+2, " : ");
-	strncpy(r+5, datetime.value+10, 2);
-	strcpy(r+7, "\0");
-
-	return 0;
+int getYear(Datetime* datetime){
+	return string2Int(datetime->value, 4);
 }
 
-int getYear(Datetime datetime){
-	return string2Int(datetime.value, 4);
-}
-
-int getMonth(Datetime datetime){
+int getMonth(Datetime* datetime){
 	if (datetime.type == YEAR) return -1;
-	return string2Int(datetime.value+4, 2);
+	return string2Int(datetime->value+4, 2);
 }
 
-int getDay(Datetime datetime){
-	if (datetime.type == YEAR) return -1;
-	return string2Int(datetime.value+6, 2);
+int getDay(Datetime* datetime){
+	if (datetime->type == YEAR) return -1;
+	return string2Int(datetime->value+6, 2);
 }
 
-int getHour(Datetime datetime){
-	if (datetime.type != DATETIME) return -1;
-	return string2Int(datetime.value+8, 2);
+int getHour(Datetime* datetime){
+	if (datetime->type != DATETIME) return -1;
+	return string2Int(datetime->value+8, 2);
 }
 
-int getMinute(Datetime datetime){
-	if (datetime.type != DATETIME) return -1;
-	return string2Int(datetime.value+10, 2);
+int getMinute(Datetime* datetime){
+	if (datetime->type != DATETIME) return -1;
+	return string2Int(datetime->value+10, 2);
 }

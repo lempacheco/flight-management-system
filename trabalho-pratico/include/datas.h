@@ -10,20 +10,15 @@ typedef enum dateTimeTypes{
 	DATE, DATETIME, YEAR
 }DateTimeTypes;
 
-//date and time, in the format yyyy - mm - dd hh : mm.
-typedef struct datetime{
-	char* value;
-	DateTimeType type;
-}Datetime;
+typedef struct datetime Datetime; //date and time, in the format yyyy - mm - dd hh : mm.
 
-int setDatetime(Datetime*, const char*, DateTimeTypes);
-int getDatetime(Datetime, char*);
-int getDate(Datetime, char*);
-int getTime(Datetime, char*);
-int getYear(Datetime);
-int getMonth(Datetime);
-int getDay(Datetime);
-int getHour(Datetime);
-int getMinute(Datetime);
+Datetime* newDatetime(int year, int, int day, int hour, int minute, DateTimeTypes type); //use -1 for fields you don't wish to use
+const char* getDatetime(Datetime datetime);
+const char* getDate(Datetime datetime);
+int getYear(Datetime datetime);
+int getMonth(Datetime datetime); //returns -1 if not set
+int getDay(Datetime datetime); //returns -1 if not set
+int getHour(Datetime datetime); //returns -1 if not set
+int getMinute(Datetime datetime); //returns -1 if not set
 
 #endif
