@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef enum airportTypes {
 	small_airport,
@@ -14,13 +15,31 @@ typedef enum airportTypes {
 
 typedef struct airport Airport;
 
-char* getCode(Airport* airport);
-const char* getName(Airport* airport);
-const char* getCity(Airport* airport);
-const char* getCountry(Airport* airport);
-float getLatitude(Airport* airport);
-float getLongitude(Airport* airport);
-char* getIcao(Airport* airport);
+Airport* initializeAirport();
+Airport* createAirport(char code[],
+					   char* name,
+					   char* country,
+					   float latitude,
+					   float longitude,
+					   char icao[],
+					   AirportTypes type);
+
+char* getAirportCode(Airport* airport);
+const char* getAirportName(Airport* airport);
+const char* getAirportCity(Airport* airport);
+const char* getAirportCountry(Airport* airport);
+float getAirportLatitude(Airport* airport);
+float getAirportLongitude(Airport* airport);
+char* getAirportIcao(Airport* airport);
 AirportTypes getAirportType(Airport* airport);
+
+void setAirportCode (Airport* airport, char newValue[]);
+void setAirportName (Airport* airport, const char* newValue);
+void setAirportCity (Airport* airport, const char* newValue);
+void setAirportCountry (Airport* airport, const char* newValue);
+void setAirportLatitude (Airport* airport, float newValue);
+void setAirportLongitude (Airport* airport, float newValue);
+void setAirportIcao (Airport* airport, char newValue[]);
+void setAirportType (Airport* airport, AirportTypes newValue);
 
 #endif
