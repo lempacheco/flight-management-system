@@ -2,7 +2,6 @@
 #define AERONAVES_H
 
 #include "datas.h"
-#include <string.h>
 
 typedef struct aircraft Aircraft;
 
