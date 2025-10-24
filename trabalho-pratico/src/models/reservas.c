@@ -1,4 +1,4 @@
-#include "../include/passageiros.h"
+#include "../../include/passageiros.h"
 
 typedef struct reservation{
     char* reservationId;

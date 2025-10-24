@@ -176,7 +176,7 @@ void destroyPassenger(Passenger* passenger){
 
 /* MAIN TESTES */
 
-int main(){
+/* int main(){
 
     Passenger* p = createPassenger(
         "777888999",
@@ -217,3 +217,4 @@ int main(){
     destroyPassenger(p);
     return 0;
 }
+ */
