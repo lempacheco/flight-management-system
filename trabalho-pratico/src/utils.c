@@ -14,7 +14,7 @@ int string2Int(const char* str, int N){
 
 char* int2String(int i, int N){
 	char* r = malloc(sizeof(char)*(N+1));
-	
+
 	int j;
 	for (j=0; i; j++){
 		r[j] = (i % 10) + '0';
@@ -24,3 +24,40 @@ char* int2String(int i, int N){
 
 	return r;
 }
+
+// separates string
+
+char *myStrsep(char **stringp, const char *delim){
+	if (*stringp == NULL) return NULL;
+
+	char* start = *stringp;
+	char* end = strpbrk(start, delim);
+
+	if (end!=NULL){
+		*end = '\0';
+		*stringp = end + 1;
+	}
+	else{
+		*stringp = NULL;
+	}
+
+	return start;
+}
+
+// separates lines and generates tokens
+
+int parseLine (char *line, char* tokens[], int nTokens, const char *delim){
+	int count = 0;
+
+	char* token = myStrsep(&line, delim);
+
+	while(token != NULL && count < nTokens) {
+		tokens[count] = token;
+		count++;
+
+		token = myStrsep(&line, delim);
+	}
+
+	return count;
+}
+

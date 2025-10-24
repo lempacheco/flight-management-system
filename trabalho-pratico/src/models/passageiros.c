@@ -1,4 +1,4 @@
-#include "../include/passageiros.h"
+#include "../../include/passageiros.h"
 
 
 typedef struct passenger {
@@ -144,7 +144,7 @@ void setPassengerEmail (Passenger* passenger, const char* newValue){
 
 void setPassengerPhone (Passenger* passenger, const char* newValue){
 
-	free(passenger->phone); 
+	free(passenger->phone);
 	passenger->phone = strdup(newValue);
 }
 
@@ -160,70 +160,60 @@ void setPassengerPhoto (Passenger* passenger, const char* newValue){
 	passenger->photo = strdup(newValue);
 }
 
-/*
+/* DESTROY */
+void destroyPassenger(Passenger* passenger){
 
-const char* getUsername (Email* e, char* r) {
-	int i;
+	free(passenger->firstName);
+	free(passenger->lastName);
+	free(passenger->nationality);
+	free(passenger->email);
+	free(passenger->phone);
+	free(passenger->address);
+	free(passenger->photo);
 
-	for (i=0; e.value[i] != '@'; i++);
-
-	strncpy(r, e.value, i);
-	r[i] = '\0';
-
-	return r;
+	free(passenger);
 }
 
-// ERROS
-const char* getDomain (Email* e, char* r){
-	int i;
-	int len = strlen(e.value);
+/* MAIN TESTES */
 
-	for (i=0; e.value[i]!= '@'; i++);
-	int lenDomain = len - i;
+int main(){
 
+    Passenger* p = createPassenger(
+        "777888999",
+        "ANA",
+        "ALMEIDA",
+        "244-08",
+        "PORTUGUESA",
+        F,
+        "ana@gmail.com",
+        "888999000",
+        "rua Alfredo",
+        "aaaaa"
+    );
 
-	strncpy(r, (e.value)+(i+1), lenDomain);
+    printf(
+        "DN: %s\n"
+        "First Name: %s\n"
+        "Last Name: %s\n"
+        "DOB: %s\n"
+        "Nat: %s\n"
+        "Genero: %d\n"
+        "Email: %s\n"
+        "Phone: %s\n"
+        "Address: %s\n"
+        "Photo: %s\n",
+        getPassengerDocNumber(p),
+        getPassengerFirstName(p),
+        getPassengerLastName(p),
+        getPassengerDob(p),
+        getPassengerNationality(p),
+        getPassengerGender(p),
+		getPassengerEmail(p),
+        getPassengerPhone(p),
+        getPassengerAddress(p),
+        getPassengerPhoto(p)
+    );
 
-	return r;
+    destroyPassenger(p);
+    return 0;
 }
-
-int setEmail (Email* e, char* newValue){
-	int i, j, k, r=0;
-	if (newValue == NULL ||  strchr(newValue, '@') == NULL) {
-		printf("Erro, email inválido");
-		return 1;
-	}
-	// check username
-	for (i=0; newValue[i]!= '@' && r!=1; i++){
-		if (newValue[i]<48 || newValue[i]>57 ||newValue[i]<97 || newValue>122){
-			printf("Erro, email inválido");
-			r=1;
-		}
-	}
-	// check <lstring>
-	for (j=i+1; newValue[j]!='.' && r!=1; j++){
-		if (newValue[i]<97 || newValue>122 || newValue[i] == NULL){
-			printf("Erro, email inválido");
-			r=1;
-		}
-	}
-	// check <rstring>
-	for(j=j+1, k=0; newValue[j]!=NULL && r!=1; j++, k++){
-		if (newValue[i]<97 || newValue>122){
-			printf("Erro, email inválido");
-			r=1;
-		}
-	}
-
-	if(1>=k>3) {
-		printf("Erro, email inválido");
-		return 1;
-	}
-
-	(e.value) = malloc(sizeof(char)*j);
-	strcpy(e.value, newValue);
-
-	return 0;
-}
-
- */

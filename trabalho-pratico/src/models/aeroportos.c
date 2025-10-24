@@ -1,4 +1,4 @@
-#include "../include/aeroportos.h"
+#include "../../include/aeroportos.h"
 
 typedef struct airport {
 	char code[4]; // IATA: 3 letter code + '\0'
@@ -26,6 +26,7 @@ Airport* initializeAirport(){
 
 Airport* createAirport(char code[],
 					   char* name,
+					   char* city,
 					   char* country,
 					   float latitude,
 					   float longitude,
@@ -36,6 +37,7 @@ Airport* createAirport(char code[],
 
 	setAirportCode(newAirport, code);
 	setAirportName(newAirport, name);
+	setAirportCity(newAirport, city);
 	setAirportCountry(newAirport, country);
 	setAirportLatitude(newAirport, latitude);
 	setAirportLongitude(newAirport, longitude);
@@ -132,47 +134,47 @@ void setAirportType (Airport* airport, AirportTypes newValue){
 	airport->type = newValue;
 }
 
-/* int validateCode (char code[]){
-	if (code == NULL) {
-		printf("Erro: code NULL");
-		return 1;
-	}
+/* DESTROY */
 
-	int i, r=0;
+void destroyAirport (Airport* airport){
 
-	for (i=0; r!=1 && code[i]!='\0'; i++){
-		if(code[i]>90 || code[i]<65) {
-			r=1;
-			printf("ERRO: code inválido");
-		}
-	}
+	free(airport->name);
+	free(airport->city);
+	free(airport->country);
 
-	return r;
-} */
-/*
-int validateLatitude (Airport* airport){
-	if (airport->latitude->deg > 90 || airport->longitude->deg < -90){
-		return 1;
-		printf("ERRO: latitude compreendida fora do intervalo");
-	}
-	if (airport->latitude->frac > 99999 || airport->latitude->frac < 0)
+	free(airport);
+}
 
-} */
 
-/* int validateIcao (Airport* airport){
-	if (airport->icao[0] == '\0') {
-		printf("Erro: icao NULL");
-		return 1;
-	}
+/* PARSER */
 
-	int i, r=0;
+/* MAIN TESTES */
 
-	for (i=0; r!=1 && airport->icao[i]!='\0'; i++){
-		if(airport->icao[i]>90 || airport->icao[i]<65) {
-			r=1;
-			printf("ERRO: icao inválido");
-		}
-	}
+int main(){
 
-	return r;
-} */
+	Airport* airport = createAirport("ABC", "Lisboa PT", "Lisboa", "Portugal", -90, 7.6666, "DEFG", small_airport);
+	char *code = getAirportCode(airport);
+	const char* name = getAirportName(airport);
+	const char* city = getAirportCity(airport);
+	const char* country = getAirportCountry(airport);
+	float latitude = getAirportLatitude(airport);
+	float longitude = getAirportLongitude(airport);
+	char *icao = getAirportIcao(airport);
+	AirportTypes type = getAirportType(airport);
+
+	printf("Code: %s\nName: %s\nCity: %s\nCountry: %s\nLatitude: %.8f\nLongitude: %.8f\nIcao: %s\nType: %d\n", code, name, city, country, latitude, longitude, icao, type);
+	printf("\n");
+
+	setAirportCode(airport, "DER");
+	setAirportName(airport, "OPO");
+	setAirportCity(airport, "PORTO");
+	setAirportCountry(airport, "PORTUGAL");
+	setAirportLatitude(airport, 6.7777);
+	setAirportType(airport, large_airport);
+
+	printf("Code: %s\nName: %s\nCity: %s\nCountry: %s\nLatitude: %.8f\nLongitude: %.8f\nIcao: %s\nType: %d\n", code, name, city, country, getAirportLatitude(airport), getAirportLongitude(airport), icao, getAirportType(airport));
+
+	destroyAirport(airport);
+
+	return 0;
+}

@@ -2,6 +2,7 @@
 #define PASSAGEIROS_H
 
 #include "datas.h"
+#include <stdio.h>
 
 typedef struct passenger Passenger;
 typedef enum gender {
@@ -48,5 +49,8 @@ void setPassengerEmail(Passenger* passenger, const char* newValue);
 void setPassengerPhone(Passenger* passenger, const char* newValue);
 void setPassengerAddress(Passenger* passenger, const char* newValue);
 void setPassengerPhoto(Passenger* passenger, const char* newValue);
+
+/* DESTROY */
+void destroyPassenger(Passenger* passenger);
 
 #endif
