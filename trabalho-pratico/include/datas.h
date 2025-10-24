@@ -12,13 +12,19 @@ typedef enum dateTimeTypes{
 
 typedef struct datetime Datetime; //date and time, in the format yyyy - mm - dd hh : mm.
 
-Datetime* newDatetime(int year, int, int day, int hour, int minute, DateTimeTypes type); //use -1 for fields you don't wish to use
-const char* getDatetime(Datetime* datetime);
-const char* getDate(Datetime* datetime);
-int getYear(Datetime* datetime);
-int getMonth(Datetime* datetime); //returns -1 if not set
-int getDay(Datetime* datetime); //returns -1 if not set
-int getHour(Datetime* datetime); //returns -1 if not set
-int getMinute(Datetime* datetime); //returns -1 if not set
+Datetime* newDatetime(char*, DateTimeTypes);
+int validateDatetimeValue(char*, DateTimeTypes);
+void setDatetimeValue(Datetime*, char*);
+char* getDatetimeValue(Datetime*);
+void setYear(Datetime*, int);
+int getYear(Datetime*);
+void setMonth(Datetime*, int);
+int getMonth(Datetime*); //returns -1 if not set
+void setDay(Datetime*, int);
+int getDay(Datetime*); //returns -1 if not set
+void setHour(Datetime*, int);
+int getHour(Datetime*); //returns -1 if not set
+void setMinute(Datetime*, int);
+int getMinute(Datetime*); //returns -1 if not set
 
 #endif
