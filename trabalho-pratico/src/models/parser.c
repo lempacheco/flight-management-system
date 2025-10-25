@@ -1,44 +1,51 @@
 #include "../../include/parser.h"
 
 // separates string
+#define SEPARATOR "\",\""
 
-char *myStrsep(char **stringp, char delim){
-	if (*stringp == NULL) return NULL;
+char* string_separator(char** line, const char* separator) {
+  if (*line == NULL) {
+    return NULL;
+  }
 
-	char* start = *stringp;
-	char* end = strchr(start, delim);
+  char* start = *line;
+  char* end = strstr(start, separator);
 
-	if (end!=NULL){
-		*end = '\0';
-		*stringp = end + 1;
-	}
-	else{
-		*stringp = NULL;
-	}
+  if (end != '\0') {
+    *end = '\0';
+    *line = end + strlen(separator);
+  } else {
+    *line = NULL;
+  }
 
-	return start;
+  return start;
 }
 
-// separates lines and generates tokens
+int parseLine(char* line, char* tokens[], int num_tokens) {
+    int token_count = 0;
 
-int parseLine (char *line, char* tokens[], int nTokens, char delim){
-	int count = 0;
+  // remove as aspas da ponta
+    int len = strlen(line);
+    if(len>0 && line[0]=='\"' && line[len-1] == '\"'){
+        line[len-1] = '\0';
+        line+=1;
+    }
 
-	char* token = myStrsep(&line, delim);
+    char* token = string_separator(&line, SEPARATOR);
 
-	while(token != NULL && count < nTokens) {
-		tokens[count] = token;
-		count++;
+    while (token != NULL && token_count < num_tokens) {
+        tokens[token_count] = token;
+        token_count++;
 
-		token = myStrsep(&line, delim);
-	}
+        token = string_separator(&line, SEPARATOR);
+    }
 
-	return count;
+    return token_count;
 }
 
-int parseFile(FILE* file, char delim, GHashTable* airportHT){
+int parseFile(FILE* file, GHashTable* airportHT){
 	char line[16384];
-	char* tokens[9];
+	char* tokens[8];
 
 	char* result;
 
@@ -49,16 +56,17 @@ int parseFile(FILE* file, char delim, GHashTable* airportHT){
 		if (result[strlen(result) - 1] == '\n') {
 		result[strlen(result) - 1] = '\0';
 		}
-		parseLine(line, tokens, 8, delim);
+		parseLine(line, tokens, 8);
 
-		constructAirport(tokens, airportHT);
+        constructAirport(tokens, airportHT);
 	}
+
 
 	return 0;
 }
 
 void addAirport(GHashTable* airportHT, Airport* airport){
-	char* id = strdup(getAirportCode(airport));
+	char* id = g_strdup(getAirportCode(airport));
 	g_hash_table_insert(airportHT, id, airport);
 }
 
@@ -74,27 +82,44 @@ AirportTypes string2AirportType (char* str){
 void constructAirport(char **attributes, GHashTable* airportHT) {
   	//se der erro
 	//falta converter antes de passar no createAirport!!!!!!
-
-	Airport* airport = createAirport(attributes[0], attributes[1], attributes[2], attributes[3], atof(attributes[4]), atof(attributes[5]), attributes[6], string2AirportType(attributes[7]));
-
+    if (!attributes || !airportHT) {
+        printf("ERRO1");
+        return;
+    }
+	Airport* airport = createAirport(attributes[0],
+                                     attributes[1],
+                                     attributes[2],
+                                     attributes[3],
+                                     atof(attributes[4]),
+                                     atof(attributes[5]),
+                                     attributes[6],
+                                     string2AirportType(attributes[7])
+                                    );
+    if (!airport){
+        printf("ERRO");
+        return;
+    }
   	addAirport(airportHT, airport);
 }
 
 GHashTable* airportHTNew(){
-  	GHashTable* airportHT = g_hash_table_new_full(
-      	g_direct_hash, g_direct_equal, NULL, (GDestroyNotify)destroyAirport);
-
-	return airportHT;
+    GHashTable* airportHT = g_hash_table_new_full(
+        g_str_hash,          // usa hash de string
+        g_str_equal,         // compara conteúdos da string
+        g_free,              // liberta a chave (id duplicado)
+        (GDestroyNotify)destroyAirport // liberta o valor
+    );
+    return airportHT;
 }
+
 
 void feeder(char* path, GHashTable* airportHT){
 	char airportFilename[23] = "datasets/airports.csv\0";
 
 	FILE* fileAirport = fopen(airportFilename, "r");
 
-	const char* delim = strdup(";");
-
-	parseFile(fileAirport, delim, airportHT);
+    parseFile(fileAirport, airportHT);
 
 	fclose(fileAirport);
 }
+

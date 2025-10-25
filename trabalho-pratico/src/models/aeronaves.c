@@ -1,4 +1,4 @@
-#include "../../include/aeronaves.h"
+/* #include "../../include/aeronaves.h"
 
 typedef struct aircraft {
 	char* identifier;
@@ -11,33 +11,33 @@ typedef struct aircraft {
 
 char* getIdentifier(Aircraft aircraft){
     return aircraft.identifier;
-};
+}
 
 char* getManufacturer(Aircraft aircraft){
     return aircraft.manufacturer;
-};
+}
 
 char* getModel(Aircraft aircraft){
     return aircraft.model;
-};
+}
 
 int getYearAircraft(Aircraft aircraft){
     return getYear(aircraft.year);
-};
+}
 
 int getCapacity(Aircraft aircraft){
     return aircraft.capacity;
-};
+}
 
 int getRange(Aircraft aircraft){
     return aircraft.range;
-};
+}
 
 /* SETTERS */
 
-void setIdentifier(Aircraft* aircraft, char* identifier){
+/* void setIdentifier(Aircraft* aircraft, char* identifier){
     strcpy(aircraft->identifier,identifier);
-}   
+}
 
 void setManufacterer(Aircraft* aircraft, char* manufacterer){
     int i;
@@ -72,7 +72,7 @@ void setQrCode(Reservation* reservation, char* qrCode){
 
 /* DESTROY */
 
-void destroyResevation(Reservation* reservation){
+/* void destroyResevation(Reservation* reservation){
     int i;
 
     for(i=0;i<2;i++){
@@ -83,4 +83,4 @@ void destroyResevation(Reservation* reservation){
     free(reservation->qrCode);
     free(reservation);
 
-}
+}  */ 

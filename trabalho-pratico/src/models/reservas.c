@@ -122,7 +122,7 @@ void destroyResevation(Reservation* reservation){
 }
 
 /* MAIN TESTES */
-
+/*
 int main(){
     char* flightIdsInit[]= {"AA11111","BB11111"};
 	Reservation* reservation = newReservation("R111111111", flightIdsInit, "11111111", "11A", 100, 1, "aaaaaaa");
@@ -153,4 +153,4 @@ int main(){
 	destroyResevation(reservation);
 
 	return 0;
-}
+} */
