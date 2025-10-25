@@ -6,12 +6,16 @@
 #include <glib.h>
 #include "aeroportos.h"
 
-char *myStrsep(char **stringp, char delim);
-int parseLine (char *line, char* tokens[], int nTokens, char delim);
-int parseFile(FILE* file, char delim, GHashTable*);
+
+int parseFile(FILE* file, GHashTable*);
 void addAirport(GHashTable* airportHT, Airport* airport);
 void constructAirport(char **attributes, GHashTable* airportHT);
 GHashTable* airportHTNew();
-void feeder(char*, GHashTable*);
+char* string_separator(char** line, const char* separator);
+int parseLine(char* line, char* tokens[], int num_tokens);
+/* Airport* airportFromCSV(char* line); */
+AirportTypes string2AirportType (char* str);
+void printAirport(const Airport* a);
+void feeder(char* path, GHashTable* airport);
 
 #endif

@@ -1,13 +1,13 @@
 #include "../../include/aeroportos.h"
 
 typedef struct airport {
-	char code[4]; // IATA: 3 letter code + '\0'
+	char code[10]; // IATA: 3 letter code + '\0'
 	char* name;
 	char* city;
 	char* country;
 	float latitude;
 	float longitude;
-	char icao[5]; // ICAO: 4 letter code + '\0'
+	char icao[10]; // ICAO: 4 letter code + '\0'
 	AirportTypes type;
 } Airport;
 
