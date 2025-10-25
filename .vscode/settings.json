@@ -1,0 +1,6 @@
+{
+	"files.associations": {
+		"aeroportos.h": "c",
+		"parser.h": "c"
+	}
+}

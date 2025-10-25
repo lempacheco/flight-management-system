@@ -146,11 +146,9 @@ void destroyAirport (Airport* airport){
 }
 
 
-/* PARSER */
-
 /* MAIN TESTES */
 
-int main(){
+/* int main(){
 
 	Airport* airport = createAirport("ABC", "Lisboa PT", "Lisboa", "Portugal", -90, 7.6666, "DEFG", small_airport);
 	char *code = getAirportCode(airport);
@@ -178,3 +176,4 @@ int main(){
 
 	return 0;
 }
+ */

@@ -1,34 +1,68 @@
-#include "../include/datas.h"
+#include "../../include/datas.h"
+
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 
 typedef struct datetime{
 	char* value;
 	DateTimeTypes type;
 }Datetime;
 
-Datetime* newDateTime(char* value, DateTimeTypes type){
-	if (!validateDatetimeValue(value, type)) return NULL;
+/* Datetime* newDateTime(int year, int month, int day, int hour, int minute, DateTimeTypes type){
+	time_t currentTime = time(NULL);
+	struct tm *t = localtime(&currentTime);
+
+	if (year > t->tm_year + 1900) return NULL;
+
+	if (type != YEAR){
+		if (month < 1 || month > 12) return NULL;
+		if (day < 1 || day > 31) return NULL;
+
+		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) return NULL;
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) return NULL;
+	}
+	if (type==DATETIME){
+		if (hour < 0 || hour > 23) return NULL;
+		if (minute < 0 || minute > 59) return NULL;
+
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour > t->tm_hour) return NULL;
+		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour == t->tm_hour && minute > t->tm_min) return NULL;
+	}
 
 	Datetime* datetime = malloc(sizeof(struct datetime));
-	
-	datetime->value = strdup(value);
-	free(value);
+
+	int len;
+	if (type == YEAR) len = 5;
+	else if (type == DATE) len = 15;
+	else len = 23;
+
+	char* r = malloc(sizeof(char)*len);
+
+	strcpy(r, sprintf(year));
+	if (type != YEAR){
+		strcpy(r+4, " - ");
+		strcpy(r+7, sprintf(month));
+		strcpy(r+9, " - ");
+		strcpy(r+12,sprintf(day));
+	}
+	if (type == DATETIME){
+		strcpy(r+14, " ");
+		strcpy(r+15,snprintf(hour));
+		strcpy(r+17, " : ");
+		strcpy(r+20,snprintf(minute));
+	}
+	r[len-1] = '\0';
+
+	datetime->value = strdup(r);
+
 	datetime->type = type;
 
 	return datetime;
-}
+} */
 
-int validateDatetimeValue(char* value, DateTimeTypes type){
-	//length
-	int len = strlen(value);
-	if (type==YEAR){
-		if (len!=5) return 0;
-	}
-	else if (type==DATE){
-		if (len!=15) return 0;
-	}
-	else{
-		if (len!=23) return 0;
-	}
+/* const char* getDatetime(Datetime* datetime){
+	if (datetime->type != DATETIME) return NULL;
 
 	//characters
 	int i, r=1;
@@ -103,7 +137,7 @@ void setYear(Datetime* datetime, int nYear){
 }
 
 int getYear(Datetime* datetime){
-	return string2Int(datetime->value, 4);
+	return atoi(datetime->value);
 }
 
 void setMonth(Datetime* datetime, int nMonth){
@@ -118,7 +152,7 @@ void setMonth(Datetime* datetime, int nMonth){
 
 int getMonth(Datetime* datetime){
 	if (datetime->type == YEAR) return -1;
-	return string2Int(datetime->value+4, 2);
+	return atoi(datetime->value+4);
 }
 
 void setDay(Datetime* datetime, int nDay){
@@ -133,7 +167,7 @@ void setDay(Datetime* datetime, int nDay){
 
 int getDay(Datetime* datetime){
 	if (datetime->type == YEAR) return -1;
-	return string2Int(datetime->value+6, 2);
+	return atoi(datetime->value+6);
 }
 
 void setHour(Datetime* datetime, int nHour){
@@ -148,7 +182,7 @@ void setHour(Datetime* datetime, int nHour){
 
 int getHour(Datetime* datetime){
 	if (datetime->type != DATETIME) return -1;
-	return string2Int(datetime->value+8, 2);
+	return atoi(datetime->value+8);
 }
 
 void setMinute(Datetime* datetime, int nMinute){
@@ -163,6 +197,6 @@ void setMinute(Datetime* datetime, int nMinute){
 
 int getMinute(Datetime* datetime){
 	if (datetime->type != DATETIME) return -1;
-	return string2Int(datetime->value+10, 2);
+	return atoi(datetime->value+10);
 }
-
+ */
