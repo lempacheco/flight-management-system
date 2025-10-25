@@ -1,4 +1,4 @@
-#include "../../include/reservas.h"
+#include "../../include/models/reservas.h"
 
 typedef struct reservation{
     char reservationId[11]; // 'R' followed by 9 digits
@@ -122,7 +122,7 @@ void destroyResevation(Reservation* reservation){
 }
 
 /* MAIN TESTES */
-
+/*
 int main(){
     char* flightIdsInit[]= {"AA11111","BB11111"};
 	Reservation* reservation = newReservation("R111111111", flightIdsInit, "11111111", "11A", 100, 1, "aaaaaaa");
@@ -153,4 +153,4 @@ int main(){
 	destroyResevation(reservation);
 
 	return 0;
-}
+} */
