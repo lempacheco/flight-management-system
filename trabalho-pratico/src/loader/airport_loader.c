@@ -15,11 +15,15 @@ void add_airport(GHashTable* airport_ht, Airport* airport){
 	g_hash_table_insert(airport_ht, id, airport);
 }
 
-void construct_airport(char **attributes, GHashTable* airport_ht) {
-  	//se der erro
-
-    if (!attributes || !airport_ht) {
-        printf("ERRO1");
+void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int len) {
+   	if (!validate_airport()){
+        fprintf(errors_file, "\"");
+        int i;
+        for (i=0; i<len-1; i++){
+            fprintf(errors_file, "%s\",\"", attributes[i]);
+        }
+        fprintf(errors_file, "%s", attributes[i]);
+        fprintf(errors_file, "\"\n");
         return;
     }
 	Airport* airport = create_airport(attributes[0],
@@ -35,5 +39,5 @@ void construct_airport(char **attributes, GHashTable* airport_ht) {
         printf("ERRO");
         return;
     }
-  	add_airport(airport_ht, airport);
+  	add_airport(ht, airport);
 }
