@@ -7,6 +7,6 @@
 
 GHashTable* airport_ht_new();
 void add_airport(GHashTable*, Airport*);
-void construct_airport(char **, GHashTable*);
+void construct_airport(char **, GHashTable*, FILE*, int);
 
 #endif

@@ -6,7 +6,6 @@ int main(){
 	return 0;
 }
 
-
-//TODO: nome do load_model/parse_file??
-// createfilename function in utils
-// error files
+//passengers (loader); validations airport - leti
+//createFilenames + voos (tudo) - filipa
+//loaders reserva e aeronaves - guga
