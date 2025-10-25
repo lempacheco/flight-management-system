@@ -1,4 +1,4 @@
-#include "../../include/reservas.h"
+#include "../../include/models/reservas.h"
 
 typedef struct reservation{
     char reservationId[11]; // 'R' followed by 9 digits

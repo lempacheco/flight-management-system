@@ -1,4 +1,4 @@
-#include "../../include/aeroportos.h"
+#include "../../include/models/aeroportos.h"
 
 typedef struct airport {
 	char code[10]; // IATA: 3 letter code + '\0'
@@ -11,7 +11,7 @@ typedef struct airport {
 	AirportTypes type;
 } Airport;
 
-Airport* initializeAirport(){
+Airport* initialize_airport(){
 	Airport* airport = malloc(sizeof(struct airport));
 	if (!airport) return NULL;
 
@@ -24,7 +24,7 @@ Airport* initializeAirport(){
 	return airport;
 }
 
-Airport* createAirport(char code[],
+Airport* create_airport(char code[],
 					   char* name,
 					   char* city,
 					   char* country,
@@ -33,116 +33,127 @@ Airport* createAirport(char code[],
 					   char icao[],
 					   AirportTypes type){
 
-	Airport* newAirport = initializeAirport();
+	Airport* new_airport = initialize_airport();
 
-	setAirportCode(newAirport, code);
-	setAirportName(newAirport, name);
-	setAirportCity(newAirport, city);
-	setAirportCountry(newAirport, country);
-	setAirportLatitude(newAirport, latitude);
-	setAirportLongitude(newAirport, longitude);
-	setAirportIcao(newAirport, icao);
-	setAirportType(newAirport, type);
+	set_airport_code(new_airport, code);
+	set_airport_name(new_airport, name);
+	set_airport_city(new_airport, city);
+	set_airport_country(new_airport, country);
+	set_airport_latitude(new_airport, latitude);
+	set_airport_longitude(new_airport, longitude);
+	set_airport_icao(new_airport, icao);
+	set_airport_type(new_airport, type);
 
-	return newAirport;
+	return new_airport;
 }
 
 /* GETTERS */
 
-char* getAirportCode(Airport* airport){
+char* get_airport_code(Airport* airport){
 
 	return airport->code;
 }
 
-const char* getAirportName(Airport* airport){
+const char* get_airport_name(Airport* airport){
 
 	return airport->name;
 }
 
-const char* getAirportCity(Airport* airport){
+const char* get_airport_city(Airport* airport){
 
 	return airport->city;
 }
 
-const char* getAirportCountry(Airport* airport){
+const char* get_airport_country(Airport* airport){
 
 	return airport->country;
 }
 
-float getAirportLatitude(Airport* airport){
+float get_airport_latitude(Airport* airport){
 
 	return airport->latitude;
 }
 
-float getAirportLongitude(Airport* airport){
+float get_airport_longitude(Airport* airport){
 
 	return airport->longitude;
 }
 
-char* getAirportIcao(Airport* airport){
+char* get_airport_icao(Airport* airport){
 
 	return airport->icao;
 }
 
-AirportTypes getAirportType(Airport* airport){
+AirportTypes get_airport_type(Airport* airport){
 
 	return airport->type;
 }
 
 /* SETTERS */
 
-void setAirportCode (Airport* airport, char newValue[]){
+void set_airport_code (Airport* airport, char new_value[]){
 
-	strcpy(airport->code, newValue);
+	strcpy(airport->code, new_value);
 }
 
-void setAirportName (Airport* airport, const char* newValue){
+void set_airport_name (Airport* airport, const char* new_value){
 
 	free(airport->name);
-	airport->name = strdup(newValue);
+	airport->name = strdup(new_value);
 }
 
-void setAirportCity (Airport* airport, const char* newValue){
+void set_airport_city (Airport* airport, const char* new_value){
 
 	free(airport->city);
-	airport->city = strdup(newValue);
+	airport->city = strdup(new_value);
 }
 
-void setAirportCountry (Airport* airport, const char* newValue){
+void set_airport_country (Airport* airport, const char* new_value){
 
 	free(airport->country);
-	airport->country = strdup(newValue);
+	airport->country = strdup(new_value);
 }
 
-void setAirportLatitude (Airport* airport, float newValue){
+void set_airport_latitude (Airport* airport, float new_value){
 
-	airport->latitude = newValue;
+	airport->latitude = new_value;
 }
 
-void setAirportLongitude (Airport* airport, float newValue){
+void set_airport_longitude (Airport* airport, float new_value){
 
-	airport->longitude = newValue;
+	airport->longitude = new_value;
 }
 
-void setAirportIcao (Airport* airport, char newValue[]){
+void set_airport_icao (Airport* airport, char new_value[]){
 
-	strcpy(airport->icao, newValue);
+	strcpy(airport->icao, new_value);
 }
 
-void setAirportType (Airport* airport, AirportTypes newValue){
+void set_airport_type (Airport* airport, AirportTypes new_value){
 
-	airport->type = newValue;
+	airport->type = new_value;
 }
 
 /* DESTROY */
 
-void destroyAirport (Airport* airport){
+void destroy_airport (Airport* airport){
 
 	free(airport->name);
 	free(airport->city);
 	free(airport->country);
 
 	free(airport);
+}
+
+/* HELPERS */
+
+AirportTypes string_to_airport_type (char* str){
+	if (strcmp(str, "small_airport")==0) return small_airport;
+	else if (strcmp(str, "medium_airport")==0) return medium_airport;
+	else if (strcmp(str, "large_airport")==0) return large_airport;
+	else if (strcmp(str, "heliport")==0) return heliport;
+	else if (strcmp(str, "seaplane_base")==0) return seaplane_base;
+	else return -1;
 }
 
 

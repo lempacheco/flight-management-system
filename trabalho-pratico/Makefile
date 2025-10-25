@@ -8,18 +8,16 @@ PKG_LIBS   := $(shell pkg-config --libs   glib-2.0)
 SRC = src/**/*.c
 TEST = tests/*.c
 
-.PHONY: programa-principal
 programa-principal:
-	$(CC) $(CFLAGS) $(SRC) $(PKG_CFLAGS) main.c -o programa-principal $(PKG_LIBS)
+	$(CC) $(CFLAGS) $(SRC) $(PKG_CFLAGS) src/main.c -o programa-principal.out $(PKG_LIBS)
 
-.PHONY: testar
-testar:
-	$(CC) $(CFLAGS) -lcunit $(SRC) $(TEST) tests/main/main.c -o testar
+programa-testes:
+	$(CC) $(CFLAGS) $(SRC) $(TEST) $(PKG_CFLAGS) tests/main/main.c -o programa-testes.out $(PKG_LIBS)
 
 clean:
-	rm -f programa-principal testar debug
+	rm -f *.out
 	rm -f resultados/*
+	rm -f resultados-esperados/*
 
-.PHONY: debug
-debug:
-	$(CC) $(CFLAGS_DEBUG) $(SRC) $(PKG_CFLAGS) main.c -o debug $(PKG_LIBS)
+programa-debug:
+	$(CC) $(CFLAGS_DEBUG) $(SRC) $(PKG_CFLAGS) src/main.c -o programa-debug.out $(PKG_LIBS)
