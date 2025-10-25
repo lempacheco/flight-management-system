@@ -4,5 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
+
+int validateCode (char code[]);
+int validateIcao (char icao[]);
+int validateEmail (char* email);
+
 
 #endif

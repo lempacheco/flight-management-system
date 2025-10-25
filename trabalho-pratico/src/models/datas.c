@@ -92,3 +92,5 @@ int getMinute(Datetime* datetime){
 	if (datetime->type != DATETIME) return -1;
 	return string2Int(datetime->value+10, 2);
 }
+
+

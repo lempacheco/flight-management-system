@@ -9,78 +9,123 @@ typedef struct aircraft {
 	int range;
 } Aircraft;
 
-char* getIdentifier(Aircraft aircraft){
-    return aircraft.identifier;
+Aircraft* initAircraft(){
+    Aircraft* aircraft= malloc(sizeof(Aircraft));
+    if (!aircraft) return NULL;
+
+    aircraft->identifier = NULL;
+    aircraft->manufacturer = NULL;
+    aircraft->model = NULL;
+
+    return aircraft;
+}
+
+Aircraft* new_aircraft(char* identifier, char* manufacturer, char* model, Datetime* year, int capacity, int range){
+    Aircraft* a= initAircraft();
+
+    set_aircraft_identifier(a, identifier);
+    set_aircraft_manufacturer(a, manufacturer);
+    set_aircraft_model(a, model);
+    set_aircraft_year(a,year);
+    set_aircraft_capacity(a,capacity);
+    set_aircraft_range(a,range);
+
+    return a;
+}
+
+char* get_aircraft_identifier(Aircraft* aircraft){
+    return aircraft->identifier;
 };
 
-char* getManufacturer(Aircraft aircraft){
-    return aircraft.manufacturer;
+char* get_aircraft_manufacturer(Aircraft* aircraft){
+    return aircraft->manufacturer;
 };
 
-char* getModel(Aircraft aircraft){
-    return aircraft.model;
+char* get_aircraft_model(Aircraft* aircraft){
+    return aircraft->model;
 };
 
-int getYearAircraft(Aircraft aircraft){
-    return getYear(aircraft.year);
+int get_aircraft_year(Aircraft* aircraft){
+    return getYear(aircraft->year);
 };
 
-int getCapacity(Aircraft aircraft){
-    return aircraft.capacity;
+int get_aircraft_capacity(Aircraft* aircraft){
+    return aircraft->capacity;
 };
 
-int getRange(Aircraft aircraft){
-    return aircraft.range;
+int get_aircraft_range(Aircraft* aircraft){
+    return aircraft->range;
 };
 
 /* SETTERS */
 
-void setIdentifier(Aircraft* aircraft, char* identifier){
-    strcpy(aircraft->identifier,identifier);
+void set_aircraft_identifier(Aircraft* aircraft, char* identifier){
+    free(aircraft->identifier);
+	aircraft->identifier = strdup(identifier);
 }   
 
-void setManufacterer(Aircraft* aircraft, char* manufacterer){
-    int i;
-    for(i=0;i<2;i++){
-        if(flightIds[i]!=NULL){
-            free(reservation->flightIds[i]);
-            reservation->flightIds[i]=strdup(flightIds[i]);
-        }
-    }
+void set_aircraft_manufacturer(Aircraft* aircraft, char* manufacterer){
+    free(aircraft->manufacturer);
+	aircraft->manufacturer = strdup(manufacterer);
 }
 
-void setModel(Aircraft* aircraft, char* year){
-    strcpy(reservation->documentNumber,documentNumber);
+void set_aircraft_model(Aircraft* aircraft, char* model){
+    free(aircraft->model);
+	aircraft->model = strdup(model);
 }
 
-void setCapacity(Aircraft* aircraft, char* capacity){
-    strcpy(reservation->seat,);
+void set_aircraft_year(Aircraft* aircraft, Datetime* year){
+    set_year(aircraft->year,year);
 }
 
-void setRange(Aircraft* aircraft, int Range){
-    reservation->price=price;
+void set_aircraft_capacity(Aircraft* aircraft, int capacity){
+    aircraft->capacity=capacity;
 }
 
-void setExtraLuggage(Aircraft* aircraft, int extraLuggage){
-    reservation->extraLuggage=extraLuggage;
-}
-
-void setQrCode(Reservation* reservation, char* qrCode){
-    free(reservation->qrCode);
-	reservation->qrCode = strdup(qrCode);
+void set_aircraft_range(Aircraft* aircraft, int range){
+    aircraft->range=range;
 }
 
 /* DESTROY */
 
-void destroyResevation(Reservation* reservation){
+void destroy_aircraft(Aircraft* aircraft){
     int i;
 
-    for(i=0;i<2;i++){
-        if(reservation->flightIds[i]!=NULL){
-            free(reservation->flightIds[i]);
-        }
-    }
-    free(reservation->qrCode);
-    free(reservation);
+    free(aircraft->identifier);
+    free(aircraft->manufacturer);
+    free(aircraft->model);
+    
+    free(aircraft);
+}
 
+/* MAIN TESTES */
+
+int main(){
+    Datetime* date_time_init = new_datetime(1111,-1,-1,-1,-1,YEAR);
+	Aircraft* aircraft = new_aircraft("111111", "aaaaaa", "11111111", dateTimeInit, 100, 5);
+	char* identifier = get_aircraft_identifier(aircraft);
+	const char* manufacturer = get_aircraft_manufacturer(aircraft);
+	const char* model = get_aircraft_model(aircraft);
+	Datetime* year = get_aircraft_year(aircraft);
+	int capacity = get_aircraft_capacity(aircraft);
+	int range = get_aircraft_range(aircraft);
+	
+	printf("Identifier: %s\nManufaturer: %s\nModel: %s\nYear: %s\n%s\nCapacity: %d\nRange:%d\n", identifier, manufacturer, model, date_time_init->value, date_time_init->datetype, capacity, range);
+	printf("\n");
+
+    Datetime* date_time_set= new_date_time(2222,-1,-1,-1,-1,YEAR);
+	set_aircraft_identifier(aircraft, "222222");
+	set_aircraft_manufacturer(aircraft, "bbbbbb");
+	set_aircraft_model(aircraft, "22222222");
+	set_aircraft_year(aircraft, dateTimeSet);
+    set_aircraft_capacity(aircraft, 200);
+	set_aircraft_range(aircraft, 10);
+
+    Datetime* date_time_get=getAircraftYear(aircraft);
+
+	printf("Identifier: %s\nManufaturer: %s\nModel: %s\nYear: %s\n%s\nCapacity: %d\nRange: %d\n", get_aircraft_identifier(aircraft), get_aircraft_manufacturer(aircraft), get_aircraft_model(aircraft), date_time_get->value, date_time_get->datetype, get_aircraft_capacity(aircraft), get_aircraft_range(aircraft));
+
+	destroy_aircraft(aircraft);
+
+	return 0;
 }
