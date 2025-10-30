@@ -15,8 +15,16 @@ void add_airport(GHashTable* airport_ht, Airport* airport){
 	g_hash_table_insert(airport_ht, id, airport);
 }
 
+int validate_airport(char code[], const char* latitude, const char* longitude, char icao[], AirportTypes type){
+
+    if(!validate_code(code) && !validate_latitude_longitude(latitude) && !validate_latitude_longitude(longitude) && !validate_icao(icao) && type==error) return 1;
+    else return 0;
+}
+
 void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int len) {
-   	if (!validate_airport()){
+   	if (!validate_airport(attributes[0], attributes[4], attributes[5], attributes[6], string_to_airport_type(attributes[7]))
+        && (!(atof(attributes[4])>=-90 && atof(attributes[4])<=90)) &&  (!(atof(attributes[5])>=-180 && atof(attributes[5])<=180))){
+
         fprintf(errors_file, "\"");
         int i;
         for (i=0; i<len-1; i++){
@@ -26,6 +34,7 @@ void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int
         fprintf(errors_file, "\"\n");
         return;
     }
+
 	Airport* airport = create_airport(attributes[0],
                                      attributes[1],
                                      attributes[2],

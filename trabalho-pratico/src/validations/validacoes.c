@@ -1,14 +1,17 @@
 #include "../../include/validations/validacoes.h"
 
 
-int validateCode (char code[]){
+int validate_code (char code[]){
 	if (code == NULL) {
 		return 1;
 	}
 
 	int i, r=0;
+	int len = strlen(code);
 
-	for (i=0; r!=1 && code[i]!='\0'; i++){
+	if (!(len<=3)) return 1;
+
+	for (i=0; r!=1 && i<=len; i++){
 		if(code[i]>90 || code[i]<65) {
 			r=1;
 		}
@@ -17,12 +20,15 @@ int validateCode (char code[]){
 	return r;
 }
 
-int validateIcao (char icao[]){
+int validate_icao (char icao[]){
 	if (icao[0] == '\0') {
 		return 1;
 	}
 
 	int i, r=0;
+	int len = strlen(icao);
+
+	if (!(len<=4)) return 1;
 
 	for (i=0; r!=1 && icao[i]!='\0'; i++){
 		if(icao[i]>90 || icao[i]<65) {
@@ -33,7 +39,7 @@ int validateIcao (char icao[]){
 	return r;
 }
 
-int validateEmail (char* email){
+int validate_email (char* email){
 	if(email == NULL || strchr(email, '@') == NULL) return 1;
 
 	int r=0;
@@ -63,26 +69,30 @@ int validateEmail (char* email){
 	return r;
 }
 
-/* int validateLatitude (float latitude){
-	int i,r=0;
-	if (!(latitude<=90 && latitude>=-90)) return 1;
-	if (latitude[i] == '-')
-        i++;
-    int count_before_dot=0;
-    while (isdigit(latitude[i])) {
-        i++;
-        countBeforeDot++;
-    }
 
+int validate_latitude_longitude (const char* value){
+	int i, r=0;
+
+	if (value[0] == '-') {
+		if (value[1]=='.') r=1;
+		for(i=1; r!=1 && value[i]!='\0'; i++){
+			if (!((value[i]>='0' && value[i]<='9') || value[i] == '.')) r=1;
+		}
+	} else {
+		if (value[0]=='.') r=1;
+		for(i=0; r!=1 && value[i]!='\0'; i++){
+			if (!((value[i]>='0' && value[i]<='9') || value[i] == '.')) r=1;
+		}
+	}
+
+	return r;
 }
 
-int validateLongitude (float longitude){
-	if (!(longitude<=180 && longitude>=-180)) return 1;
-} */
 
-int validate_reservation(Reservation* reservation){
+/* int validate_reservation(Reservation* reservation){
 	return(!(validate_reservation_id(reservation->reservation_id) && validate_flight_ids(reservation->flight_ids) && validate_document_number(reservation->document_number) && validate_seat(reservation->seat) && validate_extra_luggage(reservation->extra_luggage)));
 }
+ */
 
 int validate_reservation_id(char* reservation_id){
 	int i,r=0;
@@ -110,7 +120,7 @@ int validate_flight_ids(char** flight_ids){
 int validate_document_number(char* document_number){
 	int i,r=0;
     if (document_number != NULL && strlen(document_number)!=9) return 1;
-    for(i=1;r=0&&i<9;i++){
+    for(i=1;r==0 && i<9;i++){
         if (!(isdigit(document_number[i]))) r = 1;
     }
 	return r;
@@ -118,7 +128,7 @@ int validate_document_number(char* document_number){
 
 int validate_seat(char* seat){
 	int i,r=0;
-	for(i=0;r==0&&i<2;i++){
+	for(i=0;r==0 && i<2;i++){
 		if(!isdigit(seat[i]))r=1;
 	}
 	if(!isalpha(seat[i]))r=1;

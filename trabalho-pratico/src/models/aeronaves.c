@@ -1,4 +1,4 @@
-#include "../../include/aeronaves.h"
+#include "../../include/models/aeronaves.h"
 
 typedef struct aircraft {
 	char* identifier;
@@ -35,34 +35,34 @@ Aircraft* new_aircraft(char* identifier, char* manufacturer, char* model, Dateti
 
 char* get_aircraft_identifier(Aircraft* aircraft){
     return aircraft->identifier;
-};
+}
 
 char* get_aircraft_manufacturer(Aircraft* aircraft){
     return aircraft->manufacturer;
-};
+}
 
 char* get_aircraft_model(Aircraft* aircraft){
     return aircraft->model;
-};
+}
 
 int get_aircraft_year(Aircraft* aircraft){
-    return getYear(aircraft->year);
-};
+    return get_year(aircraft->year);
+}
 
 int get_aircraft_capacity(Aircraft* aircraft){
     return aircraft->capacity;
-};
+}
 
 int get_aircraft_range(Aircraft* aircraft){
     return aircraft->range;
-};
+}
 
 /* SETTERS */
 
 void set_aircraft_identifier(Aircraft* aircraft, char* identifier){
     free(aircraft->identifier);
 	aircraft->identifier = strdup(identifier);
-}   
+}
 
 void set_aircraft_manufacturer(Aircraft* aircraft, char* manufacterer){
     free(aircraft->manufacturer);
@@ -89,17 +89,15 @@ void set_aircraft_range(Aircraft* aircraft, int range){
 /* DESTROY */
 
 void destroy_aircraft(Aircraft* aircraft){
-    int i;
-
     free(aircraft->identifier);
     free(aircraft->manufacturer);
     free(aircraft->model);
-    
+
     free(aircraft);
 }
 
 /* MAIN TESTES */
-
+/*
 int main(){
     Datetime* date_time_init = new_datetime(1111,-1,-1,-1,-1,YEAR);
 	Aircraft* aircraft = new_aircraft("111111", "aaaaaa", "11111111", dateTimeInit, 100, 5);
@@ -109,7 +107,7 @@ int main(){
 	Datetime* year = get_aircraft_year(aircraft);
 	int capacity = get_aircraft_capacity(aircraft);
 	int range = get_aircraft_range(aircraft);
-	
+
 	printf("Identifier: %s\nManufaturer: %s\nModel: %s\nYear: %s\n%s\nCapacity: %d\nRange:%d\n", identifier, manufacturer, model, date_time_init->value, date_time_init->datetype, capacity, range);
 	printf("\n");
 
@@ -129,3 +127,4 @@ int main(){
 
 	return 0;
 }
+ */

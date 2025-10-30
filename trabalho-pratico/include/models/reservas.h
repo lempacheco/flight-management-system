@@ -7,24 +7,35 @@
 
 typedef struct reservation Reservation;
 
-Reservation* newReservation(char* reservationId, char** FlightIds, char* documentNum, char* seat, int price, int lug, char* qr);
+/* Construtores */
+Reservation* init_reservation(void);
+Reservation* new_reservation(char* reservationId,
+                             char** FlightIds,
+                             char* documentNum,
+                             char* seat,
+                             int price,
+                             int lug,
+                             char* qr);
 
-char* getReservationId(Reservation* reservation);
-char** getFlightIds(Reservation* reservation);
-char* getDocumentNumber(Reservation* reservation);
-char* getSeat(Reservation* reservation);
-int getPrice(Reservation* reservation);
-int getExtraLuggage(Reservation* reservation);
-char* getQrCode(Reservation* reservation);
+/* Getters */
+char*  get_reservation_id(Reservation* reservation);
+char** get_reservation_flight_ids(Reservation* reservation);
+char*  get_reservation_document_number(Reservation* reservation);
+char*  get_reservation_seat(Reservation* reservation);
+int    get_reservation_price(Reservation* reservation);
+int    get_reservation_extra_luggage(Reservation* reservation);
+char*  get_reservation_qr_code(Reservation* reservation);
 
-void setReservationId(Reservation* reservation, char* reservationId);
-void setFlightIds(Reservation* reservation, char** flightIds);
-void setDocumentNumber(Reservation* reservation, char* documentNumber);
-void setSeat(Reservation* reservation, char* seat);
-void setPrice(Reservation* reservation, int price);
-void setExtraLuggage(Reservation* reservation, int extraLuggage);
-void setQrCode(Reservation* reservation, char* qrCode);
+/* Setters */
+void set_reservation_id(Reservation* reservation, char* reservationId);
+void set_reservation_flight_ids(Reservation* reservation, char** flightIds);
+void set_reservation_document_number(Reservation* reservation, char* documentNumber);
+void set_reservation_seat(Reservation* reservation, char* seat);
+void set_reservation_price(Reservation* reservation, int price);
+void set_reservation_extra_luggage(Reservation* reservation, int extraLuggage);
+void set_reservation_qr_code(Reservation* reservation, char* qrCode);
 
-void destroyResevation(Reservation* reservation);
+/* Destrutor */
+void destroy_resevation(Reservation* reservation);
 
 #endif

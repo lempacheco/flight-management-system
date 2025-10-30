@@ -10,7 +10,7 @@ typedef struct reservation{
     char* qrCode;
 }Reservation;
 
-Reservation* initReservation(){
+Reservation* init_reservation(){
     Reservation* reservation= malloc(sizeof(Reservation));
     if (!reservation) return NULL;
 
@@ -24,16 +24,16 @@ Reservation* initReservation(){
     return reservation;
 }
 
-Reservation* newReservation(char* reservationId, char** FlightIds, char* documentNum, char* seat, int price, int lug, char* qr){
-    Reservation* r= initReservation();
+Reservation* new_reservation(char* reservationId, char** FlightIds, char* documentNum, char* seat, int price, int lug, char* qr){
+    Reservation* r= init_reservation();
 
-    setReservationId(r, reservationId);
-    setFlightIds(r, FlightIds);
-    setDocumentNumber(r, documentNum);
-    setSeat(r,seat);
-    setPrice(r,price);
-    setExtraLuggage(r,lug);
-    setQrCode(r,qr);
+    set_reservation_id(r, reservationId);
+    set_flight_ids(r, FlightIds);
+    set_document_number(r, documentNum);
+    set_seat(r,seat);
+    set_price(r,price);
+    set_extra_luggage(r,lug);
+    set_qr_code(r,qr);
 
     return r;
 
@@ -41,41 +41,41 @@ Reservation* newReservation(char* reservationId, char** FlightIds, char* documen
 
 /* GETTERS */
 
-char* getReservationReservationId(Reservation* reservation){
+char* get_reservation_id(Reservation* reservation){
     return reservation->reservationId;
 }
 
-char** getReservationFlightIds(Reservation* reservation){
+char** get_reservation_flight_ids(Reservation* reservation){
     return reservation->flightIds;
 }
 
-char* getReservationDocumentNumber(Reservation* reservation){
+char* get_reservation_document_number(Reservation* reservation){
     return reservation->documentNumber;
 }
 
-char* getReservationSeat(Reservation* reservation){
+char* get_reservation_seat(Reservation* reservation){
     return reservation->seat;
 }
 
-int getReservationPrice(Reservation* reservation){
+int get_reservation_price(Reservation* reservation){
     return reservation->price;
 }
 
-int getReservationExtraLuggage(Reservation* reservation){
+int get_reservation_extra_luggage(Reservation* reservation){
     return reservation->extraLuggage;
 }
 
-char* getReservationQrCode(Reservation* reservation){
+char* get_reservation_qr_code(Reservation* reservation){
     return reservation->qrCode;
 }
 
 /* SETTERS */
 
-void setRreservationReservationId(Reservation* reservation, char* reservationId){
+void set_reservation_id(Reservation* reservation, char* reservationId){
     strcpy(reservation->reservationId,reservationId);
 }
 
-void setReservationFlightIds(Reservation* reservation, char** flightIds){
+void set_reservation_flight_ids(Reservation* reservation, char** flightIds){
     int i;
     for(i=0;i<2;i++){
         if(flightIds[i]!=NULL){
@@ -85,30 +85,30 @@ void setReservationFlightIds(Reservation* reservation, char** flightIds){
     }
 }
 
-void setReservationDocumentNumber(Reservation* reservation, char* documentNumber){
+void set_reservation_document_number(Reservation* reservation, char* documentNumber){
     strcpy(reservation->documentNumber,documentNumber);
 }
 
-void setReservationSeat(Reservation* reservation, char* seat){
+void set_reservation_seat(Reservation* reservation, char* seat){
     strcpy(reservation->seat,seat);
 }
 
-void setReservationPrice(Reservation* reservation, int price){
+void set_reservation_price(Reservation* reservation, int price){
     reservation->price=price;
 }
 
-void setReservationExtraLuggage(Reservation* reservation, int extraLuggage){
+void set_reservation_extra_luggage(Reservation* reservation, int extraLuggage){
     reservation->extraLuggage=extraLuggage;
 }
 
-void setReservationQrCode(Reservation* reservation, char* qrCode){
+void set_reservation_qr_code(Reservation* reservation, char* qrCode){
     free(reservation->qrCode);
 	reservation->qrCode = strdup(qrCode);
 }
 
 /* DESTROY */
 
-void destroyResevation(Reservation* reservation){
+void destroy_resevation(Reservation* reservation){
     int i;
 
     for(i=0;i<2;i++){
@@ -123,7 +123,7 @@ void destroyResevation(Reservation* reservation){
 
 /* MAIN TESTES */
 
-int main(){
+/* int main(){
     char* flightIdsInit[]= {"AA11111","BB11111"};
 	Reservation* reservation = newReservation("R111111111", flightIdsInit, "11111111", "11A", 100, 1, "aaaaaaa");
 	char *reservationid = getReservationReservationId(reservation);
@@ -138,7 +138,7 @@ int main(){
 	printf("\n");
 
     char* flightIdsSet[]= {"CC22222","DD22222"};
-	setReservationReservationId(reservation, "R222222222");
+	setReservationId(reservation, "R222222222");
 	setReservationFlightIds(reservation, flightIdsSet);
 	setReservationDocumentNumber(reservation, "22222222");
 	setReservationSeat(reservation, "22B");
@@ -153,4 +153,5 @@ int main(){
 	destroyResevation(reservation);
 
 	return 0;
-} 
+}
+ */
