@@ -5,10 +5,16 @@
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
+#include "../../include/models/reservas.h"
 
-int validateCode (char code[]);
-int validateIcao (char icao[]);
-int validateEmail (char* email);
-
+int validate_code (char code[]);
+int validate_icao (char icao[]);
+int validate_email (char* email);
+int validate_reservation_id(char* reservation_id);
+int validate_flight_ids(char** flight_ids);
+int validate_document_number(char* document_number);
+int validate_seat(char* seat);
+int validate_extra_luggage(int extra_luggage);
+int validate_priority_boarding(int priority_boarding);
 
 #endif

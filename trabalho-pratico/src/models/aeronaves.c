@@ -46,7 +46,7 @@ char* get_aircraft_model(Aircraft* aircraft){
 };
 
 int get_aircraft_year(Aircraft* aircraft){
-    return getYear(aircraft->year);
+    return get_year(aircraft->year);
 };
 
 int get_aircraft_capacity(Aircraft* aircraft){
