@@ -1,6 +1,6 @@
 #include "../../include/validations/datetime_validation.h"
 
-int validate_datetime_value(char* value){
+int validate_datetime(char* value){
     //validate length
 	int len = strlen(value);
 	DateTimeTypes type;
