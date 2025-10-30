@@ -10,7 +10,8 @@ typedef enum airportTypes {
 	medium_airport,
 	large_airport,
 	heliport,
-	seaplane_base
+	seaplane_base,
+	error
 } AirportTypes;
 
 typedef struct airport Airport;

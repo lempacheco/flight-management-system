@@ -3,7 +3,9 @@
 
 #include <glib.h>
 #include <string.h>
-#include "../models/aeronave.h"
+#include <stdio.h>
+
+#include "../models/aeronaves.h"
 #include "../validations/datetime_validation.h"
 
 GHashTable* aircraft_ht_new();

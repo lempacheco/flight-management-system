@@ -1,4 +1,4 @@
-#include "../../include/loader/reservation_loader.h"
+#include "../../include/loader/aircraft_loader.h"
 
 GHashTable* aircraft_ht_new(){
     GHashTable* aircraft_ht = g_hash_table_new_full(
@@ -11,31 +11,42 @@ GHashTable* aircraft_ht_new(){
 }
 
 void add_aircraft(GHashTable* aircraft_ht, Aircraft* aircraft){
-	char* id = g_strdup(get_reservation_code(aircraft));
+	char* id = g_strdup(get_aircraft_identifier(aircraft));
 	g_hash_table_insert(aircraft_ht, id, aircraft);
 }
 
-void construct_aircraft(char **attributes, GHashTable* aircraft_ht,FILE* errors_file, int len) {
-  	//se der erro
+void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors_file, int len) {
+
+       	if (0){
+
+        fprintf(errors_file, "\"");
+        int i;
+        for (i=0; i<len-1; i++){
+            fprintf(errors_file, "%s\",\"", attributes[i]);
+        }
+        fprintf(errors_file, "%s", attributes[i]);
+        fprintf(errors_file, "\"\n");
+        return;
+    }
 
     if (!attributes || !aircraft_ht) {
         printf("ERRO1");
         return;
     }
 
-    if(validate_datetime_value(aircraft[3])) return;
-    Datetme* year = create_datetime(attributes[3], YEAR)
+    if(!validate_datetime_value(attributes[3])) return;
+    Datetime* year = create_datetime(attributes[3], YEAR);
 
-	Reservation* reservation = create_reservation(attributes[0],
-                                     attributes[1],
-                                     attributes[2],
-                                     attributes[3],
-                                     atoi(attributes[4]),
-                                     atoi(attributes[5]),
-                                    );
-    if (!reservation){
+	Aircraft* aircraft = create_aircraft (attributes[0],
+                                          attributes[1],
+                                          attributes[2],
+                                          year,
+                                          atoi(attributes[4]),
+                                          atoi(attributes[5])
+                                         );
+    if (!aircraft){
         printf("ERRO");
         return;
     }
-  	add_reservation(reservation_ht, reservation);
+  	add_aircraft(aircraft_ht, aircraft);
 }

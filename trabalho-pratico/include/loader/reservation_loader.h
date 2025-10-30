@@ -5,6 +5,7 @@
 #include <string.h>
 #include "../models/reservas.h"
 #include "../validations/validacoes.h"
+#include "../models/voos.h"
 
 GHashTable* reservation_ht_new();
 void add_reservation(GHashTable*, Reservation*);

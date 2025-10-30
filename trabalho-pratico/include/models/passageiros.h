@@ -13,7 +13,7 @@ typedef enum gender {
 
 
 /* CREATE */
-Passenger* createPassenger(char documentNumber[],
+Passenger* create_passenger(char documentNumber[],
 						   char* firstName,
 						   char* lastName,
 						   Datetime* dob,
@@ -24,33 +24,36 @@ Passenger* createPassenger(char documentNumber[],
 						   char* address,
 						   char* photo);
 
-Passenger* initializePassenger();
+Passenger* initialize_passenger();
 
 /* GETTERS */
-char* getPassengerDocNumber(Passenger* passenger);
-const char* getPassengerFirstName(Passenger* passenger);
-const char* getPassengerLastName(Passenger* passenger);
-Datetime* getPassengerDob(Passenger* passenger);
-const char* getPassengerNationality(Passenger* passenger);
-Gender getPassengerGender(Passenger* passenger);
-const char* getPassengerEmail(Passenger* passenger);
-const char* getPassengerPhone(Passenger* passenger);
-const char* getPassengerAddress(Passenger* passenger);
-const char* getPassengerPhoto(Passenger* passenger);
+char* get_passenger_doc_number(Passenger* passenger);
+const char* get_passenger_first_name(Passenger* passenger);
+const char* get_passenger_last_name(Passenger* passenger);
+Datetime* get_passenger_dob(Passenger* passenger);
+const char* get_passenger_nationality(Passenger* passenger);
+Gender get_passenger_gender(Passenger* passenger);
+const char* get_passenger_email(Passenger* passenger);
+const char* get_passenger_phone(Passenger* passenger);
+const char* get_passenger_address(Passenger* passenger);
+const char* get_passenger_photo(Passenger* passenger);
 
 /* SETTERS */
-void setPassengerDocNumber(Passenger* passenger, char newValue[]);
-void setPassengerFirstName(Passenger* passenger, const char* newValue);
-void setPassengerLastName(Passenger* passenger, const char* newValue);
-void setPassengerDob(Passenger* passenger, Datetime* newValue);
-void setPassengerNationality(Passenger* passenger, const char* newValue);
-void setPassengerGender(Passenger* passenger, Gender newValue);
-void setPassengerEmail(Passenger* passenger, const char* newValue);
-void setPassengerPhone(Passenger* passenger, const char* newValue);
-void setPassengerAddress(Passenger* passenger, const char* newValue);
-void setPassengerPhoto(Passenger* passenger, const char* newValue);
+void set_passenger_doc_number(Passenger* passenger, char newValue[]);
+void set_passenger_first_name(Passenger* passenger, const char* newValue);
+void set_passenger_last_name(Passenger* passenger, const char* newValue);
+void set_passenger_dob(Passenger* passenger, Datetime* newValue);
+void set_passenger_nationality(Passenger* passenger, const char* newValue);
+void set_passenger_gender(Passenger* passenger, Gender newValue);
+void set_passenger_email(Passenger* passenger, const char* newValue);
+void set_passenger_phone(Passenger* passenger, const char* newValue);
+void set_passenger_address(Passenger* passenger, const char* newValue);
+void set_passenger_photo(Passenger* passenger, const char* newValue);
 
 /* DESTROY */
-void destroyPassenger(Passenger* passenger);
+void destroy_passenger(Passenger* passenger);
+
+/* HELPERS */
+Gender string_to_gender(char* gender); 
 
 #endif

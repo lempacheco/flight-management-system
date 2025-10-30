@@ -29,13 +29,13 @@ Reservation* create_reservation(char* reservation_id, char** flight_ids, char* d
     Reservation* r= init_reservation();
 
     set_reservation_id(r, reservation_id);
-    set_rlight_ids(r, flight_ids);
-    set_document_number(r, document_num);
-    set_seat(r,seat);
-    set_price(r,price);
-    set_extra_luggage(r,lug);
+    set_reservation_flight_ids(r, flight_ids);
+    set_reservation_document_number(r, document_num);
+    set_reservation_seat(r,seat);
+    set_reservation_price(r,price);
+    set_reservation_extra_luggage(r,lug);
     set_reservation_priority_boarding(r,priority);
-    set_qr_code(r,qr);
+    set_reservation_qr_code(r,qr);
 
     return r;
 
@@ -43,11 +43,11 @@ Reservation* create_reservation(char* reservation_id, char** flight_ids, char* d
 
 /* GETTERS */
 
-char* get_reservation_reservation_id(Reservation* reservation){
+char* get_reservation_id(Reservation* reservation){
     return reservation->reservation_id;
 }
 
-char** getReservation_flight_ids(Reservation* reservation){
+char** get_reservation_flight_ids(Reservation* reservation){
     return reservation->flight_ids;
 }
 
@@ -77,7 +77,7 @@ char* get_reservation_qr_code(Reservation* reservation){
 
 /* SETTERS */
 
-void set_reservation_reservation_id(Reservation* reservation, char* reservation_id){
+void set_reservation_id(Reservation* reservation, char* reservation_id){
     strcpy(reservation->reservation_id,reservation_id);
 }
 
@@ -118,7 +118,7 @@ void set_reservation_qr_code(Reservation* reservation, char* qr_code){
 
 /* DESTROY */
 
-void destroy_resevation(Reservation* reservation){
+void destroy_reservation(Reservation* reservation){
     int i;
 
     for(i=0;i<2;i++){
@@ -146,8 +146,8 @@ char** string_to_flight_id(char* s){
 
     a[j]='\0';
     strcpy(f[0],a);
-    if(r=1){
-        *   a="\0";
+    if(r==1){
+        a[0]='\0';
         i+=2;
         for(j=0;s[i]!='\'';i++,j++){
             a[1]=s[i];
@@ -160,10 +160,10 @@ char** string_to_flight_id(char* s){
 
 /* MAIN TESTES */
 
-int main(){
+/* int main(){
     char* flight_ids_init[]= {"AA11111","BB11111"};
 	Reservation* reservation = create_reservation("R111111111", flight_ids_init, "11111111", "11A", 100, 1,1, "aaaaaaa");
-	char *reservation_id = get_reservation_reservation_id(reservation);
+	char *reservation_id = get_reservation_id(reservation);
 	char** flight_ids = get_reservation_flight_ids(reservation);
 	const char* document_number = get_reservation_document_number(reservation);
 	const char* seat = get_reservation_seat(reservation);
@@ -176,7 +176,7 @@ int main(){
 	printf("\n");
 
     char* flight_ids_set[]= {"CC22222","DD22222"};
-	set_reservation_reservationId(reservation, "R222222222");
+	set_reservation_id(reservation, "R222222222");
 	set_reservation_flight_ids(reservation, flight_ids_set);
 	set_reservation_document_number(reservation, "22222222");
 	set_reservation_seat(reservation, "22B");
@@ -192,4 +192,5 @@ int main(){
 	destroy_resevation(reservation);
 
 	return 0;
-} 
+}
+  */
