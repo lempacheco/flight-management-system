@@ -12,7 +12,7 @@ typedef enum gender {
 } Gender;
 
 
-/* CREATE */
+
 Passenger* create_passenger(char documentNumber[],
 						   char* firstName,
 						   char* lastName,
@@ -27,6 +27,7 @@ Passenger* create_passenger(char documentNumber[],
 Passenger* initialize_passenger();
 
 /* GETTERS */
+
 char* get_passenger_doc_number(Passenger* passenger);
 const char* get_passenger_first_name(Passenger* passenger);
 const char* get_passenger_last_name(Passenger* passenger);
@@ -39,6 +40,7 @@ const char* get_passenger_address(Passenger* passenger);
 const char* get_passenger_photo(Passenger* passenger);
 
 /* SETTERS */
+
 void set_passenger_doc_number(Passenger* passenger, char newValue[]);
 void set_passenger_first_name(Passenger* passenger, const char* newValue);
 void set_passenger_last_name(Passenger* passenger, const char* newValue);
@@ -51,9 +53,11 @@ void set_passenger_address(Passenger* passenger, const char* newValue);
 void set_passenger_photo(Passenger* passenger, const char* newValue);
 
 /* DESTROY */
+
 void destroy_passenger(Passenger* passenger);
 
 /* HELPERS */
-Gender string_to_gender(char* gender); 
+
+Gender string_to_gender(char* gender);
 
 #endif

@@ -10,11 +10,11 @@ typedef enum airportTypes {
 	medium_airport,
 	large_airport,
 	heliport,
-	seaplane_base,
-	error
+	seaplane_base
 } AirportTypes;
 
 typedef struct airport Airport;
+
 
 Airport* initialize_airport();
 Airport* create_airport(char code[],
@@ -27,6 +27,7 @@ Airport* create_airport(char code[],
 					   AirportTypes type);
 
 /* GETTERS */
+
 char* get_airport_code(Airport* airport);
 const char* get_airport_name(Airport* airport);
 const char* get_airport_city(Airport* airport);
@@ -37,6 +38,7 @@ char* get_airport_icao(Airport* airport);
 AirportTypes get_airport_type(Airport* airport);
 
 /* SETTERS */
+
 void set_airport_code (Airport* airport, char newValue[]);
 void set_airport_name (Airport* airport, const char* newValue);
 void set_airport_city (Airport* airport, const char* newValue);
@@ -47,9 +49,11 @@ void set_airport_icao (Airport* airport, char newValue[]);
 void set_airport_type (Airport* airport, AirportTypes newValue);
 
 /* DESTROY */
+
 void destroy_airport (Airport* airport);
 
 /* HELPERS */
+
 AirportTypes string_to_airport_type (char*);
 
 #endif

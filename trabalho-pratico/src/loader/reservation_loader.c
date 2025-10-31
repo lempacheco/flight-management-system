@@ -15,7 +15,7 @@ void add_reservation(GHashTable* reservation_ht, Reservation* reservation){
 	g_hash_table_insert(reservation_ht, id, reservation);
 }
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int len) {
+/* void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int len) {
   	//se der erro
 
     if (!attributes || !reservation_ht) {
@@ -23,7 +23,7 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* e
         return;
     }
 
-    char** flight_ids= string_to_flight_id(attributes[1]);
+    char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
     int extra_luggage = atoi(attributes[5]);
     int priority_boarding = atoi(attributes[6]);
     if(validate_reservation_id(attributes[0])&&validate_flight_ids(flight_ids)&&validate_document_number(attributes[2])&&validate_seat(attributes[3])&&validate_extra_luggage(extra_luggage)&&validate_priority_boarding(priority_boarding)) return;
@@ -43,3 +43,4 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* e
     }
   	add_reservation(reservation_ht, reservation);
 }
+ */

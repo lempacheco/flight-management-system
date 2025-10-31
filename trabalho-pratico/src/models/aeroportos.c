@@ -152,8 +152,7 @@ AirportTypes string_to_airport_type (char* str){
 	else if (strcmp(str, "medium_airport")==0) return medium_airport;
 	else if (strcmp(str, "large_airport")==0) return large_airport;
 	else if (strcmp(str, "heliport")==0) return heliport;
-	else if (strcmp(str, "seaplane_base")==0) return seaplane_base;
-	else return error;
+	else return seaplane_base;
 }
 
 
