@@ -15,7 +15,7 @@ programa-testes:
 	$(CC) $(CFLAGS) $(SRC) $(TEST) $(PKG_CFLAGS) tests/main/main.c -o programa-testes.out $(PKG_LIBS)
 
 clean:
-	rm -f *.out
+	rm -f programa-*
 	rm -f resultados/*
 	rm -f resultados-esperados/*
 
