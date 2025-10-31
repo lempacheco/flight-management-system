@@ -15,6 +15,7 @@ Flight* initialize_flight();
 Flight* create_flight(char[], Datetime*, Datetime*, Datetime*, Datetime*, int, FlightStatus, char[], char[], char[], char*, char*);
 
 /* SETTERS */
+
 void set_flight_id(Flight*, char[]);
 void set_flight_departure(Flight*, Datetime*);
 void set_flight_actual_departure(Flight*, Datetime*);
@@ -29,6 +30,7 @@ void set_flight_airline(Flight*, char*);
 void set_flight_tracking_url(Flight*, char*);
 
 /* GETTERS */
+
 char* get_flight_id(Flight*);
 Datetime* get_flight_departure(Flight*);
 Datetime* get_flight_actual_departure(Flight*);

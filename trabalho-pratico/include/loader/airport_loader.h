@@ -7,7 +7,7 @@
 #include "../models/aeroportos.h"
 
 GHashTable* airport_ht_new();
-int validate_airport(char code[], const char* latitude, const char* longitude, char icao[], AirportTypes type);
+int validate_airport(char **attributes, int);
 void add_airport(GHashTable*, Airport*);
 void construct_airport(char **, GHashTable*, FILE*, int);
 

@@ -15,19 +15,41 @@ void add_airport(GHashTable* airport_ht, Airport* airport){
 	g_hash_table_insert(airport_ht, id, airport);
 }
 
-int validate_airport(char code[], const char* latitude, const char* longitude, char icao[], AirportTypes type){
+/*
+code = attributes[0]
+name = attributes[1]
+city = attributes[2]
+country = attributes[3]
+lati = attributes[4]
+long = attributes[5]
+icao = attributes[6]
+type = attributes[7]
+ */
 
-    if(!validate_code(code) && !validate_latitude_longitude(latitude) && !validate_latitude_longitude(longitude) && !validate_icao(icao) && type==error) return 1;
-    else return 0;
+int validate_airport(char **attributes, int size_attributes) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
+
+    return (validate_code(attributes[0]) &&
+            validate_latitude_longitude(attributes[4]) &&
+            validate_latitude_longitude(attributes[5])  &&
+            validate_icao(attributes[5]) &&
+            validate_airport_type(attributes[7])
+            );
 }
 
-void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int len) {
-   	if (!validate_airport(attributes[0], attributes[4], attributes[5], attributes[6], string_to_airport_type(attributes[7]))
-        && (!(atof(attributes[4])>=-90 && atof(attributes[4])<=90)) &&  (!(atof(attributes[5])>=-180 && atof(attributes[5])<=180))){
+// len -> max_tokens
+void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
+    // if the line contains an error
+    int valid = validate_airport(attributes, size_attributes);
+
+    float lat = atof(attributes[4]);
+    float lon = atof(attributes[5]);
+
+    if (!valid || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
 
         fprintf(errors_file, "\"");
         int i;
-        for (i=0; i<len-1; i++){
+        for (i=0; i<size_attributes-1; i++){
             fprintf(errors_file, "%s\",\"", attributes[i]);
         }
         fprintf(errors_file, "%s", attributes[i]);
@@ -35,18 +57,20 @@ void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int
         return;
     }
 
+    AirportTypes type = string_to_airport_type(attributes[7]);
 	Airport* airport = create_airport(attributes[0],
                                      attributes[1],
                                      attributes[2],
                                      attributes[3],
-                                     atof(attributes[4]),
-                                     atof(attributes[5]),
+                                     lat,
+                                     lon,
                                      attributes[6],
-                                     string_to_airport_type(attributes[7])
+                                     type
                                     );
     if (!airport){
-        printf("ERRO");
+        printf("ERROR: unallocated memory");
         return;
     }
+
   	add_airport(ht, airport);
 }

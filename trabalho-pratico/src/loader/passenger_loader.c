@@ -15,8 +15,28 @@ void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
 	g_hash_table_insert(passenger_ht, id, passenger);
 }
 
+int validate_passenger(char doc_number[],
+                       char* dob,
+                       Gender gender,
+                       char* email) {
+
+    if (gender != F && gender != M && gender != O)
+        return 1;
+
+    if (!validate_document_number(doc_number))
+        return 1;
+    if (!validate_datetime_value(dob))
+        return 1;
+    if (!validate_email(email))
+        return 1;
+
+    return 0;
+}
 void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int len) {
-   	if (1 /* validate_passenger() */ ){
+
+    Gender gender = string_to_gender(attributes[5]);
+   	if (!validate_passenger(attributes[0], attributes[3], gender, attributes[6])){
+
         fprintf(errors_file, "\"");
         int i;
         for (i=0; i<len-1; i++){
@@ -27,7 +47,6 @@ void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, i
         return;
     }
 
-    Gender gender = string_to_gender(attributes[5]);
     Datetime* date = create_datetime(attributes[3], DATE);
 
 	Passenger* passenger = create_passenger(
@@ -43,7 +62,7 @@ void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, i
                                     attributes[9]
                                 	);
     if (!passenger){
-        printf("ERRO");
+        printf("ERROR: unallocated memory");
         return;
     }
   	add_passenger(ht, passenger);

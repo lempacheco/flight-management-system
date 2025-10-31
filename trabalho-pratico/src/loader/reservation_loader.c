@@ -15,7 +15,7 @@ void add_reservation(GHashTable* reservation_ht, Reservation* reservation){
 	g_hash_table_insert(reservation_ht, id, reservation);
 }
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int len) {
+/* void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int len) {
   	//se der erro
 
     if (!attributes || !reservation_ht) {
@@ -43,3 +43,4 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* e
     }
   	add_reservation(reservation_ht, reservation);
 }
+ */

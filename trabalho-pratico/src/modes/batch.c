@@ -2,11 +2,11 @@
 
 void batch(){
     //initialize hashtables
-    GHashTable* airport_ht = airport_ht_new();
+	HashTables* hts = create_hash_tables();
 
     //load hashtables
-	loader(airport_ht);
+	loader(hts);
 
 	//destroy hashtables
-	g_hash_table_destroy(airport_ht);
+	destroy_hash_tables(hts);
 }
