@@ -131,7 +131,8 @@ void destroy_reservation(Reservation* reservation){
 
 }
 
-char** string_to_flight_id(char* s){
+/* HELPERS */
+char** string_to_reservation_flight_ids(char* s){
     int i=2,j,r=0;
     char a[8];
     for(;r==0 && s[i]!=']';i++){

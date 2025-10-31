@@ -42,4 +42,7 @@ char* get_flight_aircraft(Flight*);
 char* get_flight_airline(Flight*);
 char* get_flight_tracking_url(Flight*);
 
+/* DESTROY */
+void destroy_flight(Flight*);
+
 #endif
