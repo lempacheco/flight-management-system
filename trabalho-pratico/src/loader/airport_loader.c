@@ -32,7 +32,7 @@ int validate_airport(char **attributes, int size_attributes) {
     return (validate_code(attributes[0]) &&
             validate_latitude_longitude(attributes[4]) &&
             validate_latitude_longitude(attributes[5])  &&
-            validate_icao(attributes[5]) &&
+            validate_icao(attributes[6]) &&
             validate_airport_type(attributes[7])
             );
 }

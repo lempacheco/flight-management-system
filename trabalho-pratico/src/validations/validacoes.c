@@ -38,16 +38,12 @@ int validate_code (char code[]){
 }
 
 int validate_icao (char icao[]){
-	if (icao[0] == '\0') {
-		return 0;
-	}
-
 	int i, r=1;
 	int len = strlen(icao);
 
 	if (len!=4) return 0;
 
-	for (i=0; r==1 && icao[i]!='\0'; i++){
+	for (i=0; r==1 && i<4; i++){
 		if(icao[i]>90 || icao[i]<65) {
 			r=0;
 		}
