@@ -14,19 +14,16 @@ char* create_filename(const char* data_folder, const char* name){
 	strcpy(filename, data_folder);
 	strcpy(filename+l1, name);
 
-	filename[l1+l2] = '\0';
+	//filename[l1+l2] = '\0';
 
 	return filename;
 }
 
-HashTables* create_hash_tables(){
-	HashTables* hts = malloc(sizeof(struct hashTables));
 
-	GHashTable* airport_ht = airport_ht_new();
-
-	hts->airport_ht = airport_ht;
-
-	return hts;
+HashTables* create_hash_tables(void){
+    HashTables* hts = malloc(sizeof (struct hashTables));
+    hts->airport_ht = airport_ht_new();   // <- inicializa aqui
+    return hts;
 }
 
 void destroy_hash_tables(HashTables* hts){
@@ -34,6 +31,11 @@ void destroy_hash_tables(HashTables* hts){
 
 	free(hts);
 }
+
+GHashTable* get_airport_hashTable(HashTables* hts){
+	return hts->airport_ht;
+}
+
 
 void load_model(const char* filename, const char* errors_filename, GHashTable* ht, Model model){
     FILE* file = fopen(filename, "r");
@@ -68,7 +70,7 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 
 void loader(HashTables* hts){
     //create filenames
-	char* airport_filename = create_filename(DATASET_WITH_ERRORS_FOLDER_PATH, "airports.csv");
+	char* airport_filename = create_filename(DATASET_WITHOUT_ERRORS_FOLDER_PATH, "airports.csv");
 	//char passenger_filemane[] = create_filename(DATASET_WITHOUT_ERRORS_FOLDER_PATH, "passenger.csv");
 
 	//create errors filenames

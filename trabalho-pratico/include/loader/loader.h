@@ -33,6 +33,7 @@ typedef enum model{
 
 char* create_filename(const char* data_folder, const char* name);
 HashTables* create_hash_tables();
+GHashTable* get_airport_hashTable(HashTables* hts);
 void destroy_hash_tables(HashTables* hts);
 void load_model(const char*, const char*, GHashTable*, Model);
 void loader(HashTables*);
