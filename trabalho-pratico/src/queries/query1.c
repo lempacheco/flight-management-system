@@ -1,13 +1,16 @@
 #include "../../include/queries/query1.h"
 
 
-// id -> icao
-void query1(GHashTable* airport_ht, const char* icao){
-	Airport* a = (Airport*)g_hash_table_lookup(airport_ht, icao);
+// id -> code
+void query1(GHashTable* airport_ht, char code[], const char* filename_output){
+	if (validate_code(code)==0) return;
 
-	if (a==NULL) return;
+	Airport* a = (Airport*)g_hash_table_lookup(airport_ht, code);
+	if (!a) return;
 
-	char* code = get_airport_code(a);
+	FILE* file = fopen(filename_output, "a");
+	if (!file) return;
+
 	const char* name = get_airport_name(a);
 	const char* city = get_airport_city(a);
 	const char* country = get_airport_country(a);
@@ -24,8 +27,8 @@ void query1(GHashTable* airport_ht, const char* icao){
 		type = "seaplane_base";
 	}
 
-	printf("%s;%s;%s;%s;%s", code, name, city, country, type);
+	fprintf(file, "%s;%s;%s;%s;%s\n", code, name, city, country, type);
 
+	fclose(file);
 }
-
 

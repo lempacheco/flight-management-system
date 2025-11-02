@@ -7,5 +7,14 @@
 #include <stdio.h>
 
 #include "../models/aeroportos.h"
+#include "../loader/loader.h"
+#include "../parser/parser.h"
+#include "../validations/validacoes.h"
+
+typedef struct command Command;
+
+typedef struct queue Queue;
+
+void query1(GHashTable* airport_ht, char code[], const char* filename_output);
 
 #endif
