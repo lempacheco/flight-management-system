@@ -1,5 +1,5 @@
 #include "../../include/queries/query2.h"
-
+/* 
 typedef struct aircraft_list {
     char** identifier_list;
     int* flight_count;
@@ -31,4 +31,4 @@ void filter_manufacturer()
 
 void get_n_aircrafts()
 
-void write_query2()
+void write_query2() */

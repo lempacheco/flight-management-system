@@ -10,6 +10,7 @@
 
 GHashTable* aircraft_ht_new();
 void add_aircraft(GHashTable*, Aircraft*);
+int validate_aircraft(char **attributes, int size_attributes);
 void construct_aircraft(char **, GHashTable*, FILE*, int);
 
 #endif

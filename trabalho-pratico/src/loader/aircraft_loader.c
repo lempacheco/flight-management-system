@@ -15,13 +15,20 @@ void add_aircraft(GHashTable* aircraft_ht, Aircraft* aircraft){
 	g_hash_table_insert(aircraft_ht, id, aircraft);
 }
 
-void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors_file, int len) {
+int validate_aircraft(char **attributes, int size_attributes) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-       	if (0){
+    return (!validate_datetime_value(attributes[3])
+            );
+}
+
+void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors_file, int size_attributes) {
+
+       	if (validate_aircraft(attributes, size_attributes)){
 
         fprintf(errors_file, "\"");
         int i;
-        for (i=0; i<len-1; i++){
+        for (i=0; i<size_attributes-1; i++){
             fprintf(errors_file, "%s\",\"", attributes[i]);
         }
         fprintf(errors_file, "%s", attributes[i]);
@@ -29,12 +36,6 @@ void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors
         return;
     }
 
-    if (!attributes || !aircraft_ht) {
-        printf("ERRO1");
-        return;
-    }
-
-    if(!validate_datetime_value(attributes[3])) return;
     Datetime* year = create_datetime(attributes[3], YEAR);
 
 	Aircraft* aircraft = create_aircraft (attributes[0],
@@ -45,7 +46,7 @@ void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors
                                           atoi(attributes[5])
                                          );
     if (!aircraft){
-        printf("ERRO");
+        printf("ERROR: unallocated memory");
         return;
     }
   	add_aircraft(aircraft_ht, aircraft);

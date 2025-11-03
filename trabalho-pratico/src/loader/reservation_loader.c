@@ -15,19 +15,30 @@ void add_reservation(GHashTable* reservation_ht, Reservation* reservation){
 	g_hash_table_insert(reservation_ht, id, reservation);
 }
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int len) {
-  	//se der erro
+int validate_reservation(char **attributes, int size_attributes) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    if (!attributes || !reservation_ht) {
-        printf("ERRO1");
-        return;
-    }
+    return (validate_reservation_id(attributes[0]) 
+    && validate_document_number(attributes[2]) 
+    );
+}
 
-    char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
+void construct_reservation(char **attributes, GHash Table* reservation_ht,FILE* errors_file, int len) {
+  	char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
     int extra_luggage = atoi(attributes[5]);
     int priority_boarding = atoi(attributes[6]);
-    if(validate_reservation_id(attributes[0])&&validate_flight_ids(flight_ids)&&validate_document_number(attributes[2])&&validate_seat(attributes[3])&&validate_extra_luggage(extra_luggage)&&validate_priority_boarding(priority_boarding)) return;
 
+    if (validate_reservation(reservation_ht)&& validate_flight_ids(flight_ids) && validate_seat(attributes[3]) && validate_extra_luggage(extra_luggage) && validate_priority_boarding(priority_boarding)) {
+        fprintf(errors_file, "\"");
+        int i;
+        for (i=0; i<size_attributes-1; i++){
+            fprintf(errors_file, "%s\",\"", attributes[i]);
+        }
+        fprintf(errors_file, "%s", attributes[i]);
+        fprintf(errors_file, "\"\n");
+        return;
+    }
+    
 	Reservation* reservation = create_reservation(attributes[0],
                                      flight_ids,
                                      attributes[2],
@@ -38,7 +49,7 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* e
                                      attributes[7]
                                     );
     if (!reservation){
-        printf("ERRO");
+        printf("ERROR: unallocated memory");
         return;
     }
   	add_reservation(reservation_ht, reservation);

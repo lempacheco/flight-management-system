@@ -9,6 +9,7 @@
 
 GHashTable* reservation_ht_new();
 void add_reservation(GHashTable*, Reservation*);
+int validate_reservation(char **attributes, int size_attributes);
 void construct_reservation(char **, GHashTable*, FILE*, int);
 
 #endif
