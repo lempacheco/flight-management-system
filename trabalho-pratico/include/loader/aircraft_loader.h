@@ -7,10 +7,11 @@
 
 #include "../models/aeronaves.h"
 #include "../validations/datetime_validation.h"
+#include "../validations/validacoes.h"
 
 GHashTable* aircraft_ht_new();
 void add_aircraft(GHashTable*, Aircraft*);
-int validate_aircraft(char **attributes, int size_attributes);
+int validate_aircraft(char **, int);
 void construct_aircraft(char **, GHashTable*, FILE*, int);
 
 #endif
