@@ -18,8 +18,8 @@ void add_reservation(GHashTable* reservation_ht, Reservation* reservation){
 int validate_reservation(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_reservation_id(attributes[0]) 
-    && validate_document_number(attributes[2]) 
+    return (validate_reservation_id(attributes[0])
+    && validate_document_number(attributes[2])
     );
 }
 
@@ -38,7 +38,7 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* e
         fprintf(errors_file, "\"\n");
         return;
     }
-    
+
 	Reservation* reservation = create_reservation(attributes[0],
                                      flight_ids,
                                      attributes[2],

@@ -7,6 +7,6 @@
 #include "../queries/query1.h"
 
 
-void batch();
+void batch(int argv, char** argc);
 
 #endif

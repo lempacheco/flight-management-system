@@ -18,8 +18,7 @@ void add_aircraft(GHashTable* aircraft_ht, Aircraft* aircraft){
 int validate_aircraft(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (!validate_datetime_value(attributes[3])
-            );
+    return (validate_datetime_value(attributes[3]));
 }
 
 void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors_file, int size_attributes) {

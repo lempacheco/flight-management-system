@@ -9,7 +9,7 @@
 
 GHashTable* passenger_ht_new();
 void add_passenger(GHashTable* passenger_ht, Passenger* passenger);
-int validate_passenger(char doc_number[], char* dob, Gender gender, char* email);
+int validate_passenger(char** attributes, int size_attributes);
 void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int len);
 
 

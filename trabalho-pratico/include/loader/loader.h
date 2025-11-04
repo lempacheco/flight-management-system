@@ -19,8 +19,6 @@ typedef struct hashTables HashTables;
 #define MAX_TOKENS_RESERVATIONS 8
 #define MAX_TOKENS_FLIGHTS 12
 
-#define DATASET_WITHOUT_ERRORS_FOLDER_PATH "datasets/sem_erros/"
-#define DATASET_WITH_ERRORS_FOLDER_PATH "datasets/com_erros/"
 #define RESULTS_FOLDER_PATH "resultados/"
 
 typedef enum model{
@@ -33,9 +31,12 @@ typedef enum model{
 
 char* create_filename(const char* data_folder, const char* name);
 HashTables* create_hash_tables();
+
 GHashTable* get_airport_hashTable(HashTables* hts);
+GHashTable* get_passenger_hashTable(HashTables* hts);
+
 void destroy_hash_tables(HashTables* hts);
 void load_model(const char*, const char*, GHashTable*, Model);
-void loader(HashTables*);
+void loader(HashTables* hts, const char* dataset_errors);
 
 #endif

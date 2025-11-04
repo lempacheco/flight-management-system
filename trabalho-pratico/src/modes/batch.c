@@ -1,17 +1,20 @@
 #include "../../include/modes/batch.h"
 
-void batch(){
+// make
+//./programa-principal dataset-errors/ input.txt
+
+void batch(int argv, char** argc){
     //initialize hashtables
 	HashTables* hts = create_hash_tables();
 
 	//load hashtables
-	loader(hts);
+	loader(hts, argc[1]);
 
 	//initialize queue
 	Queue* q = create_queue();
 
 	//fill the queue
-	int num_command = reader_input(q, "input.txt");
+	int num_command = reader_input(q, argc[2]); // input.txt
 	if (num_command == 0){}
 	else {
 		execute_command(q, hts);
