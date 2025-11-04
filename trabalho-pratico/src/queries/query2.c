@@ -1,5 +1,5 @@
 #include "../../include/queries/query2.h"
-/* 
+
 typedef struct aircraft_list {
     char** identifier_list;
     int* flight_count;
@@ -8,7 +8,7 @@ typedef struct aircraft_list {
 
 void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufacturer){
     GList* values = g_hash_table_get_values(flight_ht);
-    
+
     * a = (aircraft_ht, manufacturer);
     char* f = (Flight*)g_hash_table_lookup(flight_ht, aircraft);
 
@@ -22,7 +22,7 @@ void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufac
 }
 
 void sort_aircraft_flight_count(){
-    
+
 }
 
 void sort_aircraft_identifier()
@@ -31,4 +31,4 @@ void filter_manufacturer()
 
 void get_n_aircrafts()
 
-void write_query2() */
+void write_query2() 

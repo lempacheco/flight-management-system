@@ -15,31 +15,39 @@ void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
 	g_hash_table_insert(passenger_ht, id, passenger);
 }
 
-int validate_passenger(char doc_number[],
-                       char* dob,
-                       Gender gender,
-                       char* email) {
+/*
+	char documentNumber[10]; // 9 digits + '\0'
+	char* firstName;
+	char* lastName;
+	Datetime* dob;
+	char* nationality;
+	Gender gender;
+	char* email;
+	char* phone; // or static array
+	char* address;
+	char* photo; // path
+*/
 
-    if (gender != F && gender != M && gender != O)
-        return 1;
+int validate_passenger(char **attributes, int size_attributes) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    if (!validate_document_number(doc_number))
-        return 1;
-    if (!validate_datetime_value(dob))
-        return 1;
-    if (!validate_email(email))
-        return 1;
-
-    return 0;
+    return (validate_document_number(attributes[0]) &&
+            validate_datetime_value(attributes[3]) &&
+            validate_email(attributes[6]) &&
+            validate_gender(attributes[5])
+           );
 }
-void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int len) {
+
+void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
 
     Gender gender = string_to_gender(attributes[5]);
-   	if (!validate_passenger(attributes[0], attributes[3], gender, attributes[6])){
+    int valid = validate_passenger(attributes, size_attributes);
+
+   	if (!valid){
 
         fprintf(errors_file, "\"");
         int i;
-        for (i=0; i<len-1; i++){
+        for (i=0; i<size_attributes-1; i++){
             fprintf(errors_file, "%s\",\"", attributes[i]);
         }
         fprintf(errors_file, "%s", attributes[i]);

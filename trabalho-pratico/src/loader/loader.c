@@ -2,10 +2,15 @@
 
 typedef struct hashTables {
 	GHashTable* airport_ht;
+	GHashTable* passenger_ht;
+	GHashTable* aircraft_ht;
+	GHashTable* reservation_ht;
+	GHashTable* flight_ht;
 } HashTables;
 
 char* create_filename(const char* data_folder, const char* name){
 
+	if (!data_folder) return NULL;
 	int l1 = strlen(data_folder);
 	int l2 = strlen(name);
 
@@ -23,17 +28,29 @@ char* create_filename(const char* data_folder, const char* name){
 HashTables* create_hash_tables(void){
     HashTables* hts = malloc(sizeof (struct hashTables));
     hts->airport_ht = airport_ht_new();   // <- inicializa aqui
+	hts->passenger_ht = passenger_ht_new();
+	hts->aircraft_ht = aircraft_ht_new();
+	hts->reservation_ht = reservation_ht_new();
+	//hts->flight_ht = flight_ht_new();
+
     return hts;
 }
 
 void destroy_hash_tables(HashTables* hts){
 	g_hash_table_destroy(hts->airport_ht);
+	g_hash_table_destroy(hts->passenger_ht);
+	g_hash_table_destroy(hts->aircraft_ht);
+	g_hash_table_destroy(hts->reservation_ht);
 
 	free(hts);
 }
 
 GHashTable* get_airport_hashTable(HashTables* hts){
 	return hts->airport_ht;
+}
+
+GHashTable* get_passenger_hashTable(HashTables* hts){
+	return hts->passenger_ht;
 }
 
 
@@ -44,10 +61,10 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 	int max_tokens;
 
 	if (model == AIRPORT) max_tokens = MAX_TOKENS_AIRPORTS;
-	if (model == AIRCRAFT) max_tokens = MAX_TOKENS_AIRCRAFTS;
-	if (model == PASSENGER) max_tokens = MAX_TOKENS_PASSENGERS;
-	if (model == FLIGHT) max_tokens = MAX_TOKENS_FLIGHTS;
-	if (model == RESERVATION) max_tokens = MAX_TOKENS_RESERVATIONS;
+	else if (model == AIRCRAFT) max_tokens = MAX_TOKENS_AIRCRAFTS;
+	else if (model == PASSENGER) max_tokens = MAX_TOKENS_PASSENGERS;
+	else if (model == FLIGHT) max_tokens = MAX_TOKENS_FLIGHTS;
+	else max_tokens = MAX_TOKENS_RESERVATIONS;
 
     char line[MAX_LINE_SIZE];
 	char* tokens[max_tokens];
@@ -61,26 +78,31 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 		parse_line(line, tokens, max_tokens);
 
 		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
-		//if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, MAX_TOKENS);
+		if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, max_tokens);
 	}
 
 	fclose(errors_file);
 	fclose(file);
 }
 
-void loader(HashTables* hts){
+void loader(HashTables* hts, const char* dataset_errors){
     //create filenames
-	char* airport_filename = create_filename(DATASET_WITHOUT_ERRORS_FOLDER_PATH, "airports.csv");
-	//char passenger_filemane[] = create_filename(DATASET_WITHOUT_ERRORS_FOLDER_PATH, "passenger.csv");
+	char* airport_filename = create_filename(dataset_errors, "airports.csv");
+	char* passenger_filename = create_filename(dataset_errors, "passengers.csv");
 
 	//create errors filenames
 	char* airport_errors_filename = create_filename(RESULTS_FOLDER_PATH, "airport_errors.csv");
+	char* passenger_errors_filename = create_filename(RESULTS_FOLDER_PATH, "passenger_errors.csv");
+
 	//initialize errors files headers
 
 	//parse files and load hashtables
 	load_model(airport_filename, airport_errors_filename, hts->airport_ht, AIRPORT);
+	load_model(passenger_filename, passenger_errors_filename, hts->passenger_ht, PASSENGER);
 
 	free(airport_filename);
 	free(airport_errors_filename);
+	free(passenger_filename);
+	free(passenger_errors_filename);
 }
 

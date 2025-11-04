@@ -18,7 +18,7 @@ int validate_airport_type (const char* type);
 int validate_email (const char* email);
 int validate_document_number(char* document_number);
 int validate_gender (const char* gender);
-int validate_reservation(Reservation* reservation);
+/* int validate_reservation(Reservation* reservation); */
 int validate_reservation_id(char* reservation_id);
 int validate_flight_ids(char** flight_ids);
 int validate_seat(char* seat);
