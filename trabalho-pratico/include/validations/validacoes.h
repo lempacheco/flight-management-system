@@ -8,9 +8,9 @@
 #include <stdio.h>
 #include <ctype.h>
 #include "../../include/models/reservas.h"
-#include "../../include/loader/loader.h"
 
 int validate_parameter_empty(char**, int);
+void write_to_error_file(FILE* errors_file, char** attributes, int size_attributes);
 int validate_code (char code[]);
 int validate_icao (char icao[]);
 int validate_latitude_longitude (const char* value);

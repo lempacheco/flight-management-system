@@ -25,7 +25,7 @@ int validate_passenger(char doc_number[],
 
     if (!validate_document_number(doc_number))
         return 1;
-    if (!validate_datetime_value(dob))
+    if (!validate_datetime_value(dob, DATE))
         return 1;
     if (!validate_email(email))
         return 1;

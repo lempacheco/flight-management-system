@@ -3,6 +3,7 @@
 
 #include <glib.h>
 #include "../loader/loader.h"
+#include "../queries/query3.h"
 
 void batch();
 

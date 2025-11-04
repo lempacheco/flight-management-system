@@ -34,7 +34,7 @@ void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors
         return;
     }
 
-    if(!validate_datetime_value(attributes[3])) return;
+    if(!validate_datetime_value(attributes[3], YEAR)) return;
     Datetime* year = create_datetime(attributes[3], YEAR);
 
 	Aircraft* aircraft = create_aircraft (attributes[0],

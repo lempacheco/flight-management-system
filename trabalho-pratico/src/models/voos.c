@@ -110,11 +110,15 @@ void set_flight_aircraft(Flight* flight, char aircraft[]){
 }
 
 void set_flight_airline(Flight* flight, char* airline){
-    strcpy(flight->airline, airline);
+    char* temp = flight->airline;
+    flight->airline = strdup(airline);
+    free(temp);
 }
 
 void set_flight_tracking_url(Flight* flight, char* tracking_url){
-    strcpy(flight->tracking_url, tracking_url);
+    char* temp = flight->tracking_url;
+    flight->tracking_url = strdup(tracking_url);
+    free(temp);
 }
 
 /* GETTERS */
@@ -170,11 +174,20 @@ char* get_flight_tracking_url(Flight* flight){
 /* DESTROY */
 void destroy_flight(Flight* flight){
     destroy_datetime(flight->departure);
-    destroy_datetime(flight->actual_departure);
+    if (flight->actual_departure) destroy_datetime(flight->actual_departure);
     destroy_datetime(flight->arrival);
-    destroy_datetime(flight->actual_arrival);
+    if (flight->actual_arrival) destroy_datetime(flight->actual_arrival);
 	free(flight->airline);
 	free(flight->tracking_url);
 
 	free(flight);
+}
+
+void print_flight(Flight* flight){
+    printf("%s; %d; %d; %s; %s; %s; %s; %s", flight->flight_id, flight->gate, flight->status, flight->origin, flight->destination, flight->aircraft, flight->airline, flight->tracking_url);
+    print_datetime_value(flight->departure);
+    print_datetime_value(flight->actual_departure);
+    print_datetime_value(flight->arrival);
+    print_datetime_value(flight->actual_arrival);
+    printf("\n");
 }

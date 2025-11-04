@@ -16,6 +16,17 @@ int validate_parameter_empty(char** attributes, int size_attributes) {
     return r;
 }
 
+void write_to_error_file(FILE* errors_file, char** attributes, int size_attributes){
+    fprintf(errors_file, "\"");
+    int i;
+    for (i=0; i<size_attributes-1; i++){
+        fprintf(errors_file, "%s\",\"", attributes[i]);
+    }
+    fprintf(errors_file, "%s", attributes[i]);
+    fprintf(errors_file, "\"\n");
+    return;
+}
+
 /* VALIDATE AIRPORT PARAMETERS */
 
 int validate_code (char code[]){

@@ -7,6 +7,7 @@
 #include "passenger_loader.h"
 #include "aircraft_loader.h"
 #include "reservation_loader.h"
+#include "flight_loader.h"
 #include "../parser/parser.h"
 
 typedef struct hashTables HashTables;
@@ -36,5 +37,7 @@ HashTables* create_hash_tables();
 void destroy_hash_tables(HashTables* hts);
 void load_model(const char*, const char*, GHashTable*, Model);
 void loader(HashTables*);
+GHashTable* get_flight_ht(HashTables* hts);
+GHashTable* get_airport_ht(HashTables* hts);
 
 #endif
