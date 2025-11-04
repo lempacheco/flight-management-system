@@ -25,4 +25,14 @@ DateTimeTypes get_datetime_type(Datetime*);
 /* DESTROY */
 void destroy_datetime(Datetime*);
 
+void print_datetime_value(Datetime* datetime);
+
+/* HELPERS */
+int datetime_cmp(Datetime* d1, Datetime* d2);//returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
+int get_year(Datetime*);
+int get_month(Datetime*);
+int get_day(Datetime*);
+int get_hour(Datetime*);
+int get_minute(Datetime*);
+
 #endif

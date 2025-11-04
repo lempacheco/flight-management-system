@@ -4,10 +4,12 @@
 //./programa-principal dataset-errors/ input.txt
 
 void batch(int argv, char** argc){
+    printf("Mode: batch\n");
     //initialize hashtables
 	HashTables* hts = create_hash_tables();
 
 	//load hashtables
+	printf("Loading hashtables...\n");
 	loader(hts, argc[1]);
 
 	//initialize queue

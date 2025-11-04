@@ -47,4 +47,6 @@ char* get_flight_tracking_url(Flight*);
 /* DESTROY */
 void destroy_flight(Flight*);
 
+void print_flight(Flight* flight);
+
 #endif
