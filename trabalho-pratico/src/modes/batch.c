@@ -3,7 +3,7 @@
 // make
 //./programa-principal dataset-errors/ input.txt
 
-void batch(int argv, char** argc){
+void batch(__attribute__ ((unused)) int argv, char** argc){
     printf("Mode: batch\n");
     //initialize hashtables
 	HashTables* hts = create_hash_tables();
