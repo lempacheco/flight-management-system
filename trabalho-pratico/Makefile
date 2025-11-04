@@ -19,7 +19,6 @@ programa-testes:
 clean:
 	rm -f programa-*
 	rm -f resultados/*
-	rm -f resultados-esperados/*
 
 .PHONY: programa-debug
 programa-debug:

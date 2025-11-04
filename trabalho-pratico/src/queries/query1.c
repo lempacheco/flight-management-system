@@ -8,7 +8,7 @@ void query1(GHashTable* airport_ht, char code[], const char* filename_output){
 	Airport* a = (Airport*)g_hash_table_lookup(airport_ht, code);
 	if (!a) return;
 
-	FILE* file = fopen(filename_output, "a");
+	FILE* file = fopen(filename_output, "w");
 	if (!file) return;
 
 	const char* name = get_airport_name(a);
@@ -27,8 +27,7 @@ void query1(GHashTable* airport_ht, char code[], const char* filename_output){
 		type = "seaplane_base";
 	}
 
-	fprintf(file, "%s;%s;%s;%s;%s\n", code, name, city, country, type);
+	fprintf(file, "%s,%s,%s,%s,%s\n", code, name, city, country, type);
 
 	fclose(file);
 }
-

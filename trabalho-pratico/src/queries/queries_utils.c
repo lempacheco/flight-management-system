@@ -1,108 +1,10 @@
 #include "../../include/queries/queries_utils.h"
 
-typedef struct command {
-    char *line;
-    struct command *next;
-} Command;
-
-typedef struct queue {
-    Command *front;
-    Command *end;
-} Queue;
-
-Queue* create_queue() {
-    Queue* q = (Queue*) malloc(sizeof(struct queue));
-	if (!q) return NULL;
-    q->front = q->end = NULL;
-    return q;
-}
-
-void free_queue(Queue* q) {
-    if (!q) return;
-
-    Command* current = q->front;
-    while (current != NULL) {
-        Command* next = current->next;
-
-        if (current->line)
-            free(current->line);
-
-        free(current);
-
-        current = next;
-    }
-
-    free(q);
-}
-
-int enqueue(Queue* q, char* value) {
-	if (!q || !value) return 0;
-
-    Command* new_command = (Command*) malloc(sizeof(struct command));
-	if (!new_command) return 0;
-
-    new_command->line = strdup(value);
-	if (!new_command->line) {
-		free(new_command);
-		return 0;
-	}
-    new_command->next = NULL;
-
-    if (q->end == NULL) { // empty queue
-        q->front = q->end = new_command;
-        return 1;
-    }
-
-    q->end->next = new_command;
-    q->end = new_command;
-	return 1;
-}
-
-char* dequeue(Queue* q){
-    if (!q || !q->front) return NULL;
-
-    Command* temp = q->front;
-	char* value = temp->line;
-
-	q->front = temp->next;
-    if (q->front == NULL)
-        q->end = NULL;
-
-    free(temp);
-    return value;
-}
-
-int reader_input(Queue* q, const char* filepath){
-	if (!q || !filepath) return -1;
-
-	FILE* file = fopen(filepath, "r");
-	if (!file) {
-        return -1;
-    }
-
-	char* line = NULL;
-	ssize_t read;
-	size_t len = 0; // will be set by the getline function when allocating space for the string
-	int count = 0;
-
-	while ((read = getline(&line, &len, file)) != -1) {
-  		if (read > 0 && line[read - 1] == '\n') {
-            line[read - 1] = '\0';
-        }
-
-		if (enqueue(q, line) == 0){
-			free(line);
-			fclose(file);
-			return -1;
-		}
-
-		count ++;
-	}
-
-	free(line);
-	fclose(file);
-
-	return count;
+char* create_filename_results(char* results_path, int command_number) {
+    char* filename = malloc(255);//255 bytes is the most a filename can have in most file systems
+    if (!filename) return NULL;
+    sprintf(filename, "%scommand%d_output.txt", results_path, command_number);
+    return filename;
 }
 
 int parse_command(char* line, char* tokens[], int num_tokens){
@@ -119,29 +21,44 @@ int parse_command(char* line, char* tokens[], int num_tokens){
 	return token_count;
 }
 
-void execute_command(Queue* q, HashTables* hts){
-	if (!q) return;
+void execute_command(HashTables* hts, const char* filename){
+    int n_commands_executed = 0;
+    char* result_filename;
+    FILE* file = fopen(filename, "r");
 
-	while(q->front!=NULL){
-		char* tokens [2] = {0};
-		char* line = q->front->line;
+    char line[300];
+    char* tokens[300];
 
-		int count = parse_command(line, tokens, 2);
-    	if (count >= 1 || tokens[0]) {
+    char* result;
+	while((result = fgets(line, 300, file)) != NULL){
+    	if (result[strlen(result) - 1] == '\n') result[strlen(result) - 1] = '\0';
+    	int count = parse_command(line, tokens, 300);
+
+    	if (count >= 1) {
 			if (strcmp(tokens[0], "1") == 0) {
-				if (count >= 2 || tokens[1]){
-					GHashTable* airport_ht = get_airport_hashTable(hts);
-					query1(airport_ht, tokens[1], "resultados/command1_output.txt");
+				if (count == 2){
+					GHashTable* airport_ht = get_airport_ht(hts);
+					n_commands_executed++;
+					result_filename = create_filename_results("resultados/", n_commands_executed);
+					query1(airport_ht, tokens[1], result_filename);
 				}
     		}
 
-			// query2 e query3
+			//query2
+			//
+			if (strcmp(tokens[0], "3") == 0) {
+				if (count == 3){
+				    Datetime* d1 = create_datetime(tokens[1], DATE);
+					Datetime* d2 = create_datetime(tokens[2], DATE);
+					GHashTable* airport_ht = get_airport_ht(hts);
+					GHashTable* flight_ht = get_flight_ht(hts);
+					n_commands_executed++;
+					result_filename = create_filename_results("resultados/", n_commands_executed);
+					query3(d1, d2, flight_ht, airport_ht, result_filename);
+					destroy_datetime(d1);
+					destroy_datetime(d2);
+				}
+    		}
 		}
-
-
-        char* old_line = dequeue(q);
-        if (old_line) free(old_line);
-
 	}
-
 }

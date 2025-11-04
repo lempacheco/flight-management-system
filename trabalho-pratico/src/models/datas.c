@@ -86,8 +86,10 @@ int get_minute(Datetime* datetime){
 
 int datetime_cmp(Datetime* d1, Datetime* d2){//returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
     if (d1 == NULL || d2 == NULL) return -1;
-    if (d1->type != d2->type) return -1;
-    DateTimeTypes type = d1->type;
+
+    DateTimeTypes type1 = d1->type;
+    DateTimeTypes type2 = d2->type;
+
     int year1=0, year2=0,
         month1=0, month2=0,
         day1=0, day2=0,
@@ -97,26 +99,15 @@ int datetime_cmp(Datetime* d1, Datetime* d2){//returns 1 if d1 is more recent, 2
     year1 = get_year(d1);
     year2 = get_year(d2);
 
-    if(type != YEAR){
-        month1 = get_month(d1);
-        month2 = get_month(d2);
-
-        day1 = get_day(d1);
-        day2 = get_day(d2);
-    }
-
-    if (type == DATETIME){
-        hour1 = get_hour(d1);
-        hour2 = get_hour(d2);
-
-        minute1 = get_minute(d1);
-        minute2 = get_minute(d2);
-    }
-
     if (year1 > year2) return 1;
     else if (year1 < year2) return 2;
 
-    if (type == YEAR) return 0;
+    if (type1 == YEAR || type2 == YEAR) return 0;
+
+    month1 = get_month(d1);
+    day1 = get_day(d1);
+    month2 = get_month(d2);
+    day2 = get_day(d2);
 
     if (month1 > month2) return 1;
     else if (month1 < month2) return 2;
@@ -124,7 +115,12 @@ int datetime_cmp(Datetime* d1, Datetime* d2){//returns 1 if d1 is more recent, 2
     if (day1 > day2) return 1;
     else if (day1 < day2) return 2;
 
-    if (type == DATE) return 0;
+    if (type1 == DATE || type2 == DATE) return 0;
+
+    hour1 = get_hour(d1);
+    minute1 = get_minute(d1);
+    hour2 = get_hour(d2);
+    minute2 = get_minute(d2);
 
     if (hour1 > hour2) return 1;
     else if (hour1 < hour2) return 2;
@@ -139,7 +135,7 @@ void print_datetime_value(Datetime* datetime){
     if (datetime){
         if (datetime->value)
             printf("%s %d;", datetime->value, datetime->type);
-            else printf("NULL");
+        else printf("NULL");
     }
     else printf("NULL");
 }

@@ -55,6 +55,9 @@ dkms.conf
 # Ignore CSV files
 *.csv
 
+#Ignore text files
+*.txt
+
 #Ignore IDE related files
 .vscode/
 .clangd

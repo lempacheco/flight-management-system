@@ -32,7 +32,7 @@ HashTables* create_hash_tables(void){
 	hts->passenger_ht = passenger_ht_new();
 	hts->aircraft_ht = aircraft_ht_new();
 	hts->reservation_ht = reservation_ht_new();
-	//hts->flight_ht = flight_ht_new();
+	hts->flight_ht = flight_ht_new();
 
     return hts;
 }
@@ -42,15 +42,12 @@ void destroy_hash_tables(HashTables* hts){
 	g_hash_table_destroy(hts->passenger_ht);
 	g_hash_table_destroy(hts->aircraft_ht);
 	g_hash_table_destroy(hts->reservation_ht);
+	g_hash_table_destroy(hts->flight_ht);
 
 	free(hts);
 }
 
-GHashTable* get_airport_hashTable(HashTables* hts){
-	return hts->airport_ht;
-}
-
-GHashTable* get_passenger_hashTable(HashTables* hts){
+GHashTable* get_passenger_ht(HashTables* hts){
 	return hts->passenger_ht;
 }
 
@@ -89,16 +86,16 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 	fclose(file);
 }
 
-void loader(HashTables* hts, const char* dataset_errors){
+void loader(HashTables* hts, const char* path){
     //create filenames
-	char* airport_filename = create_filename(dataset_errors, "airports.csv");
-	char* passenger_filename = create_filename(dataset_errors, "passengers.csv");
-	char* flight_filename = create_filename(dataset_errors, "flights.csv");
-	char* aircraft_filename = create_filename(dataset_errors, "aircrafts.csv");
-	char* reservation_filename = create_filename(dataset_errors, "reservations.csv");
+	char* airport_filename = create_filename(path, "airports.csv");
+	char* passenger_filename = create_filename(path, "passengers.csv");
+	char* flight_filename = create_filename(path, "flights.csv");
+	char* aircraft_filename = create_filename(path, "aircrafts.csv");
+	char* reservation_filename = create_filename(path, "reservations.csv");
 
 	//create errors filenames
-	printf("Completed\n\tCreating errors filenames...");
+	printf("\tCreating errors filenames...");
 	char* aircraft_errors_filename = create_filename(RESULTS_FOLDER_PATH, "aircraft_errors.csv");
 	char* airport_errors_filename = create_filename(RESULTS_FOLDER_PATH, "airport_errors.csv");
 	char* passenger_errors_filename = create_filename(RESULTS_FOLDER_PATH, "passenger_errors.csv");

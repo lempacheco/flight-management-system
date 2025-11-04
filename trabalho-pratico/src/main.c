@@ -1,7 +1,7 @@
 #include "../include/modes/batch.h"
 
-int main(int argv, char** argc){
-	batch(argv, argc);
+int main(__attribute__ ((unused)) int argv, char** argc){
+	batch(argc);
 
 	return 0;
 }
