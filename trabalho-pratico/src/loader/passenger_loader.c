@@ -31,7 +31,7 @@ void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
 int validate_passenger(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_document_number(attributes[0]) &&
+    return (validate_document_number(attributes[0]) && 
             validate_datetime_value(attributes[3]) &&
             validate_email(attributes[6]) &&
             validate_gender(attributes[5])

@@ -77,8 +77,8 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 		if (result[strlen(result) - 1] == '\n') result[strlen(result) - 1] = '\0';
 		parse_line(line, tokens, max_tokens);
 
-		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
 		if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, max_tokens);
+		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
 	}
 
 	fclose(errors_file);
@@ -97,8 +97,8 @@ void loader(HashTables* hts, const char* dataset_errors){
 	//initialize errors files headers
 
 	//parse files and load hashtables
-	load_model(airport_filename, airport_errors_filename, hts->airport_ht, AIRPORT);
 	load_model(passenger_filename, passenger_errors_filename, hts->passenger_ht, PASSENGER);
+	load_model(airport_filename, airport_errors_filename, hts->airport_ht, AIRPORT);
 
 	free(airport_filename);
 	free(airport_errors_filename);

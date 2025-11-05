@@ -115,10 +115,10 @@ int validate_email (const char* email){
 int validate_document_number(char* document_number){
 	int i,r=1;
 
-    if (document_number == NULL || strlen(document_number)!=9) return 0;
+    if (strlen(document_number)!=9) return 0;
 
     for(i=0; r==1 && i<9; i++){
-        if (!(isdigit(document_number[i]))) r = 0;
+        if (!(document_number[i]>=48 && document_number[i]<=57)) r = 0;
     }
 	return r;
 }
