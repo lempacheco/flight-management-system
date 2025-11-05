@@ -35,7 +35,7 @@ int validate_datetime_value(char* value, DateTimeTypes type){
 	struct tm *t = localtime(&current_time);
 
 	int year, month, day, hour, minute;
-	year = get_hour(d);
+	year = get_year(d);
 	if (year > t->tm_year + 1900) r=0;
 
 	if (type!=YEAR){

@@ -53,6 +53,7 @@ GHashTable* get_passenger_ht(HashTables* hts){
 
 
 void load_model(const char* filename, const char* errors_filename, GHashTable* ht, Model model){
+    int len;
     FILE* file = fopen(filename, "r");
     FILE* errors_file = fopen(errors_filename, "w");
 
@@ -72,13 +73,14 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 
 	// Parse file
 	while ((result = fgets(line, MAX_LINE_SIZE, file)) != NULL) {
-		if (result[strlen(result) - 1] == '\n') result[strlen(result) - 1] = '\0';
+	    len = strlen(result);
+		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
 		parse_line(line, tokens, max_tokens);
 
 		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
 		if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, max_tokens);
-		//if (model == AIRCRAFT) construct_aircraft(tokens, ht, errors_file, max_tokens);
-		//if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
+		if (model == AIRCRAFT) construct_aircraft(tokens, ht, errors_file, max_tokens);
+		if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
 		if (model == FLIGHT) construct_flight(tokens, ht, errors_file, max_tokens);
 	}
 
@@ -104,7 +106,7 @@ void loader(HashTables* hts, const char* path){
 
 	//parse files and load hashtables
 	printf("Completed\n\tParsing models...\n");
-	printf("\tAircraft...");
+	printf("\t\tAircraft...");
 	load_model(aircraft_filename, aircraft_errors_filename, hts->aircraft_ht, AIRCRAFT);
 	printf("Completed\n\t\tAirport...");
 	load_model(airport_filename, airport_errors_filename, hts->airport_ht, AIRPORT);
