@@ -77,11 +77,11 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
 		parse_line(line, tokens, max_tokens);
 
-		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
 		if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, max_tokens);
 		if (model == AIRCRAFT) construct_aircraft(tokens, ht, errors_file, max_tokens);
 		if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
 		if (model == FLIGHT) construct_flight(tokens, ht, errors_file, max_tokens);
+		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
 	}
 
 	fclose(errors_file);
