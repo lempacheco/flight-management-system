@@ -84,10 +84,11 @@ void set_reservation_id(Reservation* reservation, char* reservation_id){
 void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
     int i;
     for(i=0;i<2;i++){
+        free(reservation->flight_ids[i]);
         if(flight_ids[i]!=NULL){
-            free(reservation->flight_ids[i]);
             reservation->flight_ids[i]=strdup(flight_ids[i]);
         }
+        else reservation->flight_ids[i]=strdup("\0");
     }
 }
 
@@ -138,18 +139,19 @@ char** string_to_reservation_flight_ids(char* s){
     if(s[10]==',') n_ids = 2;
     else n_ids = 1;
 
-    char** r = malloc(n_ids * sizeof(char*));
+    char** r = malloc(2 * sizeof(char*));
     if (!r) return NULL;
 
     r[0] = malloc(8*sizeof(char));
     strncpy(r[0], s+2, 7);
     r[0][7] = '\0';
 
+    r[1] = malloc(8*sizeof(char));
     if(n_ids == 2){
-        r[1] = malloc(8*sizeof(char));
         strncpy(r[1], s+14, 7);
         r[1][7] = '\0';
     }
+    else r[1][0]='\0';
 
     return r;
 }
