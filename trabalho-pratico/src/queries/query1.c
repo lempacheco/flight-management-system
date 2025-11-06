@@ -3,13 +3,16 @@
 
 // id -> code
 void query1(GHashTable* airport_ht, char code[], const char* filename_output){
-	if (validate_code(code)==0) return;
+	FILE* file = fopen(filename_output, "w");
+	if (!file) return;
+
+	if (validate_code(code)==0) {
+		fprintf(file, "\n");
+		return;
+	}
 
 	Airport* a = (Airport*)g_hash_table_lookup(airport_ht, code);
 	if (!a) return;
-
-	FILE* file = fopen(filename_output, "w");
-	if (!file) return;
 
 	const char* name = get_airport_name(a);
 	const char* city = get_airport_city(a);

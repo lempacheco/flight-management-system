@@ -23,7 +23,7 @@ int validate_reservation(char **attributes, int size_attributes) {
     );
 }
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht,FILE* errors_file, int size_attributes) {
+void construct_reservation(char **attributes, GHashTable* reservation_ht, FILE* errors_file, int size_attributes) {
   	char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
     int extra_luggage = atoi(attributes[5]);
     int priority_boarding = atoi(attributes[6]);
