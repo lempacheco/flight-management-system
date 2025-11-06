@@ -154,24 +154,24 @@ GHashTable* get_reservation_ht(HashTables* hts){
 void set_flight_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->flight_ht);
 	hts->flight_ht=new_value;
-} 
+}
 
 void set_airport_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->airport_ht);
 	hts->airport_ht=new_value;
-} 
+}
 
 void set_passenger_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->passenger_ht);
 	hts->passenger_ht=new_value;
-} 
+}
 
 void set_aircraft_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->aircraft_ht);
 	hts->aircraft_ht=new_value;
-} 
+}
 
 void set_reservation_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->reservation_ht);
 	hts->reservation_ht=new_value;
-} 
+}

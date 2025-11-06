@@ -38,7 +38,7 @@ int validate_airport(char **attributes, int size_attributes) {
 }
 
 // len -> max_tokens
-void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
+void construct_airport(char **attributes, GHashTable* airport_ht, FILE* errors_file, int size_attributes) {
     // if the line contains an error
     int valid = validate_airport(attributes, size_attributes);
 
@@ -72,5 +72,5 @@ void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int
         return;
     }
 
-  	add_airport(ht, airport);
+  	add_airport(airport_ht, airport);
 }
