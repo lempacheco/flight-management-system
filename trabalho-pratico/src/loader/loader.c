@@ -47,11 +47,6 @@ void destroy_hash_tables(HashTables* hts){
 	free(hts);
 }
 
-GHashTable* get_passenger_ht(HashTables* hts){
-	return hts->passenger_ht;
-}
-
-
 void load_model(const char* filename, const char* errors_filename, GHashTable* ht, Model model){
     int len;
     FILE* file = fopen(filename, "r");
@@ -132,10 +127,24 @@ void loader(HashTables* hts, const char* path){
 	printf("Completed\n");
 }
 
+/* GETTERS */
+
 GHashTable* get_flight_ht(HashTables* hts){
     return hts->flight_ht;
 }
 
 GHashTable* get_airport_ht(HashTables* hts){
     return hts->airport_ht;
+}
+
+GHashTable* get_passenger_ht(HashTables* hts){
+	return hts->passenger_ht;
+}
+
+GHashTable* get_aircraft_ht(HashTables* hts){
+	return hts->aircraft_ht;
+}
+
+GHashTable* get_reservation_ht(HashTables* hts){
+	return hts->reservation_ht;
 }

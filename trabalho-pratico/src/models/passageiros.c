@@ -170,6 +170,7 @@ void destroy_passenger(Passenger* passenger){
 	free(passenger->phone);
 	free(passenger->address);
 	free(passenger->photo);
+	destroy_datetime(passenger->dob);
 
 	free(passenger);
 }

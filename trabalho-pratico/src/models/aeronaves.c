@@ -92,6 +92,7 @@ void destroy_aircraft(Aircraft* aircraft){
     free(aircraft->identifier);
     free(aircraft->manufacturer);
     free(aircraft->model);
+    destroy_datetime(aircraft->year);
 
     free(aircraft);
 }

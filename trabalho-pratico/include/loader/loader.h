@@ -30,15 +30,15 @@ typedef enum model{
     FLIGHT
 }Model;
 
-char* create_filename(const char* data_folder, const char* name);
+char* create_filename(const char*, const char*);
 HashTables* create_hash_tables();
-
-GHashTable* get_passenger_ht(HashTables* hts);
 
 void destroy_hash_tables(HashTables* hts);
 void load_model(const char*, const char*, GHashTable*, Model);
 void loader(HashTables*, const char*);
-GHashTable* get_flight_ht(HashTables* hts);
-GHashTable* get_airport_ht(HashTables* hts);
+
+GHashTable* get_flight_ht(HashTables*);
+GHashTable* get_airport_ht(HashTables*);
+GHashTable* get_passenger_ht(HashTables*);
 
 #endif
