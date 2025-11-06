@@ -3,30 +3,30 @@
 
 typedef struct passenger {
 	char documentNumber[10]; // 9 digits + '\0'
-	char* firstName;
-	char* lastName;
+	const char* firstName;
+	const char* lastName;
 	Datetime* dob;
-	char* nationality;
+	const char* nationality;
 	Gender gender;
-	char* email;
-	char* phone; // or static array
-	char* address;
-	char* photo; // path
+	const char* email;
+	const char* phone; // or static array
+	const char* address;
+	const char* photo; // path
 } Passenger;
 
 
 /* CREATE */
 
 Passenger* create_passenger (char documentNumber[],
-						    char* firstName,
-						    char* lastName,
+						    const char* firstName,
+						    const char* lastName,
 						    Datetime* dob,
-						    char* nationality,
+						    const char* nationality,
 						    Gender gender,
-						    char* email,
-						    char* phone,
-						    char* address,
-						    char* photo) {
+						    const char* email,
+						    const char* phone,
+						    const char* address,
+						    const char* photo) {
 
 	Passenger* passenger = initialize_passenger();
 
@@ -111,13 +111,13 @@ void set_passenger_doc_number (Passenger* passenger, char newValue[]){
 
 void set_passenger_first_name (Passenger* passenger, const char* newValue){
 
-	free(passenger->firstName);
+	free((void*)passenger->firstName);
 	passenger->firstName = strdup(newValue);
 }
 
 void set_passenger_last_name (Passenger* passenger, const char* newValue){
 
-	free(passenger->lastName);
+	free((void*)passenger->lastName);
 	passenger->lastName = strdup(newValue);
 }
 
@@ -127,7 +127,7 @@ void set_passenger_dob (Passenger* passenger, Datetime* newValue){
 
 void set_passenger_nationality (Passenger* passenger, const char* newValue){
 
-	free(passenger->nationality);
+	free((void*)passenger->nationality);
 	passenger->nationality = strdup(newValue);
 }
 
@@ -138,38 +138,38 @@ void set_passenger_gender (Passenger* passenger, Gender newValue){
 
 void set_passenger_email (Passenger* passenger, const char* newValue){
 
-	free(passenger->email);
+	free((void*)passenger->email);
 	passenger->email = strdup(newValue);
 }
 
 void set_passenger_phone (Passenger* passenger, const char* newValue){
 
-	free(passenger->phone);
+	free((void*)passenger->phone);
 	passenger->phone = strdup(newValue);
 }
 
 void set_passenger_address (Passenger* passenger, const char* newValue){
 
-	free(passenger->address);
+	free((void*)passenger->address);
 	passenger->address = strdup(newValue);
 }
 
 void set_passenger_photo (Passenger* passenger, const char* newValue){
 
-	free(passenger->photo);
+	free((void*)passenger->photo);
 	passenger->photo = strdup(newValue);
 }
 
 /* DESTROY */
 void destroy_passenger(Passenger* passenger){
 
-	free(passenger->firstName);
-	free(passenger->lastName);
-	free(passenger->nationality);
-	free(passenger->email);
-	free(passenger->phone);
-	free(passenger->address);
-	free(passenger->photo);
+	free((void*)passenger->firstName);
+	free((void*)passenger->lastName);
+	free((void*)passenger->nationality);
+	free((void*)passenger->email);
+	free((void*)passenger->phone);
+	free((void*)passenger->address);
+	free((void*)passenger->photo);
 
 	free(passenger);
 }

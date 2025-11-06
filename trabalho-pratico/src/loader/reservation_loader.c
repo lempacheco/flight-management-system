@@ -27,6 +27,7 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht, FILE* 
   	char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
     int extra_luggage = atoi(attributes[5]);
     int priority_boarding = atoi(attributes[6]);
+    int i;
 
     if (validate_reservation(attributes, size_attributes)&& validate_flight_ids(flight_ids) && validate_seat(attributes[3]) && validate_extra_luggage(extra_luggage) && validate_priority_boarding(priority_boarding)) {
         fprintf(errors_file, "\"");
@@ -48,6 +49,11 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht, FILE* 
                                      priority_boarding,
                                      attributes[7]
                                     );
+    for(i=0;i<2;i++){
+        if(flight_ids[i]!=NULL){
+            free(flight_ids[i]);
+        }
+    }
     if (!reservation){
         printf("ERROR: unallocated memory");
         return;

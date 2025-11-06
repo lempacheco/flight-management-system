@@ -47,11 +47,6 @@ void destroy_hash_tables(HashTables* hts){
 	free(hts);
 }
 
-GHashTable* get_passenger_ht(HashTables* hts){
-	return hts->passenger_ht;
-}
-
-
 void load_model(const char* filename, const char* errors_filename, GHashTable* ht, Model model){
     int len;
     FILE* file = fopen(filename, "r");
@@ -107,15 +102,15 @@ void loader(HashTables* hts, const char* path){
 	//parse files and load hashtables
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	load_model(aircraft_filename, aircraft_errors_filename, hts->aircraft_ht, AIRCRAFT);
+	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht (hts), AIRCRAFT);
 	printf("Completed\n\t\tAirport...");
-	load_model(airport_filename, airport_errors_filename, hts->airport_ht, AIRPORT);
+	load_model(airport_filename, airport_errors_filename, get_airport_ht(hts), AIRPORT);
 	printf("Completed\n\t\tFlight...");
-	load_model(flight_filename, flight_errors_filename, hts->flight_ht, FLIGHT);
+	load_model(flight_filename, flight_errors_filename, get_flight_ht(hts), FLIGHT);
 	printf("Completed\n\t\tPassenger...");
-	load_model(passenger_filename, passenger_errors_filename, hts->passenger_ht, PASSENGER);
+	load_model(passenger_filename, passenger_errors_filename, get_passenger_ht(hts), PASSENGER);
 	printf("Completed\n\t\tReservation...");
- 	load_model(reservation_filename, reservation_errors_filename, hts->reservation_ht, RESERVATION);
+ 	load_model(reservation_filename, reservation_errors_filename, get_reservation_ht(hts), RESERVATION);
 	printf("Completed\n");
 
 	printf("\tFreeing filenames...");
@@ -132,6 +127,8 @@ void loader(HashTables* hts, const char* path){
 	printf("Completed\n");
 }
 
+/* GETTERS */
+
 GHashTable* get_flight_ht(HashTables* hts){
     return hts->flight_ht;
 }
@@ -139,3 +136,42 @@ GHashTable* get_flight_ht(HashTables* hts){
 GHashTable* get_airport_ht(HashTables* hts){
     return hts->airport_ht;
 }
+
+GHashTable* get_passenger_ht(HashTables* hts){
+	return hts->passenger_ht;
+}
+
+GHashTable* get_aircraft_ht(HashTables* hts){
+	return hts->aircraft_ht;
+}
+
+GHashTable* get_reservation_ht(HashTables* hts){
+	return hts->reservation_ht;
+}
+
+/* SETTERS */
+
+void set_flight_ht(HashTables* hts, GHashTable* new_value){
+	g_hash_table_destroy(hts->flight_ht);
+	hts->flight_ht=new_value;
+} 
+
+void set_airport_ht(HashTables* hts, GHashTable* new_value){
+	g_hash_table_destroy(hts->airport_ht);
+	hts->airport_ht=new_value;
+} 
+
+void set_passenger_ht(HashTables* hts, GHashTable* new_value){
+	g_hash_table_destroy(hts->passenger_ht);
+	hts->passenger_ht=new_value;
+} 
+
+void set_aircraft_ht(HashTables* hts, GHashTable* new_value){
+	g_hash_table_destroy(hts->aircraft_ht);
+	hts->aircraft_ht=new_value;
+} 
+
+void set_reservation_ht(HashTables* hts, GHashTable* new_value){
+	g_hash_table_destroy(hts->reservation_ht);
+	hts->reservation_ht=new_value;
+} 

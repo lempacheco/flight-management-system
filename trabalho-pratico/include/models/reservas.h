@@ -9,7 +9,7 @@
 typedef struct reservation Reservation;
 
 Reservation* init_reservation();
-Reservation* create_reservation(char*, char**, char*, char*, float, int, int, char*);
+Reservation* create_reservation(char[], char*[], char[], char[], float, int, int, const char*);
 
 char* get_reservation_id(Reservation*);
 char** get_reservation_flight_ids(Reservation*);
@@ -17,16 +17,16 @@ char* get_reservation_document_number(Reservation*);
 char* get_reservation_seat(Reservation*);
 float get_reservation_price(Reservation*);
 int get_reservation_extra_luggage(Reservation*);
-char* get_reservation_qr_code(Reservation*);
+const char* get_reservation_qr_code(Reservation*);
 
-void set_reservation_id(Reservation*, char*);
-void set_reservation_flight_ids(Reservation*, char**);
-void set_reservation_document_number(Reservation*, char*);
-void set_reservation_seat(Reservation*, char*);
+void set_reservation_id(Reservation*, char[]);
+void set_reservation_flight_ids(Reservation*, char*[]);
+void set_reservation_document_number(Reservation*, char[]);
+void set_reservation_seat(Reservation*, char[]);
 void set_reservation_price(Reservation*, float);
 void set_reservation_extra_luggage(Reservation*, int);
 void set_reservation_priority_boarding(Reservation*, int);
-void set_reservation_qr_code(Reservation*, char*);
+void set_reservation_qr_code(Reservation*, const char*);
 
 void destroy_reservation(Reservation*);
 

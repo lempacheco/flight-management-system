@@ -2,9 +2,9 @@
 
 typedef struct airport {
 	char code[4]; // IATA: 3 letter code + '\0'
-	char* name;
-	char* city;
-	char* country;
+	const char* name;
+	const char* city;
+	const char* country;
 	float latitude;
 	float longitude;
 	char icao[5]; // ICAO: 4 letter code + '\0'
@@ -25,9 +25,9 @@ Airport* initialize_airport(){
 }
 
 Airport* create_airport(char code[],
-					   char* name,
-					   char* city,
-					   char* country,
+					   const char* name,
+					   const char* city,
+					   const char* country,
 					   float latitude,
 					   float longitude,
 					   char icao[],
@@ -98,19 +98,19 @@ void set_airport_code (Airport* airport, char new_value[]){
 
 void set_airport_name (Airport* airport, const char* new_value){
 
-	free(airport->name);
+	free((void*)airport->name);
 	airport->name = strdup(new_value);
 }
 
 void set_airport_city (Airport* airport, const char* new_value){
 
-	free(airport->city);
+	free((void*)airport->city);
 	airport->city = strdup(new_value);
 }
 
 void set_airport_country (Airport* airport, const char* new_value){
 
-	free(airport->country);
+	free((void*)airport->country);
 	airport->country = strdup(new_value);
 }
 
@@ -138,9 +138,9 @@ void set_airport_type (Airport* airport, AirportTypes new_value){
 
 void destroy_airport (Airport* airport){
 
-	free(airport->name);
-	free(airport->city);
-	free(airport->country);
+	free((void*)airport->name);
+	free((void*)airport->city);
+	free((void*)airport->country);
 
 	free(airport);
 }

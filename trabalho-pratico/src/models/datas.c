@@ -1,7 +1,7 @@
 #include "../../include/models/datas.h"
 
 typedef struct datetime{
-	char* value;
+	const char* value;
 	DateTimeTypes type;
 }Datetime;
 
@@ -12,7 +12,7 @@ Datetime* initialize_datetime(){
 	return datetime;
 }
 
-Datetime* create_datetime(char* value, DateTimeTypes type){
+Datetime* create_datetime(const char* value, DateTimeTypes type){
     Datetime* new_datetime = initialize_datetime();
 
 	set_datetime_value(new_datetime, value);
@@ -23,8 +23,8 @@ Datetime* create_datetime(char* value, DateTimeTypes type){
 
 /* SETTERS */
 
-void set_datetime_value(Datetime* datetime, char* n_value){
-	free(datetime->value);
+void set_datetime_value(Datetime* datetime, const char* n_value){
+	free((void*)datetime->value);
 	datetime->value = strdup(n_value);
 }
 
@@ -34,7 +34,7 @@ void set_datetime_type(Datetime* datetime, DateTimeTypes n_type){
 
 /* GETTERS */
 
-char* get_datetime_value(Datetime* datetime){
+const char* get_datetime_value(Datetime* datetime){
     return datetime->value;
 }
 
@@ -44,7 +44,7 @@ DateTimeTypes get_datetime_type(Datetime* datetime){
 
 /* DESTROY */
 void destroy_datetime(Datetime* datetime){
-    if (datetime->value) free(datetime->value);
+    if (datetime->value) free((void*)datetime->value);
     if (datetime) free(datetime);
 }
 

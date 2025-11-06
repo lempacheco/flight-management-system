@@ -13,7 +13,6 @@
 typedef struct hashTables HashTables;
 
 #define MAX_LINE_SIZE 16384
-
 #define MAX_TOKENS_AIRPORTS 8
 #define MAX_TOKENS_AIRCRAFTS 6
 #define MAX_TOKENS_PASSENGERS 10
@@ -38,7 +37,15 @@ GHashTable* get_passenger_ht(HashTables* hts);
 void destroy_hash_tables(HashTables* hts);
 void load_model(const char*, const char*, GHashTable*, Model);
 void loader(HashTables*, const char*);
-GHashTable* get_flight_ht(HashTables* hts);
-GHashTable* get_airport_ht(HashTables* hts);
+GHashTable* get_flight_ht(HashTables*);
+GHashTable* get_airport_ht(HashTables*);
+GHashTable* get_passenger_ht(HashTables*);
+GHashTable* get_aircraft_ht(HashTables*);
+GHashTable* get_reservation_ht(HashTables*);
+void set_flight_ht(HashTables*, GHashTable*);
+void set_aircraft_ht(HashTables*, GHashTable*);
+void set_passenger_ht(HashTables*, GHashTable*);
+void set_aircraft_ht(HashTables*, GHashTable*);
+void set_reservation_ht(HashTables*, GHashTable*);
 
 #endif

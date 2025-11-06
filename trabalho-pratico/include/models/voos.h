@@ -12,7 +12,7 @@ typedef enum flightStatus{
 typedef struct flight Flight;
 
 Flight* initialize_flight();
-Flight* create_flight(char[], Datetime*, Datetime*, Datetime*, Datetime*, int, FlightStatus, char[], char[], char[], char*, char*);
+Flight* create_flight(char[], Datetime*, Datetime*, Datetime*, Datetime*, int, FlightStatus, char[], char[], char[], const char*, const char*);
 
 /* SETTERS */
 
@@ -26,8 +26,8 @@ void set_flight_status(Flight*, FlightStatus);
 void set_flight_origin(Flight*, char[]);
 void set_flight_destination(Flight*, char[]);
 void set_flight_aircraft(Flight*, char[]);
-void set_flight_airline(Flight*, char*);
-void set_flight_tracking_url(Flight*, char*);
+void set_flight_airline(Flight*, const char*);
+void set_flight_tracking_url(Flight*, const char*);
 
 /* GETTERS */
 
@@ -41,12 +41,12 @@ FlightStatus get_flight_status(Flight*);
 char* get_flight_origin(Flight*);
 char* get_flight_destination(Flight*);
 char* get_flight_aircraft(Flight*);
-char* get_flight_airline(Flight*);
-char* get_flight_tracking_url(Flight*);
+const char* get_flight_airline(Flight*);
+const char* get_flight_tracking_url(Flight*);
 
 /* DESTROY */
 void destroy_flight(Flight*);
 
-void print_flight(Flight* flight);
+void print_flight(Flight*);
 
 #endif

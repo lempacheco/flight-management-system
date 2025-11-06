@@ -8,7 +8,7 @@ typedef struct reservation{
     float price;
     int extra_luggage; // 1 or 0
     int priority_boarding;//1 ou 0;
-    char* qr_code;
+    const char* qr_code;
 }Reservation;
 
 Reservation* init_reservation(){
@@ -25,7 +25,7 @@ Reservation* init_reservation(){
     return reservation;
 }
 
-Reservation* create_reservation(char* reservation_id, char** flight_ids, char* document_num, char* seat, float price, int lug, int priority,char* qr){
+Reservation* create_reservation(char* reservation_id, char** flight_ids, char* document_num, char* seat, float price, int lug, int priority, const char* qr){
     Reservation* r= init_reservation();
 
     set_reservation_id(r, reservation_id);
@@ -71,7 +71,7 @@ int get_reservation_priority_boarding(Reservation* reservation){
     return reservation->priority_boarding;
 }
 
-char* get_reservation_qr_code(Reservation* reservation){
+const char* get_reservation_qr_code(Reservation* reservation){
     return reservation->qr_code;
 }
 
@@ -112,8 +112,8 @@ void set_reservation_priority_boarding(Reservation* reservation, int priority_bo
     reservation->priority_boarding=priority_boarding;
 }
 
-void set_reservation_qr_code(Reservation* reservation, char* qr_code){
-    free(reservation->qr_code);
+void set_reservation_qr_code(Reservation* reservation, const char* qr_code){
+    free((void*)reservation->qr_code);
 	reservation->qr_code = strdup(qr_code);
 }
 
@@ -124,10 +124,10 @@ void destroy_reservation(Reservation* reservation){
 
     for(i=0;i<2;i++){
         if(reservation->flight_ids[i]!=NULL){
-            free(reservation->flight_ids[i]);
+            free((void*)reservation->flight_ids[i]);
         }
     }
-    free(reservation->qr_code);
+    free((void*)reservation->qr_code);
     free(reservation);
 
 }

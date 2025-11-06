@@ -11,8 +11,8 @@ typedef struct flight{
     char origin[4];
     char destination[4];
     char aircraft[9];
-    char* airline;
-    char* tracking_url;
+    const char* airline;
+    const char* tracking_url;
 }Flight;
 
 Flight* initialize_flight(){
@@ -45,8 +45,8 @@ Flight* create_flight(char flight_id[],
                         char origin[],
                         char destination[],
                         char aircraft[],
-                        char* airline,
-                        char* tracking_url){
+                        const char* airline,
+                        const char* tracking_url){
 
 	Flight* new_flight = initialize_flight();
 
@@ -109,16 +109,16 @@ void set_flight_aircraft(Flight* flight, char aircraft[]){
     strcpy(flight->aircraft, aircraft);
 }
 
-void set_flight_airline(Flight* flight, char* airline){
-    char* temp = flight->airline;
+void set_flight_airline(Flight* flight, const char* airline){
+    const char* temp = flight->airline;
     flight->airline = strdup(airline);
-    free(temp);
+    free((void*)temp);
 }
 
-void set_flight_tracking_url(Flight* flight, char* tracking_url){
-    char* temp = flight->tracking_url;
+void set_flight_tracking_url(Flight* flight, const char* tracking_url){
+    const char* temp = flight->tracking_url;
     flight->tracking_url = strdup(tracking_url);
-    free(temp);
+    free((void*)temp);
 }
 
 /* GETTERS */
@@ -163,11 +163,11 @@ char* get_flight_aircraft(Flight* flight){
     return flight->aircraft;
 }
 
-char* get_flight_airline(Flight* flight){
+const char* get_flight_airline(Flight* flight){
     return flight->airline;
 }
 
-char* get_flight_tracking_url(Flight* flight){
+const char* get_flight_tracking_url(Flight* flight){
     return flight->tracking_url;
 }
 
@@ -177,8 +177,8 @@ void destroy_flight(Flight* flight){
     if (flight->actual_departure) destroy_datetime(flight->actual_departure);
     destroy_datetime(flight->arrival);
     if (flight->actual_arrival) destroy_datetime(flight->actual_arrival);
-	free(flight->airline);
-	free(flight->tracking_url);
+	free((void*)flight->airline);
+	free((void*)flight->tracking_url);
 
 	free(flight);
 }

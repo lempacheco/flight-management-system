@@ -8,9 +8,9 @@
 #include "../validations/datetime_validation.h"
 
 GHashTable* passenger_ht_new();
-void add_passenger(GHashTable* passenger_ht, Passenger* passenger);
-int validate_passenger(char** attributes, int size_attributes);
-void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int len);
+void add_passenger(GHashTable*, Passenger*);
+int validate_passenger(char**, int);
+void construct_passenger(char **, GHashTable*, FILE*, int);
 
 
 #endif

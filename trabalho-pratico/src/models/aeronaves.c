@@ -1,9 +1,9 @@
 #include "../../include/models/aeronaves.h"
 
 typedef struct aircraft {
-	char* identifier;
-	char* manufacturer;
-	char* model;
+	const char* identifier;
+	const char* manufacturer;
+	const char* model;
 	Datetime* year;
 	int capacity;
 	int range;
@@ -20,7 +20,7 @@ Aircraft* init_aircraft(){
     return aircraft;
 }
 
-Aircraft* create_aircraft(char* identifier, char* manufacturer, char* model, Datetime* year, int capacity, int range){
+Aircraft* create_aircraft(const char* identifier, const char* manufacturer, const char* model, Datetime* year, int capacity, int range){
     Aircraft* a= init_aircraft();
 
     set_aircraft_identifier(a, identifier);
@@ -33,15 +33,15 @@ Aircraft* create_aircraft(char* identifier, char* manufacturer, char* model, Dat
     return a;
 }
 
-char* get_aircraft_identifier(Aircraft* aircraft){
+const char* get_aircraft_identifier(Aircraft* aircraft){
     return aircraft->identifier;
 }
 
-char* get_aircraft_manufacturer(Aircraft* aircraft){
+const char* get_aircraft_manufacturer(Aircraft* aircraft){
     return aircraft->manufacturer;
 }
 
-char* get_aircraft_model(Aircraft* aircraft){
+const char* get_aircraft_model(Aircraft* aircraft){
     return aircraft->model;
 }
 
@@ -59,18 +59,18 @@ int get_aircraft_range(Aircraft* aircraft){
 
 /* SETTERS */
 
-void set_aircraft_identifier(Aircraft* aircraft, char* identifier){
-    free(aircraft->identifier);
+void set_aircraft_identifier(Aircraft* aircraft, const char* identifier){
+    free((void*)aircraft->identifier);
 	aircraft->identifier = strdup(identifier);
 }
 
-void set_aircraft_manufacturer(Aircraft* aircraft, char* manufacterer){
-    free(aircraft->manufacturer);
+void set_aircraft_manufacturer(Aircraft* aircraft, const char* manufacterer){
+    free((void*)aircraft->manufacturer);
 	aircraft->manufacturer = strdup(manufacterer);
 }
 
-void set_aircraft_model(Aircraft* aircraft, char* model){
-    free(aircraft->model);
+void set_aircraft_model(Aircraft* aircraft, const char* model){
+    free((void*)aircraft->model);
 	aircraft->model = strdup(model);
 }
 
@@ -89,9 +89,9 @@ void set_aircraft_range(Aircraft* aircraft, int range){
 /* DESTROY */
 
 void destroy_aircraft(Aircraft* aircraft){
-    free(aircraft->identifier);
-    free(aircraft->manufacturer);
-    free(aircraft->model);
+    free((void*)aircraft->identifier);
+    free((void*)aircraft->manufacturer);
+    free((void*)aircraft->model);
 
     free(aircraft);
 }
