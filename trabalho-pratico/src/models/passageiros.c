@@ -15,8 +15,6 @@ typedef struct passenger {
 } Passenger;
 
 
-/* CREATE */
-
 Passenger* create_passenger (char documentNumber[],
 						    const char* firstName,
 						    const char* lastName,

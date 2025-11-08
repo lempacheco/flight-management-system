@@ -7,11 +7,11 @@ typedef struct reservation{
     char seat[4]; // 2 digits folowed by 1 char
     float price;
     int extra_luggage; // 1 or 0
-    int priority_boarding;//1 ou 0;
+    int priority_boarding; //1 ou 0;
     const char* qr_code;
 }Reservation;
 
-Reservation* init_reservation(){
+Reservation* initialize_reservation(){
     Reservation* reservation= malloc(sizeof(Reservation));
     if (!reservation) return NULL;
 
@@ -25,8 +25,15 @@ Reservation* init_reservation(){
     return reservation;
 }
 
-Reservation* create_reservation(char* reservation_id, char** flight_ids, char* document_num, char* seat, float price, int lug, int priority, const char* qr){
-    Reservation* r= init_reservation();
+Reservation* create_reservation(char* reservation_id,
+                                char** flight_ids,
+                                char* document_num,
+                                char* seat,
+                                float price,
+                                int lug,
+                                int priority,
+                                const char* qr){
+    Reservation* r = initialize_reservation();
 
     set_reservation_id(r, reservation_id);
     set_reservation_flight_ids(r, flight_ids);

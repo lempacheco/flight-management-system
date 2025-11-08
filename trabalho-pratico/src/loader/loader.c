@@ -85,11 +85,11 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 
 void loader(HashTables* hts, const char* path){
     //create filenames
-	char* airport_filename = create_filename(path, "airports.csv");
-	char* passenger_filename = create_filename(path, "passengers.csv");
-	char* flight_filename = create_filename(path, "flights.csv");
-	char* aircraft_filename = create_filename(path, "aircrafts.csv");
-	char* reservation_filename = create_filename(path, "reservations.csv");
+	char* airport_filename = create_filename(path, "/airports.csv");
+	char* passenger_filename = create_filename(path, "/passengers.csv");
+	char* flight_filename = create_filename(path, "/flights.csv");
+	char* aircraft_filename = create_filename(path, "/aircrafts.csv");
+	char* reservation_filename = create_filename(path, "/reservations.csv");
 
 	//create errors filenames
 	printf("\tCreating errors filenames...");
@@ -102,7 +102,7 @@ void loader(HashTables* hts, const char* path){
 	//parse files and load hashtables
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht (hts), AIRCRAFT);
+	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht(hts), AIRCRAFT);
 	printf("Completed\n\t\tAirport...");
 	load_model(airport_filename, airport_errors_filename, get_airport_ht(hts), AIRPORT);
 	printf("Completed\n\t\tFlight...");
