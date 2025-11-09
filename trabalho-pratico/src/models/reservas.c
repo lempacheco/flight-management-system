@@ -7,11 +7,11 @@ typedef struct reservation{
     char seat[4]; // 2 digits folowed by 1 char
     float price;
     int extra_luggage; // 1 or 0
-    int priority_boarding;//1 ou 0;
+    int priority_boarding; //1 ou 0;
     const char* qr_code;
 }Reservation;
 
-Reservation* init_reservation(){
+Reservation* initialize_reservation(){
     Reservation* reservation= malloc(sizeof(Reservation));
     if (!reservation) return NULL;
 
@@ -25,8 +25,15 @@ Reservation* init_reservation(){
     return reservation;
 }
 
-Reservation* create_reservation(char* reservation_id, char** flight_ids, char* document_num, char* seat, float price, int lug, int priority, const char* qr){
-    Reservation* r= init_reservation();
+Reservation* create_reservation(char* reservation_id,
+                                char** flight_ids,
+                                char* document_num,
+                                char* seat,
+                                float price,
+                                int lug,
+                                int priority,
+                                const char* qr){
+    Reservation* r = initialize_reservation();
 
     set_reservation_id(r, reservation_id);
     set_reservation_flight_ids(r, flight_ids);
@@ -88,7 +95,7 @@ void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
         if(flight_ids[i]!=NULL){
             reservation->flight_ids[i]=strdup(flight_ids[i]);
         }
-        else reservation->flight_ids[i]=strdup("\0");
+        else reservation->flight_ids[i] = NULL;
     }
 }
 
@@ -133,6 +140,7 @@ void destroy_reservation(Reservation* reservation){
 }
 
 /* HELPERS */
+
 char** string_to_reservation_flight_ids(char* s){
     int n_ids;
 
@@ -146,14 +154,22 @@ char** string_to_reservation_flight_ids(char* s){
     strncpy(r[0], s+2, 7);
     r[0][7] = '\0';
 
-    r[1] = malloc(8*sizeof(char));
     if(n_ids == 2){
+        r[1] = malloc(8*sizeof(char));
+        if (!r[1]) { free(r[0]); free(r); return NULL; }
         strncpy(r[1], s+14, 7);
         r[1][7] = '\0';
     }
-    else r[1][0]='\0';
+    else r[1] = NULL;
 
     return r;
+}
+
+int string_to_bool(char* str){
+    if (strcmp(str, "true")==0) return 1;
+    else if (strcmp(str, "false")==0) return 0;
+    
+    return -1;
 }
 
 /* MAIN TESTES */

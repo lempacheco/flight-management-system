@@ -65,8 +65,10 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 
 	// Skip headers of the file
 	char* result = fgets(line, MAX_LINE_SIZE, file);
+	fprintf(errors_file, "%s", result);
 
 	// Parse file
+	int n=0;
 	while ((result = fgets(line, MAX_LINE_SIZE, file)) != NULL) {
 	    len = strlen(result);
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
@@ -77,6 +79,9 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
  		if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
 		if (model == FLIGHT) construct_flight(tokens, ht, errors_file, max_tokens);
 		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
+
+		n++;
+		if (n > 1552170) printf("%s\n", result);
 	}
 
 	fclose(errors_file);
@@ -85,11 +90,11 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 
 void loader(HashTables* hts, const char* path){
     //create filenames
-	char* airport_filename = create_filename(path, "airports.csv");
-	char* passenger_filename = create_filename(path, "passengers.csv");
-	char* flight_filename = create_filename(path, "flights.csv");
-	char* aircraft_filename = create_filename(path, "aircrafts.csv");
-	char* reservation_filename = create_filename(path, "reservations.csv");
+	char* airport_filename = create_filename(path, "/airports.csv");
+	char* passenger_filename = create_filename(path, "/passengers.csv");
+	char* flight_filename = create_filename(path, "/flights.csv");
+	char* aircraft_filename = create_filename(path, "/aircrafts.csv");
+	char* reservation_filename = create_filename(path, "/reservations.csv");
 
 	//create errors filenames
 	printf("\tCreating errors filenames...");
@@ -99,18 +104,21 @@ void loader(HashTables* hts, const char* path){
 	char* flight_errors_filename = create_filename(RESULTS_FOLDER_PATH, "flight_errors.csv");
 	char* reservation_errors_filename = create_filename(RESULTS_FOLDER_PATH, "reservation_errors.csv");
 
+	// firts lines
+
 	//parse files and load hashtables
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht (hts), AIRCRAFT);
+	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht(hts), AIRCRAFT);
 	printf("Completed\n\t\tAirport...");
 	load_model(airport_filename, airport_errors_filename, get_airport_ht(hts), AIRPORT);
-	printf("Completed\n\t\tFlight...");
-	load_model(flight_filename, flight_errors_filename, get_flight_ht(hts), FLIGHT);
 	printf("Completed\n\t\tPassenger...");
 	load_model(passenger_filename, passenger_errors_filename, get_passenger_ht(hts), PASSENGER);
 	printf("Completed\n\t\tReservation...");
  	load_model(reservation_filename, reservation_errors_filename, get_reservation_ht(hts), RESERVATION);
+	printf("Completed\n\t\tFlight...");
+	load_model(flight_filename, flight_errors_filename, get_flight_ht(hts), FLIGHT);
+
 	printf("Completed\n");
 
 	printf("\tFreeing filenames...");
@@ -154,24 +162,24 @@ GHashTable* get_reservation_ht(HashTables* hts){
 void set_flight_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->flight_ht);
 	hts->flight_ht=new_value;
-} 
+}
 
 void set_airport_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->airport_ht);
 	hts->airport_ht=new_value;
-} 
+}
 
 void set_passenger_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->passenger_ht);
 	hts->passenger_ht=new_value;
-} 
+}
 
 void set_aircraft_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->aircraft_ht);
 	hts->aircraft_ht=new_value;
-} 
+}
 
 void set_reservation_ht(HashTables* hts, GHashTable* new_value){
 	g_hash_table_destroy(hts->reservation_ht);
 	hts->reservation_ht=new_value;
-} 
+}

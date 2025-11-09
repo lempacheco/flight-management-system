@@ -16,11 +16,12 @@ void add_flight(GHashTable* flight_ht, Flight* flight){
 }
 
 // len -> max_tokens
-void construct_flight(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
+void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_file, int size_attributes) {
     // if the line contains an error
     int valid = validate_flight_syntactic(attributes, size_attributes);
 
     if (!valid) {
+
         write_to_error_file(errors_file, attributes, size_attributes);
         return;
     }
@@ -68,5 +69,5 @@ void construct_flight(char **attributes, GHashTable* ht, FILE* errors_file, int 
         return;
     }
 
-  	add_flight(ht, flight);
+  	add_flight(flight_ht, flight);
 }

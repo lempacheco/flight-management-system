@@ -1,8 +1,9 @@
 #include "../../include/queries/queries_utils.h"
 
 char* create_filename_results(char* results_path, int command_number) {
-    char* filename = malloc(255);//255 bytes is the most a filename can have in most file systems
-    if (!filename) return NULL;
+    char* filename = malloc(255); //255 bytes is the most a filename can have in most file systems
+
+	if (!filename) return NULL;
     sprintf(filename, "%scommand%d_output.txt", results_path, command_number);
     return filename;
 }
@@ -41,6 +42,7 @@ void execute_command(HashTables* hts, const char* filename){
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
 					query1(airport_ht, tokens[1], result_filename);
+					free(result_filename);
 				}
     		}
 			if (strcmp(tokens[0], "2") == 0) {
@@ -63,8 +65,10 @@ void execute_command(HashTables* hts, const char* filename){
 					query3(d1, d2, flight_ht, airport_ht, result_filename);
 					destroy_datetime(d1);
 					destroy_datetime(d2);
+					free(result_filename);
 				}
     		}
 		}
 	}
+
 }

@@ -25,6 +25,7 @@ void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors
     int valid = validate_aircraft(attributes, size_attributes);
 
     if (!valid){
+
         fprintf(errors_file, "\"");
         int i;
         for (i=0; i<size_attributes-1; i++){

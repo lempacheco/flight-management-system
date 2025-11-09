@@ -31,14 +31,14 @@ void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
 int validate_passenger(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_document_number(attributes[0]) &&
+    return (validate_passenger_document_number(attributes[0]) &&
             validate_datetime_value(attributes[3], DATE) &&
-            validate_email(attributes[6]) &&
-            validate_gender(attributes[5])
+            validate_passenger_email(attributes[6]) &&
+            validate_passenger_gender(attributes[5])
            );
 }
 
-void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
+void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* errors_file, int size_attributes) {
 
     Gender gender = string_to_gender(attributes[5]);
     int valid = validate_passenger(attributes, size_attributes);
@@ -73,5 +73,5 @@ void construct_passenger(char **attributes, GHashTable* ht, FILE* errors_file, i
         printf("ERROR: unallocated memory");
         return;
     }
-  	add_passenger(ht, passenger);
+  	add_passenger(passenger_ht, passenger);
 }

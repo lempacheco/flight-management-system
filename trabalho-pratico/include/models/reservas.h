@@ -8,7 +8,7 @@
 
 typedef struct reservation Reservation;
 
-Reservation* init_reservation();
+Reservation* initialize_reservation();
 Reservation* create_reservation(char[], char*[], char[], char[], float, int, int, const char*);
 
 char* get_reservation_id(Reservation*);
@@ -31,5 +31,6 @@ void set_reservation_qr_code(Reservation*, const char*);
 void destroy_reservation(Reservation*);
 
 char** string_to_reservation_flight_ids(char*);
+int string_to_bool(char* str);
 
 #endif

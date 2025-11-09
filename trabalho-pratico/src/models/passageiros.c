@@ -15,8 +15,6 @@ typedef struct passenger {
 } Passenger;
 
 
-/* CREATE */
-
 Passenger* create_passenger (char documentNumber[],
 						    const char* firstName,
 						    const char* lastName,
@@ -51,6 +49,7 @@ Passenger* initialize_passenger(){
 	passenger->documentNumber[0] = '\0';
 	passenger->firstName = NULL;
 	passenger->lastName = NULL;
+	passenger->dob = NULL;
 	passenger->nationality = NULL;
 	passenger->email = NULL;
 	passenger->phone = NULL;
@@ -170,6 +169,8 @@ void destroy_passenger(Passenger* passenger){
 	free((void*)passenger->phone);
 	free((void*)passenger->address);
 	free((void*)passenger->photo);
+	if (passenger->dob)
+        destroy_datetime(passenger->dob);
 
 	free(passenger);
 }

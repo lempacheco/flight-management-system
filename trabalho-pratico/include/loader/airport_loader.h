@@ -1,7 +1,8 @@
 #ifndef AIRPORTLOADER_H
 #define AIRPORTLOADER_H
 
-#include "../validations/validacoes.h"
+#include "../validations/utils_validation.h"
+#include "../validations/airport_validation.h"
 #include <glib.h>
 #include <string.h>
 #include "../models/aeroportos.h"

@@ -7,6 +7,7 @@ typedef struct datetime{
 
 Datetime* initialize_datetime(){
 	Datetime* datetime = malloc(sizeof(struct datetime));
+
 	datetime->value = NULL;
 	datetime->type = -1;
 	return datetime;
@@ -14,7 +15,6 @@ Datetime* initialize_datetime(){
 
 Datetime* create_datetime(const char* value, DateTimeTypes type){
     Datetime* new_datetime = initialize_datetime();
-
 	set_datetime_value(new_datetime, value);
 	set_datetime_type(new_datetime, type);
 
@@ -43,12 +43,14 @@ DateTimeTypes get_datetime_type(Datetime* datetime){
 }
 
 /* DESTROY */
+
 void destroy_datetime(Datetime* datetime){
     if (datetime->value) free((void*)datetime->value);
     if (datetime) free(datetime);
 }
 
 /* HELPERS */
+
 int get_year(Datetime* datetime){
     char temp[5];
     strncpy(temp, datetime->value, 4);
@@ -84,7 +86,7 @@ int get_minute(Datetime* datetime){
     return atoi(temp);
 }
 
-int datetime_cmp(Datetime* d1, Datetime* d2){//returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
+int datetime_cmp(Datetime* d1, Datetime* d2){ //returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
     if (d1 == NULL || d2 == NULL) return -1;
 
     DateTimeTypes type1 = d1->type;

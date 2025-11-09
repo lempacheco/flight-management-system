@@ -29,7 +29,7 @@ type = attributes[7]
 int validate_airport(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_code(attributes[0]) &&
+    return (validate_airport_code(attributes[0]) &&
             validate_latitude_longitude(attributes[4]) &&
             validate_latitude_longitude(attributes[5])  &&
             validate_icao(attributes[6]) &&
@@ -38,7 +38,7 @@ int validate_airport(char **attributes, int size_attributes) {
 }
 
 // len -> max_tokens
-void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int size_attributes) {
+void construct_airport(char **attributes, GHashTable* airport_ht, FILE* errors_file, int size_attributes) {
     // if the line contains an error
     int valid = validate_airport(attributes, size_attributes);
 
@@ -72,5 +72,5 @@ void construct_airport(char **attributes, GHashTable* ht, FILE* errors_file, int
         return;
     }
 
-  	add_airport(ht, airport);
+  	add_airport(airport_ht, airport);
 }

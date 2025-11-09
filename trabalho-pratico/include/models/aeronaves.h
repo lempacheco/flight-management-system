@@ -5,7 +5,7 @@
 
 typedef struct aircraft Aircraft;
 
-Aircraft* init_aircraft();
+Aircraft* initialize_aircraft();
 Aircraft* create_aircraft(const char*,
 						  const char*,
 						  const char*,
