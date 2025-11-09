@@ -70,7 +70,7 @@ Flight* create_flight(char flight_id[],
 /* SETTERS */
 
 void set_flight_id(Flight* flight, char id[]){
-    strcpy(flight->flight_id, id);
+    strncpy(flight->flight_id, id, 8);
 }
 
 void set_flight_departure(Flight* flight, Datetime* departure){

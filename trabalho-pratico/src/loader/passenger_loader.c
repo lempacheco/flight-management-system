@@ -44,7 +44,7 @@ void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* erro
     int valid = validate_passenger(attributes, size_attributes);
 
    	if (!valid){
-
+        fprintf(errors_file, "\"document number\",\"first name\",\"last name\",\"dob\",\"nationality\",\"gender\",\"email\",\"phone\",\"address\",\"photo\"");
         fprintf(errors_file, "\"");
         int i;
         for (i=0; i<size_attributes-1; i++){
