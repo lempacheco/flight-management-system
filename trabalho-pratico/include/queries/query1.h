@@ -9,7 +9,8 @@
 #include "../models/aeroportos.h"
 #include "../loader/loader.h"
 #include "../parser/parser.h"
-#include "../validations/validacoes.h"
+#include "../validations/utils_validation.h"
+#include "../validations/airport_validation.h"
 
 typedef struct command Command;
 

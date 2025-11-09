@@ -1,0 +1,51 @@
+#include "../../include/validations/passenger_validation.h"
+
+
+
+int validate_email (const char* email){
+	if(email == NULL || strchr(email, '@') == NULL) return 0;
+
+	int r=1;
+	// check username
+
+	int i, j, k;
+	for (i=0; r==1 && email[i]!='@' && email[i]!='\0'; i++){
+	if (!((email[i]>= 'a' && email[i]<= 'z') || (email[i]>='0' && email[i]<='9') || email[i] == '.')) r=0;
+	}
+
+	// check <lstring>
+    j = i + 1;
+    if (email[j] == '.' || email[j] == '\0') return 0;
+    for (; r==1 && email[j] != '.' && email[j] != '\0'; j++) {
+        if (!(email[j] >= 'a' && email[j] <= 'z')) r = 0;
+    }
+
+	// check <rstring>
+	j++;
+	k = 0;
+    for (; r==1 && email[j] != '\0'; j++, k++) {
+        if (!(email[j] >= 'a' && email[j] <= 'z')) r = 0;
+    }
+
+    if (k < 2 || k > 3) r = 0;
+
+	return r;
+}
+
+int validate_document_number(char* document_number){
+	int i,r=1;
+
+    if (strlen(document_number)!=9) return 0;
+
+    for(i=0; r==1 && i<9; i++){
+        if (!(document_number[i]>=48 && document_number[i]<=57)) r = 0;
+    }
+	return r;
+}
+
+int validate_gender (const char* gender){
+	return (strcmp(gender, "F")==0 ||
+			strcmp(gender, "M")==0 ||
+			strcmp(gender, "O")==0
+		  );
+}

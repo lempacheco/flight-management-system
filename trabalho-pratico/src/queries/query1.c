@@ -6,7 +6,7 @@ void query1(GHashTable* airport_ht, char code[], const char* filename_output){
 	FILE* file = fopen(filename_output, "w");
 	if (!file) return;
 
-	if (validate_code(code)==0) {
+	if (validate_airport_code(code)==0) {
 		fprintf(file, "\n");
 		return;
 	}

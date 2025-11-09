@@ -10,8 +10,8 @@ int validate_flight_syntactic(char **attributes, int size_attributes) {
             validate_flight_datetime_value(attributes[4], attributes[6], 1) &&
             validate_flight_gate(attributes[5]) &&
             validate_flight_status(attributes[6]) &&
-            validate_code(attributes[7]) &&
-            validate_code(attributes[8]) &&
+            validate_airport_code(attributes[7]) &&
+            validate_airport_code(attributes[8]) &&
             validate_aircraft_id(attributes[9])
             );
 }
