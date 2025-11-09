@@ -4,7 +4,9 @@
 #include <glib.h>
 #include <string.h>
 #include "../models/reservas.h"
-#include "../validations/validacoes.h"
+#include "../validations/utils_validation.h"
+#include "../validations/reservation_validation.h"
+#include "../validations/passenger_validation.h"
 #include "../models/voos.h"
 
 GHashTable* reservation_ht_new();

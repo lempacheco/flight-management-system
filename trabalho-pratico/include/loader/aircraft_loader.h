@@ -6,9 +6,8 @@
 #include <stdio.h>
 
 #include "../models/aeronaves.h"
-#include "../validations/validacoes.h"
+#include "../validations/utils_validation.h"
 #include "../validations/datetime_validation.h"
-#include "../validations/validacoes.h"
 
 GHashTable* aircraft_ht_new();
 void add_aircraft(GHashTable*, Aircraft*);
