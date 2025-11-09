@@ -43,9 +43,15 @@ void execute_command(HashTables* hts, const char* filename){
 					query1(airport_ht, tokens[1], result_filename);
 				}
     		}
-
-			//query2
-			//
+			if (strcmp(tokens[0], "2") == 0) {
+				if (count == 2){
+					GHashTable* aircraft_ht = get_aircraft_ht(hts);
+					GHashTable* flight_ht = get_flight_ht(hts);
+					n_commands_executed++;
+					result_filename = create_filename_results("resultados/", n_commands_executed);
+					query2(aircraft_ht, flight_ht, atoi(tokens[1]), tokens[2], result_filename);
+				}
+    		}
 			if (strcmp(tokens[0], "3") == 0) {
 				if (count == 3){
 				    Datetime* d1 = create_datetime(tokens[1], DATE);
