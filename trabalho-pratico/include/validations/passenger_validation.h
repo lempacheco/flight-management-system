@@ -4,8 +4,8 @@
 #include "../models/passageiros.h"
 #include "../validations/datetime_validation.h"
 
-int validate_email (const char* email);
-int validate_document_number(char* document_number);
-int validate_gender (const char* gender);
+int validate_passenger_email (const char* email);
+int validate_passenger_document_number(char* document_number);
+int validate_passenger_gender (const char* gender);
 
 #endif

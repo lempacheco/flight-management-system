@@ -3,47 +3,81 @@
 
 int validate_reservation_id(char* reservation_id){
 	int i,r=1;
-    if (reservation_id != NULL && reservation_id[0]=='R' && strlen(reservation_id)!=10) return 0;
-    for(i=1;r==1&&i<10;i++){
-        if (!(isdigit(reservation_id[i]))) r = 0;
+    if (reservation_id == NULL) return 0;
+	if (strlen(reservation_id)!=10) return 0;
+	if (reservation_id[0] != 'R') return 0;
+
+    for(i=1; r==1 && i<10; i++){
+        if (!(reservation_id[i] >= '0' && reservation_id[i] <= '9')) r = 0;
     }
 	return r;
 }
 
-int validate_flight_ids(char** flight_ids){
-	int i,j,r=1;
+int validate_reservation_flight_ids(char* flight_ids){
+	int i, r=1;
 
-	if (flight_ids != NULL) return 0;
-	for(i=0; r==1 && i<2; i++){
-		if (flight_ids[i] != NULL && strlen(flight_ids[i])!=7) return 0;
-		for(j=0; r==1 && j<2; j++)
-			if(!(isalpha(flight_ids[i][j]))) r= 0;
-		for(j=2; r==1 && j<7; j++){
-			if(!(isdigit(flight_ids[i][j]))) r= 0;
+	if (flight_ids == NULL) return 0;
+
+	int len = strlen(flight_ids);
+	if(len != 22 && len != 11) return 0;
+
+	//validate symbols
+	for (i=0; r && i<len; i++){
+	    if (i==2 || i==13){
+			i+=7;
+		}else if (i==0){
+			if (flight_ids[i] != '[') r=0;
+		}else if(i==1 || i==9 || i==12 || i==20){
+		    if (flight_ids[i] != '\'') r=0;
+		}else if(i==10){
+		    if (len==11){
+				if (flight_ids[i] != ']') r=0;
+			}else{
+			    if (flight_ids[i] != ',') r=0;
+			}
+		}else if(i==11){
+		    if (flight_ids[i] != ' ') r=0;
+		}else if(i==21){
+		    if (flight_ids[i] != ']') r=0;
 		}
 	}
+	if (!r) return 0;
 
-	return r;
-}
-
-int validate_seat(char* seat){
-	int i,r=1;
-
-	for(i=0;r==1 && i<2;i++){
-		if(!isdigit(seat[i]))r=0;
+	// validate ids
+	char flight_id1[8], flight_id2[8];
+	strncpy(flight_id1, flight_ids+2, 7);
+	flight_id1[7] = '\0';
+	if (len == 22){
+        strncpy(flight_id2, flight_ids+13, 7);
+        flight_id2[7] = '\0';
 	}
-	if(!isalpha(seat[i]))r=0;
-
-	return r;
+	if (len == 11){
+		return (validate_flight_id(flight_id1));
+	}
+	else return (validate_flight_id(flight_id1) && validate_flight_id(flight_id2));
 }
 
-int validate_extra_luggage(int extra_luggage){
-	if(extra_luggage!=0||extra_luggage!=1)return 0;
+int validate_reservation_seat(char* seat){
+	int len;
+	len = strlen(seat);
+
+	if (len != 2 && len != 3) return 0;
+
+	if (!(seat[0]>='0' && seat[0]<='9')) return 0;
+
+	if(len == 3){
+		if (!(seat[1]>='0' && seat[1]<='9')) return 0;
+	}
+
+	if (!(seat[len-1]>='A' && seat[len-1]<='Z')) return 0;
+
 	return 1;
 }
 
+int validate_reservation_extra_luggage(char* extra_luggage){
+	return (strcmp(extra_luggage, "true")==0 || strcmp(extra_luggage, "false")==0);
+}
 
-int validate_priority_boarding(int priority_boarding){
-	if(priority_boarding!=0||priority_boarding!=1)return 0;
-	return 1;
+int validate_reservation_priority_boarding(char* priority_boarding){
+	return (strcmp(priority_boarding, "true")==0 || strcmp(priority_boarding, "false")==0);
 }

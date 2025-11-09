@@ -31,10 +31,10 @@ void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
 int validate_passenger(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_document_number(attributes[0]) &&
+    return (validate_passenger_document_number(attributes[0]) &&
             validate_datetime_value(attributes[3], DATE) &&
-            validate_email(attributes[6]) &&
-            validate_gender(attributes[5])
+            validate_passenger_email(attributes[6]) &&
+            validate_passenger_gender(attributes[5])
            );
 }
 
@@ -44,7 +44,7 @@ void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* erro
     int valid = validate_passenger(attributes, size_attributes);
 
    	if (!valid){
-        fprintf(errors_file, "\"document number\",\"first name\",\"last name\",\"dob\",\"nationality\",\"gender\",\"email\",\"phone\",\"address\",\"photo\"");
+
         fprintf(errors_file, "\"");
         int i;
         for (i=0; i<size_attributes-1; i++){

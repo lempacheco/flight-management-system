@@ -31,5 +31,6 @@ void set_reservation_qr_code(Reservation*, const char*);
 void destroy_reservation(Reservation*);
 
 char** string_to_reservation_flight_ids(char*);
+int string_to_bool(char* str);
 
 #endif

@@ -140,6 +140,7 @@ void destroy_reservation(Reservation* reservation){
 }
 
 /* HELPERS */
+
 char** string_to_reservation_flight_ids(char* s){
     int n_ids;
 
@@ -162,6 +163,13 @@ char** string_to_reservation_flight_ids(char* s){
     else r[1] = NULL;
 
     return r;
+}
+
+int string_to_bool(char* str){
+    if (strcmp(str, "true")==0) return 1;
+    else if (strcmp(str, "false")==0) return 0;
+    
+    return -1;
 }
 
 /* MAIN TESTES */

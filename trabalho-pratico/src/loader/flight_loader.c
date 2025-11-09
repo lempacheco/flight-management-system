@@ -21,6 +21,7 @@ void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_fil
     int valid = validate_flight_syntactic(attributes, size_attributes);
 
     if (!valid) {
+
         write_to_error_file(errors_file, attributes, size_attributes);
         return;
     }
