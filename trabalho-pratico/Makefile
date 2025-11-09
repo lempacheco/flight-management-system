@@ -5,12 +5,12 @@ CFLAGS_DEBUG = -Wall -Wextra -pedantic -O0 -fsanitize=address -fno-omit-frame-po
 PKG_CFLAGS := $(shell pkg-config --cflags glib-2.0)
 PKG_LIBS   := $(shell pkg-config --libs   glib-2.0)
 
-SRC := $(wildcard src/**/*.c)
+SRC = src/**/*.c
 TEST = testes/*.c
 
 .PHONY: programa-principal
 programa-principal:
-	$(CC) $(CFLAGS) $(SRC) src/main.c $(PKG_CFLAGS) -o programa-principal $(PKG_LIBS)
+	$(CC) $(CFLAGS) $(SRC) $(PKG_CFLAGS) src/main.c -o programa-principal $(PKG_LIBS)
 
 .PHONY: programa-testes
 programa-testes:
@@ -22,4 +22,4 @@ clean:
 
 .PHONY: programa-debug
 programa-debug:
-	$(CC) $(CFLAGS_DEBUG) $(SRC) src/main.c $(PKG_CFLAGS) -o programa-debug $(PKG_LIBS)
+	$(CC) $(CFLAGS_DEBUG) $(SRC) $(PKG_CFLAGS) src/main.c -o programa-debug $(PKG_LIBS)

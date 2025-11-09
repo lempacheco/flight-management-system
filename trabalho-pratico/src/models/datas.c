@@ -7,7 +7,6 @@ typedef struct datetime{
 
 Datetime* initialize_datetime(){
 	Datetime* datetime = malloc(sizeof(struct datetime));
-    if (!datetime) return NULL;
 
 	datetime->value = NULL;
 	datetime->type = -1;
@@ -16,8 +15,6 @@ Datetime* initialize_datetime(){
 
 Datetime* create_datetime(const char* value, DateTimeTypes type){
     Datetime* new_datetime = initialize_datetime();
-    if (new_datetime == NULL) return NULL; 
-
 	set_datetime_value(new_datetime, value);
 	set_datetime_type(new_datetime, type);
 
