@@ -111,13 +111,18 @@ void set_flight_aircraft(Flight* flight, char aircraft[]){
 
 void set_flight_airline(Flight* flight, const char* airline){
     const char* temp = flight->airline;
-    flight->airline = strdup(airline);
+    if (airline)
+        flight->airline = strdup(airline);
+    else flight->airline = NULL;
     free((void*)temp);
 }
 
 void set_flight_tracking_url(Flight* flight, const char* tracking_url){
     const char* temp = flight->tracking_url;
-    flight->tracking_url = strdup(tracking_url);
+    if (tracking_url){
+        flight->tracking_url = strdup(tracking_url);
+    }
+    else flight->tracking_url = NULL; 
     free((void*)temp);
 }
 
