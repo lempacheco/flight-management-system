@@ -78,9 +78,6 @@ void load_model(const char* filename, const char* errors_filename, HashTables* h
  		if (model == RESERVATION) construct_reservation(tokens, get_reservation_ht(ht), get_passenger_ht(ht), get_flight_ht(ht), errors_file, max_tokens);
 		if (model == FLIGHT) construct_flight(tokens, get_flight_ht(ht), errors_file, max_tokens);
 		if (model == AIRPORT) construct_airport(tokens, get_airport_ht(ht), errors_file, max_tokens);
-
-		n++;
-		if (n > 1552170) printf("%s\n", result);
 	}
 
 	fclose(errors_file);
