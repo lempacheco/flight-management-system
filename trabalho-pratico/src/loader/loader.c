@@ -94,11 +94,11 @@ void loader(HashTables* hts, const char* path){
 
 	//create errors filenames
 	printf("\tCreating errors filenames...");
-	char* aircraft_errors_filename = create_filename(RESULTS_FOLDER_PATH, "aircraft_errors.csv");
-	char* airport_errors_filename = create_filename(RESULTS_FOLDER_PATH, "airport_errors.csv");
-	char* passenger_errors_filename = create_filename(RESULTS_FOLDER_PATH, "passenger_errors.csv");
-	char* flight_errors_filename = create_filename(RESULTS_FOLDER_PATH, "flight_errors.csv");
-	char* reservation_errors_filename = create_filename(RESULTS_FOLDER_PATH, "reservation_errors.csv");
+	char* aircraft_errors_filename = create_filename(RESULTS_FOLDER_PATH, "aircrafts_errors.csv");
+	char* airport_errors_filename = create_filename(RESULTS_FOLDER_PATH, "airports_errors.csv");
+	char* passenger_errors_filename = create_filename(RESULTS_FOLDER_PATH, "passengers_errors.csv");
+	char* flight_errors_filename = create_filename(RESULTS_FOLDER_PATH, "flights_errors.csv");
+	char* reservation_errors_filename = create_filename(RESULTS_FOLDER_PATH, "reservations_errors.csv");
 
 	// firts lines
 
