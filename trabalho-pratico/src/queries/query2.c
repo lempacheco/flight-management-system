@@ -7,16 +7,19 @@ typedef struct aircraft_list {
 
 void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufacturer, const char* result_path){
     GList* values = g_hash_table_get_values(flight_ht);
-    GHashTable* q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    GHashTable* q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, NULL, g_free);
 
     int count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
-    if (count==0) write_query2(NULL,NULL,1);
+    if (count==0 || count < n) { 
+        write_query2(NULL,result_path,0); 
+        g_list_free(values);
+        g_hash_table_destroy(q2_data);
+        return; }
 
     GArray* results = g_array_new(FALSE, FALSE, sizeof(Aircraft_list*));
     g_hash_table_foreach(q2_data,create_array, results);
 
-    g_array_sort(results,compare_identifier);
-    g_array_sort(results, compare_flight_count);
+    g_array_sort(results,compare_flight_count_and_identifier);
 
     write_query2(results, result_path, n);
 
@@ -63,26 +66,22 @@ void aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
 
 void create_array(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
     GArray* array = (GArray*) user_data;
-    Flight* f = (Flight*) value; 
+    Aircraft_list* f = (Aircraft_list*) value; 
     g_array_append_val(array, f);
 }
 
-gint compare_identifier(gconstpointer a, gconstpointer b) {
-    const Aircraft_list *results1 = (const Aircraft_list*) a;
-    const Aircraft_list *results2 = (const Aircraft_list*) b;
-    return g_strcmp0(get_aircraft_identifier(results1->aircraft), get_aircraft_identifier(results2->aircraft));
-}
+gint compare_flight_count_and_identifier(gconstpointer a, gconstpointer b) {
+    const Aircraft_list* results1 = *(const Aircraft_list* const*) a;
+    const Aircraft_list* results2 = *(const Aircraft_list* const*) b;
 
-gint compare_flight_count(gconstpointer a, gconstpointer b) {
-    const Aircraft_list* results1 = (const Aircraft_list*) a;
-    const Aircraft_list* results2 = (const Aircraft_list*) b;
 
-    if (results1->flight_count < results2->flight_count)
+    if (results1->flight_count > results2->flight_count)
         return -1;
-    else if (results1->flight_count > results2->flight_count)
+    else if (results1->flight_count < results2->flight_count)
         return 1;
-    else
-        return 0;
+
+    return g_strcmp0(get_aircraft_identifier(results1->aircraft),
+                     get_aircraft_identifier(results2->aircraft));
 }
 
 void write_query2(GArray* results, const char* result_path, int n){
@@ -99,7 +98,7 @@ void write_query2(GArray* results, const char* result_path, int n){
         Aircraft_list* index = g_array_index(results, Aircraft_list*, i);
 
         const char* identifier = get_aircraft_identifier(index->aircraft);
-        const char* manufacturer = get_aircraft_identifier(index->aircraft);
+        const char* manufacturer = get_aircraft_manufacturer(index->aircraft);
         const char* model = get_aircraft_model(index->aircraft);
         const int flight_count = index->flight_count;
 
