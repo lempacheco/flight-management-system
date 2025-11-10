@@ -14,6 +14,7 @@
 
 int parse_command(char*, char**, int);
 void execute_command(HashTables*, const char*);
+char* create_filename_results(char* results_path, int command_number);
 
 
 #endif

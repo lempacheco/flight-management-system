@@ -6,7 +6,7 @@ PKG_CFLAGS := $(shell pkg-config --cflags glib-2.0)
 PKG_LIBS   := $(shell pkg-config --libs   glib-2.0)
 
 SRC = src/**/*.c
-TEST = testes/**/*.c
+TEST = testes/**/**/*.c
 
 .PHONY: programa-principal
 programa-principal:
@@ -19,6 +19,10 @@ programa-testes:
 .PHONY: programa-debug
 programa-debug:
 	$(CC) $(CFLAGS_DEBUG) $(SRC) src/main.c $(PKG_CFLAGS) -o programa-debug $(PKG_LIBS)
+
+.PHONY: programa-testes-debug
+programa-testes-debug:
+	$(CC) $(CFLAGS_DEBUG) $(SRC) $(TEST) $(PKG_CFLAGS) testes/main.c -o programa-testes-debug $(PKG_LIBS)
 
 clean:
 	rm -f programa-*
