@@ -164,7 +164,7 @@ char* get_flight_destination(Flight* flight){
     return flight->destination;
 }
 
-char* get_flight_aircraft(Flight* flight){
+const char* get_flight_aircraft(Flight* flight){
     return flight->aircraft;
 }
 

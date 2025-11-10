@@ -40,7 +40,7 @@ int get_flight_gate(Flight*);
 FlightStatus get_flight_status(Flight*);
 char* get_flight_origin(Flight*);
 char* get_flight_destination(Flight*);
-char* get_flight_aircraft(Flight*);
+const char* get_flight_aircraft(Flight*);
 const char* get_flight_airline(Flight*);
 const char* get_flight_tracking_url(Flight*);
 

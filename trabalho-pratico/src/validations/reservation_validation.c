@@ -81,3 +81,33 @@ int validate_reservation_extra_luggage(char* extra_luggage){
 int validate_reservation_priority_boarding(char* priority_boarding){
 	return (strcmp(priority_boarding, "true")==0 || strcmp(priority_boarding, "false")==0);
 }
+
+int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
+    int r=1;
+	char** flight_ids = string_to_reservation_flight_ids(attributes);
+
+    Flight* f1 = g_hash_table_lookup(flight_ht, flight_ids[0]);
+
+    if(f1==NULL) return 1;
+
+    Flight* f2;
+
+    if (flight_ids[1]!=NULL) {r=2; f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);}
+    
+    if (f1==NULL) return 0;
+    if (r==2){
+        if(f2==NULL) r=0;
+        if(r==2 && get_flight_origin(f1) == get_flight_destination(f2)) r=1;
+        else r=1;
+		free(flight_ids[1]);
+    }
+	free(flight_ids[0]);
+	free(flight_ids);
+    return r;
+
+} 
+
+int validate_reservation_valid_passengers(char* document_number, GHashTable* passanger_ht){
+    Passenger* p = g_hash_table_lookup(passanger_ht, document_number);
+    return (p != NULL);
+}

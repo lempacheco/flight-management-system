@@ -26,7 +26,7 @@ void add_reservation(GHashTable* reservation_ht, Reservation* reservation){
     const char* qr_code;
 */
 
-int validate_reservation(char **attributes, int size_attributes) {
+int validate_reservation(char **attributes, int size_attributes, GHashTable* passenger_ht, GHashTable* flight_ht) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
 
@@ -35,12 +35,14 @@ int validate_reservation(char **attributes, int size_attributes) {
             validate_passenger_document_number(attributes[2]) &&
             validate_reservation_seat(attributes[3]) &&
             validate_reservation_extra_luggage(attributes[5]) &&
-            validate_reservation_priority_boarding(attributes[6])
+            validate_reservation_priority_boarding(attributes[6])&&
+            validate_reservation_valid_flights(attributes[1], flight_ht)&&
+            validate_reservation_valid_passengers( attributes[2], passenger_ht)
           );
 }
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht, FILE* errors_file, int size_attributes) {
-  	int valid = validate_reservation(attributes, size_attributes);
+void construct_reservation(char **attributes, GHashTable* reservation_ht,GHashTable* passenger_ht, GHashTable* flight_ht, FILE* errors_file, int size_attributes) {
+  	int valid = validate_reservation(attributes, size_attributes, passenger_ht, flight_ht);
 
     if (!valid) {
 
