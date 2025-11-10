@@ -11,11 +11,7 @@ GHashTable* flight_ht_new(){
 }
 
 void add_flight(GHashTable* flight_ht, Flight* flight){
-    const char *key = get_flight_id(flight);
-    if (!key || key[0] == '\0') {
-        return;
-    }
-    char* id = g_strdup(key);
+    char* id = g_strdup(get_flight_id(flight));
     g_hash_table_insert(flight_ht, id, flight);
 }
 
