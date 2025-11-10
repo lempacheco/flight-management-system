@@ -33,7 +33,7 @@ char* create_filename(const char*, const char*);
 HashTables* create_hash_tables();
 
 void destroy_hash_tables(HashTables* hts);
-void load_model(const char*, const char*, GHashTable*, Model);
+void load_model(const char*, const char*, HashTables*, Model);
 void loader(HashTables*, const char*);
 GHashTable* get_flight_ht(HashTables*);
 GHashTable* get_airport_ht(HashTables*);
