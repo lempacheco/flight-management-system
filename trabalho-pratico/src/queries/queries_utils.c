@@ -26,6 +26,10 @@ void execute_command(HashTables* hts, const char* filename){
     int n_commands_executed = 0;
     char* result_filename;
     FILE* file = fopen(filename, "r");
+	 if (!file) {
+        perror("fopen");
+        return;
+    }
 
     char line[300];
     char* tokens[300];
@@ -79,5 +83,7 @@ void execute_command(HashTables* hts, const char* filename){
     		}
 		}
 	}
+
+    fclose(file);   
 
 }
