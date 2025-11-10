@@ -47,7 +47,7 @@ void destroy_hash_tables(HashTables* hts){
 	free(hts);
 }
 
-void load_model(const char* filename, const char* errors_filename, GHashTable* ht, Model model){
+void load_model(const char* filename, const char* errors_filename, HashTables* ht, Model model){
     int len;
     FILE* file = fopen(filename, "r");
     FILE* errors_file = fopen(errors_filename, "w");
@@ -74,11 +74,11 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
 		parse_line(line, tokens, max_tokens);
 
-		if (model == PASSENGER) construct_passenger(tokens, ht, errors_file, max_tokens);
-		if (model == AIRCRAFT) construct_aircraft(tokens, ht, errors_file, max_tokens);
- 		if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
-		if (model == FLIGHT) construct_flight(tokens, ht, errors_file, max_tokens);
-		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
+		if (model == PASSENGER) construct_passenger(tokens, get_passenger_ht(ht), errors_file, max_tokens);
+		if (model == AIRCRAFT) construct_aircraft(tokens, get_aircraft_ht(ht), errors_file, max_tokens);
+ 		if (model == RESERVATION) construct_reservation(tokens, get_reservation_ht(ht), get_passenger_ht(ht), get_flight_ht(ht), errors_file, max_tokens);
+		if (model == FLIGHT) construct_flight(tokens, get_flight_ht(ht), errors_file, max_tokens);
+		if (model == AIRPORT) construct_airport(tokens, get_airport_ht(ht), errors_file, max_tokens);
 
 		n++;
 		if (n > 1552170) printf("%s\n", result);
@@ -109,15 +109,15 @@ void loader(HashTables* hts, const char* path){
 	//parse files and load hashtables
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	load_model(aircraft_filename, aircraft_errors_filename, get_aircraft_ht(hts), AIRCRAFT);
+	load_model(aircraft_filename, aircraft_errors_filename, hts, AIRCRAFT);
 	printf("Completed\n\t\tAirport...");
-	load_model(airport_filename, airport_errors_filename, get_airport_ht(hts), AIRPORT);
+	load_model(airport_filename, airport_errors_filename, hts, AIRPORT);
 	printf("Completed\n\t\tPassenger...");
-	load_model(passenger_filename, passenger_errors_filename, get_passenger_ht(hts), PASSENGER);
-	printf("Completed\n\t\tReservation...");
- 	load_model(reservation_filename, reservation_errors_filename, get_reservation_ht(hts), RESERVATION);
+	load_model(passenger_filename, passenger_errors_filename, hts, PASSENGER);
 	printf("Completed\n\t\tFlight...");
-	load_model(flight_filename, flight_errors_filename, get_flight_ht(hts), FLIGHT);
+	load_model(flight_filename, flight_errors_filename, hts, FLIGHT);
+	printf("Completed\n\t\tReservation...");
+ 	load_model(reservation_filename, reservation_errors_filename, hts, RESERVATION);
 
 	printf("Completed\n");
 
