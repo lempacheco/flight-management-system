@@ -68,7 +68,6 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
 	fprintf(errors_file, "%s", result);
 
 	// Parse file
-	int n=0;
 	while ((result = fgets(line, MAX_LINE_SIZE, file)) != NULL) {
 	    len = strlen(result);
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
@@ -79,9 +78,6 @@ void load_model(const char* filename, const char* errors_filename, GHashTable* h
  		if (model == RESERVATION) construct_reservation(tokens, ht, errors_file, max_tokens);
 		if (model == FLIGHT) construct_flight(tokens, ht, errors_file, max_tokens);
 		if (model == AIRPORT) construct_airport(tokens, ht, errors_file, max_tokens);
-
-		n++;
-		if (n > 1552170) printf("%s\n", result);
 	}
 
 	fclose(errors_file);
