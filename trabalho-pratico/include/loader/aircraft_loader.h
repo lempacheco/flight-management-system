@@ -1,17 +1,16 @@
-#ifndef AIRCRAFTLOADER_H
-#define AIRCRAFTLOADER_H
+#ifndef AIRCRAFT_LOADER_H
+#define AIRCRAFT_LOADER_H
 
 #include <glib.h>
 #include <string.h>
 #include <stdio.h>
 
 #include "../models/aeronaves.h"
+#include "../managers/aircraft_manager.h"
+#include "../validations/aircraft_validation.h"
 #include "../validations/utils_validation.h"
 #include "../validations/datetime_validation.h"
 
-GHashTable* aircraft_ht_new();
-void add_aircraft(GHashTable*, Aircraft*);
-int validate_aircraft(char **, int);
 void construct_aircraft(char **, GHashTable*, FILE*, int);
 
 #endif

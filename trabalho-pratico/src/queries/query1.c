@@ -2,7 +2,7 @@
 
 
 // id -> code
-void query1(GHashTable* airport_ht, char code[], const char* filename_output){
+void query1(GHashTable* airport_ht , char code[], const char* filename_output){
 	FILE* file = fopen(filename_output, "w");
 	if (!file) return;
 
@@ -12,7 +12,7 @@ void query1(GHashTable* airport_ht, char code[], const char* filename_output){
 		return;
 	}
 
-	Airport* a = (Airport*)g_hash_table_lookup(airport_ht, code);
+	Airport* a = get_airport_by_id(airport_ht, code);
 	if (!a) {
 		fprintf(file, "\n");
 		fclose(file);

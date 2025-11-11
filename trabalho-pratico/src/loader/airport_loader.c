@@ -1,42 +1,5 @@
 #include "../../include/loader/airport_loader.h"
 
-GHashTable* airport_ht_new(){
-    GHashTable* airport_ht = g_hash_table_new_full(
-        g_str_hash,
-        g_str_equal,
-        g_free,
-        (GDestroyNotify)destroy_airport
-    );
-    return airport_ht;
-}
-
-void add_airport(GHashTable* airport_ht, Airport* airport){
-	char* id = g_strdup(get_airport_code(airport));
-	g_hash_table_insert(airport_ht, id, airport);
-}
-
-/*
-code = attributes[0]
-name = attributes[1]
-city = attributes[2]
-country = attributes[3]
-lati = attributes[4]
-long = attributes[5]
-icao = attributes[6]
-type = attributes[7]
- */
-
-int validate_airport(char **attributes, int size_attributes) {
-    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
-
-    return (validate_airport_code(attributes[0]) &&
-            validate_latitude_longitude(attributes[4]) &&
-            validate_latitude_longitude(attributes[5])  &&
-            validate_icao(attributes[6]) &&
-            validate_airport_type(attributes[7])
-            );
-}
-
 // len -> max_tokens
 void construct_airport(char **attributes, GHashTable* airport_ht, FILE* errors_file, int size_attributes) {
     // if the line contains an error

@@ -39,19 +39,42 @@ char* string_separator(char** line, const char* separator) {
 }
 
 int parse_line(char* line, char* tokens[], int num_tokens) {
-    int token_count = 0;
+  int token_count = 0;
 
   // remove as aspas da ponta
-    line = trim_quotes_and_newlines(line);
+  line = trim_quotes_and_newlines(line);
 
-    char* token = string_separator(&line, SEPARATOR);
+  char* token = string_separator(&line, SEPARATOR);
 
-    while (token != NULL && token_count < num_tokens) {
-        tokens[token_count] = token;
-        token_count++;
+  while (token != NULL && token_count < num_tokens) {
+      tokens[token_count] = token;
+      token_count++;
 
-        token = string_separator(&line, SEPARATOR);
+      token = string_separator(&line, SEPARATOR);
     }
 
-    return token_count;
+  return token_count;
 }
+
+/* int parse_file(const char* filename, char* header, int max_tokens, char** tokens){
+  FILE *file = fopen(filename, "r");
+  if (file == NULL) {
+        perror("Error opening file");
+        return;
+    }
+
+  char line[MAX_LINE_SIZE];
+	char* tokens[max_tokens];
+
+  // Skip headers of the file
+	char* result = fgets(line, MAX_LINE_SIZE, file);
+  strcpy(header, result);
+
+  int len;
+  while ((result = fgets(line, MAX_LINE_SIZE, file)) != NULL) {
+    len = strlen(result);
+		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
+		parse_line(line, tokens, max_tokens);
+
+  }
+ */
