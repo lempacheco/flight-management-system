@@ -83,32 +83,38 @@ int validate_reservation_priority_boarding(char* priority_boarding){
 }
 
 int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
-    int r=1;
+    int number_of_flight_ids;
 	char** flight_ids = string_to_reservation_flight_ids(attributes);
+	if (flight_ids[1]) number_of_flight_ids=2;
+	else number_of_flight_ids=1;
 
     Flight* f1 = g_hash_table_lookup(flight_ht, flight_ids[0]);
-
     if(f1==NULL) {
 		free(flight_ids[0]);
-		if(flight_ids[1] != NULL) free(flight_ids[1]);
 		free(flight_ids);
-		return 1;
+		return 0;
 	}
 
-    Flight* f2;
-
-    if (flight_ids[1]!=NULL) {r=2; f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);}
-
-    if (f1==NULL) return 0;
-    if (r==2){
-        if(f2==NULL) r=0;
-        if(r==2 && get_flight_origin(f1) == get_flight_destination(f2)) r=1;
-        else r=1;
-		free(flight_ids[1]);
+    if (number_of_flight_ids == 2){
+        Flight* f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);;
+        if(f2==NULL) {
+    		free(flight_ids[0]);
+    		free(flight_ids[1]);
+    		free(flight_ids);
+    		return 0;
+        }
+        if (get_flight_origin(f1) != get_flight_destination(f2)){
+            free(flight_ids[0]);
+      		free(flight_ids[1]);
+      		free(flight_ids);
+            return 0;
+        }
     }
+
 	free(flight_ids[0]);
+	if (number_of_flight_ids == 2) free(flight_ids[1]);
 	free(flight_ids);
-    return r;
+    return 1;
 
 }
 
