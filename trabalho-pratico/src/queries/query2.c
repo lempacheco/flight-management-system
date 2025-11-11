@@ -56,7 +56,7 @@ int make_aircraft_list_hash_table(GList* values, GHashTable* q2_data, GHashTable
 
 int aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
     const char* identifier = get_aircraft_identifier(aircraft);
-    
+
     Aircraft_list* a = g_hash_table_lookup(aircraft_list, identifier);
     if(a != NULL){
         a->flight_count++;
@@ -76,7 +76,7 @@ int aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
 
 void create_array(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
     GArray* array = (GArray*) user_data;
-    Aircraft_list* f = (Aircraft_list*) value; 
+    Aircraft_list* f = (Aircraft_list*) value;
     g_array_append_val(array, f);
 }
 

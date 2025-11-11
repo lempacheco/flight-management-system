@@ -83,10 +83,17 @@ int validate_reservation_priority_boarding(char* priority_boarding){
 }
 
 int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
-    int r=1;
+    int number_of_flight_ids, valid = 0;
 	char** flight_ids = string_to_reservation_flight_ids(attributes);
+	if (flight_ids[1]) number_of_flight_ids=2;
+	else number_of_flight_ids=1;
 
     Flight* f1 = g_hash_table_lookup(flight_ht, flight_ids[0]);
+    if(f1==NULL) {
+		free(flight_ids[0]);
+		free(flight_ids);
+		return 0;
+	}
 
     if(f1==NULL) {
 		free(flight_ids[0]);
@@ -98,24 +105,51 @@ int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
     Flight* f2;
 
     if (flight_ids[1]!=NULL) {
-		r=2; 
+		number_of_flight_ids=2; 
 		f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);
 	}
     
-    if (r==2){
-        if(f2==NULL) r=0;
+    if (number_of_flight_ids==2){
+        if(f2==NULL) valid=0;
         else {
-			if (r==2 && strcmp(get_flight_origin(f1), get_flight_destination(f2))==0) r=1;
+			if (strcmp(get_flight_origin(f1), get_flight_destination(f2))==0) valid=1;
 		}
-		free(flight_ids[1]);
     }
-	free(flight_ids[0]);
-	free(flight_ids);
-    return r;
 
-} 
+	free(flight_ids[0]);
+	if (flight_ids!=NULL) free(flight_ids[1]);
+	free(flight_ids);
+    return valid;
+
+}
 
 int validate_reservation_valid_passengers(char* document_number, GHashTable* passanger_ht){
     Passenger* p = g_hash_table_lookup(passanger_ht, document_number);
     return (p != NULL);
+}
+
+/*
+    char reservation_id[11]; // 'R' followed by 9 digits
+    char* flight_ids[8]; //max of 2 flight ids
+    char document_number[10]; // 9 digits
+    char seat[4]; // 2 digits folowed by 1 char
+    float price;
+    int extra_luggage; // 1 or 0
+    int priority_boarding; //1 ou 0;
+    const char* qr_code;
+*/
+
+int validate_reservation(char **attributes, int size_attributes, GHashTable* passenger_ht, GHashTable* flight_ht) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
+
+
+    return (validate_reservation_id(attributes[0]) &&
+            validate_reservation_flight_ids(attributes[1]) &&
+            validate_passenger_document_number(attributes[2]) &&
+            validate_reservation_seat(attributes[3]) &&
+            validate_reservation_extra_luggage(attributes[5]) &&
+            validate_reservation_priority_boarding(attributes[6])&&
+            validate_reservation_valid_flights(attributes[1], flight_ht)&&
+            validate_reservation_valid_passengers( attributes[2], passenger_ht)
+          );
 }

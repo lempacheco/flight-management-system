@@ -4,7 +4,7 @@ char* create_filename_results(char* results_path, int command_number) {
     char* filename = malloc(255); //255 bytes is the most a filename can have in most file systems
 
 	if (!filename) return NULL;
-    sprintf(filename, "%scommand%d_output.txt", results_path, command_number);
+    sprintf(filename, "%s/command%d_output.txt", results_path, command_number);
     return filename;
 }
 
@@ -30,6 +30,7 @@ void execute_command(HashTables* hts, const char* filename){
         perror("fopen");
         return;
     }
+    int isQ1=0, isQ2=0, isQ3=0;
 
     char line[300];
     char* tokens[300];
@@ -41,6 +42,11 @@ void execute_command(HashTables* hts, const char* filename){
 
     	if (count >= 1) {
 			if (strcmp(tokens[0], "1") == 0) {
+			    if(!isQ1){
+					isQ1++;
+					printf("\nQuery 1...");
+					fflush(stdout);
+				}
 				if (count == 2){
 					GHashTable* airport_ht = get_airport_ht(hts);
 					n_commands_executed++;
@@ -50,6 +56,11 @@ void execute_command(HashTables* hts, const char* filename){
 				}
     		}
 			if (strcmp(tokens[0], "2") == 0) {
+                if(!isQ2){
+               	isQ2++;
+               	printf("Completed\nQuery 2...");
+                fflush(stdout);
+                }
 				if (count == 2){
 					GHashTable* aircraft_ht = get_aircraft_ht(hts);
 					GHashTable* flight_ht = get_flight_ht(hts);
@@ -68,6 +79,11 @@ void execute_command(HashTables* hts, const char* filename){
 				}
     		}
 			if (strcmp(tokens[0], "3") == 0) {
+                if(!isQ3){
+                   	isQ3++;
+                   	printf("Completed\nQuery 3...");
+                    fflush(stdout);
+                }
 				if (count == 3){
 				    Datetime* d1 = create_datetime(tokens[1], DATE);
 					Datetime* d2 = create_datetime(tokens[2], DATE);
@@ -84,6 +100,6 @@ void execute_command(HashTables* hts, const char* filename){
 		}
 	}
 
-    fclose(file);   
-
+    fclose(file);
+	printf("Completed\n");
 }

@@ -1,43 +1,5 @@
 #include "../../include/loader/passenger_loader.h"
 
-GHashTable* passenger_ht_new(){
-    GHashTable* passenger_ht = g_hash_table_new_full(
-        g_str_hash,
-        g_str_equal,
-        g_free,
-        (GDestroyNotify)destroy_passenger
-    );
-    return passenger_ht;
-}
-
-void add_passenger(GHashTable* passenger_ht, Passenger* passenger){
-	char* id = g_strdup(get_passenger_doc_number(passenger));
-	g_hash_table_insert(passenger_ht, id, passenger);
-}
-
-/*
-	char documentNumber[10]; // 9 digits + '\0'
-	char* firstName;
-	char* lastName;
-	Datetime* dob;
-	char* nationality;
-	Gender gender;
-	char* email;
-	char* phone; // or static array
-	char* address;
-	char* photo; // path
-*/
-
-int validate_passenger(char **attributes, int size_attributes) {
-    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
-
-    return (validate_passenger_document_number(attributes[0]) &&
-            validate_datetime_value(attributes[3], DATE) &&
-            validate_passenger_email(attributes[6]) &&
-            validate_passenger_gender(attributes[5])
-           );
-}
-
 void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* errors_file, int size_attributes) {
 
     Gender gender = string_to_gender(attributes[5]);
