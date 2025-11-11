@@ -6,10 +6,13 @@ typedef struct aircraft_list {
 } Aircraft_list;
 
 void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufacturer, const char* result_path){
-    GList* values = g_hash_table_get_values(flight_ht);
-    GHashTable* q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
+    int count = 0;
+    GList* values = NULL;
+    values = g_hash_table_get_values(flight_ht);
+    GHashTable* q2_data = NULL;
+    q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 
-    int count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
+    count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
     if (count==0 || count < n) { 
         write_query2(NULL,result_path,0); 
         g_list_free(values);
@@ -34,15 +37,16 @@ int make_aircraft_list_hash_table(GList* values, GHashTable* q2_data, GHashTable
     for (; values!=NULL; values = values->next) {
         Flight* f = values->data;
         const char* aircraft_identifier = get_flight_aircraft(f);
-        Aircraft* a = (Aircraft*)g_hash_table_lookup(aircraft_ht, aircraft_identifier);
         if (get_flight_status(f)==CANCELLED){}
         else if(manufacturer!=NULL){
+            Aircraft* a = (Aircraft*)g_hash_table_lookup(aircraft_ht, aircraft_identifier);
             if (strcmp(get_aircraft_manufacturer(a),manufacturer)==0){
                 if(aircraft_list_insert(q2_data, a))
                 count++;
             }
         }
         else {
+            Aircraft* a = (Aircraft*)g_hash_table_lookup(aircraft_ht, aircraft_identifier);
             if(aircraft_list_insert(q2_data, a)) 
             count++;
         }

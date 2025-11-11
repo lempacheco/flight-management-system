@@ -88,17 +88,25 @@ int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
 
     Flight* f1 = g_hash_table_lookup(flight_ht, flight_ids[0]);
 
-    if(f1==NULL) return 1;
+    if(f1==NULL) {
+		free(flight_ids[0]);
+		if (flight_ids[1]!=NULL) free(flight_ids[1]); 
+		free(flight_ids); 
+		return 0;
+	}
 
     Flight* f2;
 
-    if (flight_ids[1]!=NULL) {r=2; f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);}
+    if (flight_ids[1]!=NULL) {
+		r=2; 
+		f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);
+	}
     
-    if (f1==NULL) return 0;
     if (r==2){
         if(f2==NULL) r=0;
-        if(r==2 && get_flight_origin(f1) == get_flight_destination(f2)) r=1;
-        else r=1;
+        else {
+			if (r==2 && strcmp(get_flight_origin(f1), get_flight_destination(f2))==0) r=1;
+		}
 		free(flight_ids[1]);
     }
 	free(flight_ids[0]);
