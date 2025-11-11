@@ -6,6 +6,7 @@
 #include "../validations/datetime_validation.h"
 #include "../validations/aircraft_validation.h"
 #include "../validations/airport_validation.h"
+#include "../validations/utils_validation.h"
 
 int validate_flight_syntactic(char **, int);
 int validate_flight_id(char*);

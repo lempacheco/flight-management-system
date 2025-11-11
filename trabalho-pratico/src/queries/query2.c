@@ -10,8 +10,8 @@ void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufac
     GHashTable* q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 
     int count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
-    if (count==0 || count < n) { 
-        write_query2(NULL,result_path,0); 
+    if (count==0 || count < n) {
+        write_query2(NULL,result_path,0);
         g_list_free(values);
         g_hash_table_destroy(q2_data);
         return; }
@@ -43,7 +43,7 @@ int make_aircraft_list_hash_table(GList* values, GHashTable* q2_data, GHashTable
             }
         }
         else {
-            if(aircraft_list_insert(q2_data, a)) 
+            if(aircraft_list_insert(q2_data, a))
             count++;
         }
     }
@@ -52,7 +52,7 @@ int make_aircraft_list_hash_table(GList* values, GHashTable* q2_data, GHashTable
 
 int aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
     const char* identifier = get_aircraft_identifier(aircraft);
-    
+
     Aircraft_list* a = g_hash_table_lookup(aircraft_list, identifier);
     if(a != NULL){
         a->flight_count++;
@@ -72,7 +72,7 @@ int aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
 
 void create_array(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
     GArray* array = (GArray*) user_data;
-    Aircraft_list* f = (Aircraft_list*) value; 
+    Aircraft_list* f = (Aircraft_list*) value;
     g_array_append_val(array, f);
 }
 

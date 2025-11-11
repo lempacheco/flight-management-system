@@ -62,3 +62,25 @@ int validate_airport_type (const char* type){
 		    strcmp(type, "seaplane_base")==0
 		    );
 }
+
+/*
+code = attributes[0]
+name = attributes[1]
+city = attributes[2]
+country = attributes[3]
+lati = attributes[4]
+long = attributes[5]
+icao = attributes[6]
+type = attributes[7]
+ */
+
+int validate_airport(char **attributes, int size_attributes) {
+    if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
+
+    return (validate_airport_code(attributes[0]) &&
+            validate_latitude_longitude(attributes[4]) &&
+            validate_latitude_longitude(attributes[5])  &&
+            validate_icao(attributes[6]) &&
+            validate_airport_type(attributes[7])
+            );
+}
