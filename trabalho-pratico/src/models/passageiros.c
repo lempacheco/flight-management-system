@@ -105,7 +105,8 @@ const char* get_passenger_photo (Passenger* passenger){
 
 void set_passenger_doc_number (Passenger* passenger, char new_value[]){
 
-	strcpy(passenger->document_number, new_value);
+	strncpy(passenger->document_number, new_value, 9);
+	passenger->document_number[9] = '\0';
 }
 
 void set_passenger_first_name (Passenger* passenger, const char* new_value){
@@ -182,49 +183,3 @@ Gender string_to_gender(char* gender){
     else if (strcmp(gender, "M")) return M;
     else return O;
 }
-
-
-/* MAIN TESTES */
-
-/* int main(){
-
-    Passenger* p = createPassenger(
-        "777888999",
-        "ANA",
-        "ALMEIDA",
-        "244-08",
-        "PORTUGUESA",
-        F,
-        "ana@gmail.com",
-        "888999000",
-        "rua Alfredo",
-        "aaaaa"
-    );
-
-    printf(
-        "DN: %s\n"
-        "First Name: %s\n"
-        "Last Name: %s\n"
-        "DOB: %s\n"
-        "Nat: %s\n"
-        "Genero: %d\n"
-        "Email: %s\n"
-        "Phone: %s\n"
-        "Address: %s\n"
-        "Photo: %s\n",
-        getPassengerDocNumber(p),
-        getPassengerFirstName(p),
-        getPassengerLastName(p),
-        getPassengerDob(p),
-        getPassengerNationality(p),
-        getPassengerGender(p),
-		getPassengerEmail(p),
-        getPassengerPhone(p),
-        getPassengerAddress(p),
-        getPassengerPhoto(p)
-    );
-
-    destroyPassenger(p);
-    return 0;
-}
- */
