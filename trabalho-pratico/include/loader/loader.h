@@ -29,7 +29,7 @@ typedef enum model{
 }Model;
 
 char* create_filename(const char*, const char*);
-void load_model(const char*, const char*, HashTables*, Model);
+int load_model(const char*, const char*, HashTables*, Model);
 void loader(HashTables*, const char*);
 
 #endif

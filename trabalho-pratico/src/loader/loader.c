@@ -17,10 +17,16 @@ char* create_filename(const char* data_folder, const char* name){
 	return filename;
 }
 
-void load_model(const char* filename, const char* errors_filename, HashTables* ht, Model model){
+int load_model(const char* filename, const char* errors_filename, HashTables* ht, Model model){
     int len;
     FILE* file = fopen(filename, "r");
-    FILE* errors_file = fopen(errors_filename, "w");
+
+	if (file == NULL) {
+        printf("Error opening file: '%s'.\n", filename);
+        return 0;
+    }
+
+    FILE* errors_file = fopen(errors_filename, "w"); 
 
 	int max_tokens;
 
@@ -52,6 +58,7 @@ void load_model(const char* filename, const char* errors_filename, HashTables* h
 
 	fclose(errors_file);
 	fclose(file);
+	return 1;
 }
 
 void loader(HashTables* hts, const char* path){
@@ -73,17 +80,27 @@ void loader(HashTables* hts, const char* path){
 	// firts lines
 
 	//parse files and load hashtables
+	int r;
+
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	load_model(aircraft_filename, aircraft_errors_filename, hts, AIRCRAFT);
-	printf("Completed\n\t\tAirport...");
-	load_model(airport_filename, airport_errors_filename, hts, AIRPORT);
-	printf("Completed\n\t\tPassenger...");
-	load_model(passenger_filename, passenger_errors_filename, hts, PASSENGER);
-	printf("Completed\n\t\tFlight...");
-	load_model(flight_filename, flight_errors_filename, hts, FLIGHT);
-	printf("Completed\n\t\tReservation...");
- 	load_model(reservation_filename, reservation_errors_filename, hts, RESERVATION);
+	r = load_model(aircraft_filename, aircraft_errors_filename, hts, AIRCRAFT);
+	if(r == 1){
+		printf("Completed\n\t\tAirport...");
+		r = load_model(airport_filename, airport_errors_filename, hts, AIRPORT);
+	}
+	if(r == 1){
+		printf("Completed\n\t\tPassenger...");
+		r = load_model(passenger_filename, passenger_errors_filename, hts, PASSENGER);
+	}
+	if(r == 1){
+		printf("Completed\n\t\tFlight...");
+		r = load_model(flight_filename, flight_errors_filename, hts, FLIGHT);
+	}
+	if(r == 1){
+		printf("Completed\n\t\tReservation...");
+		r = load_model(reservation_filename, reservation_errors_filename, hts, RESERVATION);
+	}
 
 	printf("Completed\n");
 
