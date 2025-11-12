@@ -103,36 +103,3 @@ void destroy_aircraft(Aircraft* aircraft){
 
     free(aircraft);
 }
-
-/* MAIN TESTES */
-/*
-int main(){
-    Datetime* date_time_init = new_datetime(1111,-1,-1,-1,-1,YEAR);
-	Aircraft* aircraft = new_aircraft("111111", "aaaaaa", "11111111", dateTimeInit, 100, 5);
-	char* identifier = get_aircraft_identifier(aircraft);
-	const char* manufacturer = get_aircraft_manufacturer(aircraft);
-	const char* model = get_aircraft_model(aircraft);
-	Datetime* year = get_aircraft_year(aircraft);
-	int capacity = get_aircraft_capacity(aircraft);
-	int range = get_aircraft_range(aircraft);
-
-	printf("Identifier: %s\nManufaturer: %s\nModel: %s\nYear: %s\n%s\nCapacity: %d\nRange:%d\n", identifier, manufacturer, model, date_time_init->value, date_time_init->datetype, capacity, range);
-	printf("\n");
-
-    Datetime* date_time_set= new_date_time(2222,-1,-1,-1,-1,YEAR);
-	set_aircraft_identifier(aircraft, "222222");
-	set_aircraft_manufacturer(aircraft, "bbbbbb");
-	set_aircraft_model(aircraft, "22222222");
-	set_aircraft_year(aircraft, dateTimeSet);
-    set_aircraft_capacity(aircraft, 200);
-	set_aircraft_range(aircraft, 10);
-
-    Datetime* date_time_get=getAircraftYear(aircraft);
-
-	printf("Identifier: %s\nManufaturer: %s\nModel: %s\nYear: %s\n%s\nCapacity: %d\nRange: %d\n", get_aircraft_identifier(aircraft), get_aircraft_manufacturer(aircraft), get_aircraft_model(aircraft), date_time_get->value, date_time_get->datetype, get_aircraft_capacity(aircraft), get_aircraft_range(aircraft));
-
-	destroy_aircraft(aircraft);
-
-	return 0;
-}
- */

@@ -93,7 +93,8 @@ AirportTypes get_airport_type(Airport* airport){
 
 void set_airport_code (Airport* airport, char new_value[]){
 
-	strcpy(airport->code, new_value);
+	strncpy(airport->code, new_value, 3);
+	airport->code[3] = '\0';
 }
 
 void set_airport_name (Airport* airport, const char* new_value){
@@ -126,7 +127,8 @@ void set_airport_longitude (Airport* airport, float new_value){
 
 void set_airport_icao (Airport* airport, char new_value[]){
 
-	strcpy(airport->icao, new_value);
+	strncpy(airport->icao, new_value, 4);
+	airport->icao[4] = '\0';
 }
 
 void set_airport_type (Airport* airport, AirportTypes new_value){
@@ -154,36 +156,3 @@ AirportTypes string_to_airport_type (char* str){
 	else if (strcmp(str, "heliport")==0) return heliport;
 	else return seaplane_base;
 }
-
-
-/* MAIN TESTES */
-
-/* int main(){
-
-	Airport* airport = createAirport("ABC", "Lisboa PT", "Lisboa", "Portugal", -90, 7.6666, "DEFG", small_airport);
-	char *code = getAirportCode(airport);
-	const char* name = getAirportName(airport);
-	const char* city = getAirportCity(airport);
-	const char* country = getAirportCountry(airport);
-	float latitude = getAirportLatitude(airport);
-	float longitude = getAirportLongitude(airport);
-	char *icao = getAirportIcao(airport);
-	AirportTypes type = getAirportType(airport);
-
-	printf("Code: %s\nName: %s\nCity: %s\nCountry: %s\nLatitude: %.8f\nLongitude: %.8f\nIcao: %s\nType: %d\n", code, name, city, country, latitude, longitude, icao, type);
-	printf("\n");
-
-	setAirportCode(airport, "DER");
-	setAirportName(airport, "OPO");
-	setAirportCity(airport, "PORTO");
-	setAirportCountry(airport, "PORTUGAL");
-	setAirportLatitude(airport, 6.7777);
-	setAirportType(airport, large_airport);
-
-	printf("Code: %s\nName: %s\nCity: %s\nCountry: %s\nLatitude: %.8f\nLongitude: %.8f\nIcao: %s\nType: %d\n", code, name, city, country, getAirportLatitude(airport), getAirportLongitude(airport), icao, getAirportType(airport));
-
-	destroyAirport(airport);
-
-	return 0;
-}
- */
