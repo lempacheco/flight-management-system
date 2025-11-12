@@ -100,11 +100,13 @@ void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
 }
 
 void set_reservation_document_number(Reservation* reservation, char* document_number){
-    strcpy(reservation->document_number,document_number);
+    strncpy(reservation->document_number,document_number, 9);
+    reservation->document_number[9] = '\0';
 }
 
 void set_reservation_seat(Reservation* reservation, char* seat){
-    strcpy(reservation->seat,seat);
+    strncpy(reservation->seat,seat, 3);
+    reservation->seat[3] = '\0';
 }
 
 void set_reservation_price(Reservation* reservation, float price){
@@ -171,40 +173,3 @@ int string_to_bool(char* str){
 
     return -1;
 }
-
-/* MAIN TESTES */
-
-/* int main(){
-    char* flight_ids_init[]= {"AA11111","BB11111"};
-	Reservation* reservation = create_reservation("R111111111", flight_ids_init, "11111111", "11A", 100, 1,1, "aaaaaaa");
-	char *reservation_id = get_reservation_id(reservation);
-	char** flight_ids = get_reservation_flight_ids(reservation);
-	const char* document_number = get_reservation_document_number(reservation);
-	const char* seat = get_reservation_seat(reservation);
-	float price = get_reservation_price(reservation);
-	int luggage = get_reservation_extra_luggage(reservation);
-    int priority = get_reservation_priority_boarding(reservation);
-	char *qr_code = get_reservation_qr_code(reservation);
-
-	printf("ReservationId: %s\nFlightIds: %s\n%s\nDocument Num: %s\nSeat: %s\nPrice: %d\nExtraLuggage: %d\nPriorityBoarding: %d\nQr Code: %s\n", reservation_id, flight_ids[0], flight_ids[1], document_number, seat, price, luggage, priority,qr_code);
-	printf("\n");
-
-    char* flight_ids_set[]= {"CC22222","DD22222"};
-	set_reservation_id(reservation, "R222222222");
-	set_reservation_flight_ids(reservation, flight_ids_set);
-	set_reservation_document_number(reservation, "22222222");
-	set_reservation_seat(reservation, "22B");
-    set_reservation_price(reservation, 200);
-	set_reservation_extra_luggage(reservation, 0);
-    set_reservation_priority_boarding(reservation, 0);
-	set_reservation_qr_code(reservation, "bbbbbbb");
-
-    char** flight_ids_get=get_reservation_flight_ids(reservation);
-
-	printf("ReservationId: %s\nFlightIds: %s\n%s\nDocument Num: %s\nSeat: %s\nPrice: %d\nExtraLuggage: %d\nPriorityBoarding: %d\nQr Code: %s\n", get_reservation_reservation_id(reservation), flight_ids_get[0], flight_ids_get[1], get_reservation_document_number(reservation), get_reservation_seat(reservation), get_reservation_price(reservation), get_reservation_extra_luggage(reservation), get_reservation_priority_boarding(reservation),get_reservation_qr_code(reservation));
-
-	destroy_resevation(reservation);
-
-	return 0;
-}
-  */
