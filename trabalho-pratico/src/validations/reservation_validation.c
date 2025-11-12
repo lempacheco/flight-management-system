@@ -82,7 +82,7 @@ int validate_reservation_priority_boarding(char* priority_boarding){
 	return (strcmp(priority_boarding, "true")==0 || strcmp(priority_boarding, "false")==0);
 }
 
-int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
+/* int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
     int valid = 1;
 	char** flight_ids = string_to_reservation_flight_ids(attributes);
 
@@ -96,8 +96,8 @@ int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
 
     if(f1==NULL) {
 		free(flight_ids[0]);
-		if (flight_ids[1]!=NULL) free(flight_ids[1]); 
-		free(flight_ids); 
+		if (flight_ids[1]!=NULL) free(flight_ids[1]);
+		free(flight_ids);
 		return 0;
 	}
 
@@ -117,7 +117,48 @@ int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
 	free(flight_ids);
     return valid;
 
+} */
+
+int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
+    if (!attributes || !flight_ht) return 0;
+
+    char **ids = string_to_reservation_flight_ids(attributes);
+    if (!ids || !ids[0]) {
+        if (ids) free(ids);
+        return 0;
+    }
+
+    Flight *f1 = g_hash_table_lookup(flight_ht, ids[0]);
+    if (!f1) {
+        free(ids[0]);
+        if (ids[1]) free(ids[1]);
+        free(ids);
+        return 0;
+    }
+
+    if (!ids[1]) {
+        free(ids[0]);
+        free(ids);
+        return 1;
+    }
+
+    // (dest(f1) == orig(f2))
+    Flight *f2 = g_hash_table_lookup(flight_ht, ids[1]);
+    int ok = 1;
+    if (!f2) {
+        ok = 0;
+    } else {
+        const char *dest1 = get_flight_destination(f1);
+        const char *orig2  = get_flight_origin(f2);
+        if (!dest1 || !orig2 || strcmp(dest1, orig2) != 0) ok = 0;
+    }
+
+    free(ids[1]);
+    free(ids[0]);
+    free(ids);
+    return ok;
 }
+
 
 int validate_reservation_valid_passengers(char* document_number, GHashTable* passanger_ht){
     Passenger* p = g_hash_table_lookup(passanger_ht, document_number);

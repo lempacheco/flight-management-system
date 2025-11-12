@@ -157,7 +157,7 @@ char** string_to_reservation_flight_ids(char* s){
     if(n_ids == 2){
         r[1] = malloc(8*sizeof(char));
         if (!r[1]) { free(r[0]); free(r); return NULL; }
-        strncpy(r[1], s+14, 7);
+        strncpy(r[1], s+13, 7);
         r[1][7] = '\0';
     }
     else r[1] = NULL;
