@@ -10,7 +10,7 @@
 typedef struct aircraft_manager AircraftManager;
 
 GHashTable* aircraft_ht_new();
-void add_aircraft(GHashTable*, Aircraft*);
+void add_aircraft(AircraftManager*, Aircraft*);
 
 
 #endif

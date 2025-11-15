@@ -73,7 +73,7 @@ void set_reservation_manager(Database* database, ReservationManager* new_value){
 	database->reservation_manager=new_value;
 }
 
-void destroy_database(HashTables* hts){
+void destroy_database(Database* database){
 	destroy_airport_manager(database->airport_manager);
 	destroy_passenger_manager(database->passenger_manager);
 	destroy_aircraft_manager(database->aircraft_manager);

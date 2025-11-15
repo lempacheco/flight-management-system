@@ -5,7 +5,10 @@
 #include <string.h>
 #include "../models/reservas.h"
 
-GHashTable* reservation_ht_new();
-void add_reservation(GHashTable*, Reservation*);
+typedef struct reservation_manager ReservationManager;
+
+ReservationManager* create_reservation_manager();
+void add_reservation(ReservationManager*, Reservation*);
+void destroy_reservation_manager(ReservationManager*);
 
 #endif

@@ -21,3 +21,7 @@ void add_aircraft(AircraftManager* aircraft_manager, Aircraft* aircraft){
 	g_hash_table_insert(aircraft_manager->aircraft_by_identifier, id, aircraft);
 }
 
+void destroy_aircraft(AircraftManager* aircraft_manager){
+    g_hash_table_destroy(aircraft_manager->aircraft_by_identifier);
+    free(aircraft_manager);
+}
