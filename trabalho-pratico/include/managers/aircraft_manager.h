@@ -7,6 +7,8 @@
 
 #include "../models/aeronaves.h"
 
+typedef struct aircraft_manager AircraftManager;
+
 GHashTable* aircraft_ht_new();
 void add_aircraft(GHashTable*, Aircraft*);
 
