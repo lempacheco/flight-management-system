@@ -46,7 +46,7 @@ void load_model(const char* filename, const char* errors_filename, HashTables* h
 		if (model == PASSENGER) construct_passenger(tokens, get_passenger_ht(ht), errors_file, max_tokens);
 		if (model == AIRCRAFT) construct_aircraft(tokens, get_aircraft_ht(ht), errors_file, max_tokens);
  		if (model == RESERVATION) construct_reservation(tokens, get_reservation_ht(ht), get_passenger_ht(ht), get_flight_ht(ht), errors_file, max_tokens);
-		if (model == FLIGHT) construct_flight(tokens, get_flight_ht(ht), errors_file, max_tokens);
+		if (model == FLIGHT) construct_flight(tokens, get_flight_ht(ht), errors_file, max_tokens, get_aircraft_ht(ht));
 		if (model == AIRPORT) construct_airport(tokens, get_airport_ht(ht), errors_file, max_tokens);
 	}
 
@@ -100,4 +100,3 @@ void loader(HashTables* hts, const char* path){
 	free(reservation_errors_filename);
 	printf("Completed\n");
 }
-

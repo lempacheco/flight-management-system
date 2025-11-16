@@ -1,7 +1,8 @@
 #include "../../include/loader/flight_loader.h"
+#include "glib.h"
 
 // len -> max_tokens
-void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_file, int size_attributes) {
+void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_file, int size_attributes, GHashTable* aircraft_ht) {
     // if the line contains an error
     int valid = validate_flight_syntactic(attributes, size_attributes);
 
@@ -48,7 +49,7 @@ void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_fil
         return;
     }
 
-    if (!validate_flight_logic(flight)){
+    if (!validate_flight_logic(flight, aircraft_ht)){
         destroy_flight(flight);
         write_to_error_file(errors_file, attributes, size_attributes);
         return;

@@ -7,6 +7,6 @@
 #include "../validations/utils_validation.h"
 #include "../validations/flight_validation.h"
 
-void construct_flight(char **, GHashTable*, FILE*, int);
+void construct_flight(char **, GHashTable*, FILE*, int, GHashTable*);
 
 #endif

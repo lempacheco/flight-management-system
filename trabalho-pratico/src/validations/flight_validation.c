@@ -51,7 +51,7 @@ int validate_flight_status(char* status){
     return (strcmp(status, "CANCELLED") || strcmp(status, "ON TIME") || strcmp(status, "DELAYED"));
 }
 
-int validate_flight_logic(Flight* flight){
+int validate_flight_logic(Flight* flight, GHashTable* aircraft_ht){
     fflush(stdout);
     FlightStatus status = get_flight_status(flight);
 
@@ -75,6 +75,8 @@ int validate_flight_logic(Flight* flight){
         if (datetime_cmp(actual_departure, actual_arrival) != 2) return 0;
 
     //aircraft should be an existing aircraft
+    Aircraft* aircraft_exists = g_hash_table_lookup(aircraft_ht, get_flight_aircraft(flight));
+    if (!aircraft_exists) return 0;
 
     //if status is delayed actual departure and actual arrival have to be more recent than departure and arrival, respectively
     if (status == DELAYED){
