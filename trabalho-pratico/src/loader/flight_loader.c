@@ -16,14 +16,22 @@ void construct_flight(char **attributes, FlightManager* flight_manager, FILE* er
     else if (!strcmp(attributes[6], "Delayed")) status=DELAYED;
     else status=CANCELLED;
 
-    Datetime* actual_departure;
-    Datetime* actual_arrival;
-    if (status == CANCELLED){
-        actual_arrival = NULL;
-        actual_departure = NULL;
-    }else{
+      Datetime* actual_departure = NULL;
+    Datetime* actual_arrival   = NULL;
+
+    if (status != CANCELLED) {
+        // Para voos normais / atrasados, TEM que ter horários reais
         actual_departure = create_datetime(attributes[2], DATETIME);
-        actual_arrival = create_datetime(attributes[4], DATETIME);
+        actual_arrival   = create_datetime(attributes[4], DATETIME);
+    } else {
+        // Para CANCELLED, idealmente no ficheiro vem "N/A"
+        // Se quiser ser mais rígido, pode validar aqui:
+        if (strcmp(attributes[2], "N/A") != 0 || strcmp(attributes[4], "N/A") != 0) {
+             write_to_error_file(errors_file, attributes, size_attributes);
+             return;
+        }
+        actual_departure = NULL;
+        actual_arrival   = NULL;
     }
 
     int gate = atoi(attributes[5]);
