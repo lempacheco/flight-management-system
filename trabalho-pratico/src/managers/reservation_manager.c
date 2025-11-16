@@ -20,6 +20,18 @@ void add_reservation(ReservationManager* reservation_manager, Reservation* reser
 	g_hash_table_insert(reservation_manager->reservation_by_reservation_id, id, reservation);
 }
 
+GHashTable* get_reservation_hashtable(ReservationManager* reservation_manager){
+    return reservation_manager->reservation_by_reservation_id;
+}
+
+Reservation* lookup_reservation(ReservationManager* reservation_manager, char* reservation_id){
+    return (Reservation*)g_hash_table_lookup(reservation_manager->reservation_by_reservation_id, reservation_id);
+}
+
+void insert_reservation_in_hashtable(ReservationManager* reservation_manager, Reservation* reservation){
+    g_hash_table_insert(get_reservation_hashtable(reservation_manager), get_reservation_id(reservation), reservation);
+}
+
 void destroy_aircraft(ReservationManager* reservation_manager){
     g_hash_table_destroy(reservation_manager->reservation_by_reservation_id);
     free(reservation_manager);

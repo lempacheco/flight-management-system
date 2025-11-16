@@ -21,6 +21,18 @@ void add_aircraft(AircraftManager* aircraft_manager, Aircraft* aircraft){
 	g_hash_table_insert(aircraft_manager->aircraft_by_identifier, id, aircraft);
 }
 
+GHashTable* get_aircraft_hashtable(AircraftManager* aircraft_manager){
+    return aircraft_manager->aircraft_by_identifier;
+}
+
+Aircraft* lookup_aircraft(AircraftManager* aircraft_manager, char* identifier){
+    return (Aircraft*)g_hash_table_lookup(aircraft_manager->aircraft_by_identifier, identifier);
+}
+
+void insert_aircraft_in_hashtable(AircraftManager* aircraft_manager, Aircraft* aircraft){
+    g_hash_table_insert(get_aircraft_hashtable(aircraft_manager), get_aircraft_identifier(aircraft), aircraft);
+}
+
 void destroy_aircraft(AircraftManager* aircraft_manager){
     g_hash_table_destroy(aircraft_manager->aircraft_by_identifier);
     free(aircraft_manager);
