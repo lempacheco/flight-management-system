@@ -1,5 +1,4 @@
 #include "../../include/loader/flight_loader.h"
-#include "glib.h"
 
 // len -> max_tokens
 void construct_flight(char **attributes, GHashTable* flight_ht, FILE* errors_file, int size_attributes, GHashTable* aircraft_ht) {

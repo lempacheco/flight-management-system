@@ -100,13 +100,11 @@ void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
 }
 
 void set_reservation_document_number(Reservation* reservation, char* document_number){
-    strncpy(reservation->document_number,document_number, 9);
-    reservation->document_number[9] = '\0';
+    strcpy(reservation->document_number,document_number);
 }
 
 void set_reservation_seat(Reservation* reservation, char* seat){
-    strncpy(reservation->seat,seat, 3);
-    reservation->seat[3] = '\0';
+    strcpy(reservation->seat,seat);
 }
 
 void set_reservation_price(Reservation* reservation, float price){

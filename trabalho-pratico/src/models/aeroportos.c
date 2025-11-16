@@ -93,8 +93,7 @@ AirportTypes get_airport_type(Airport* airport){
 
 void set_airport_code (Airport* airport, char new_value[]){
 
-	strncpy(airport->code, new_value, 3);
-	airport->code[3] = '\0';
+    strcpy(airport->code, new_value);
 }
 
 void set_airport_name (Airport* airport, const char* new_value){
@@ -127,8 +126,7 @@ void set_airport_longitude (Airport* airport, float new_value){
 
 void set_airport_icao (Airport* airport, char new_value[]){
 
-	strncpy(airport->icao, new_value, 4);
-	airport->icao[4] = '\0';
+    strcpy(airport->icao, new_value);
 }
 
 void set_airport_type (Airport* airport, AirportTypes new_value){

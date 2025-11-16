@@ -13,8 +13,8 @@ void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufac
     q2_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 
     count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
-    if (count==0 || count < n) { 
-        write_query2(NULL,result_path,0); 
+    if (count==0 || count < n) {
+        write_query2(NULL,result_path,0);
         g_list_free(values);
         g_hash_table_destroy(q2_data);
         return; }
@@ -47,7 +47,7 @@ int make_aircraft_list_hash_table(GList* values, GHashTable* q2_data, GHashTable
         }
         else {
             Aircraft* a = (Aircraft*)g_hash_table_lookup(aircraft_ht, aircraft_identifier);
-            if(aircraft_list_insert(q2_data, a)) 
+            if(aircraft_list_insert(q2_data, a))
             count++;
         }
     }

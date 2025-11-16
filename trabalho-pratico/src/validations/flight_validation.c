@@ -76,7 +76,7 @@ int validate_flight_logic(Flight* flight, GHashTable* aircraft_ht){
 
     //aircraft should be an existing aircraft
     Aircraft* aircraft_exists = g_hash_table_lookup(aircraft_ht, get_flight_aircraft(flight));
-    if (!aircraft_exists) return 0;
+    if (aircraft_exists == NULL) return 0;
 
     //if status is delayed actual departure and actual arrival have to be more recent than departure and arrival, respectively
     if (status == DELAYED){

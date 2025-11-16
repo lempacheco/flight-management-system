@@ -1,5 +1,4 @@
 #include "../../include/loader/loader.h"
-#include "glib.h"
 
 char* create_filename(const char* data_folder, const char* name){
 
