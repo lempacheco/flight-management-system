@@ -48,7 +48,7 @@ int validate_flight_gate(char* gate){
 }
 
 int validate_flight_status(char* status){
-    return (strcmp(status, "CANCELLED") || strcmp(status, "ON TIME") || strcmp(status, "DELAYED"));
+    return (!strcmp(status, "Cancelled") || !strcmp(status, "On Time") || !strcmp(status, "Delayed"));
 }
 
 int validate_flight_logic(Flight* flight, GHashTable* aircraft_ht){
@@ -67,7 +67,10 @@ int validate_flight_logic(Flight* flight, GHashTable* aircraft_ht){
     if (!strcmp(destination, origin)) return 0;
 
     //if status is CANCELLED, actual departure and actual arrival should be "N/A"
-    if (status == CANCELLED && (actual_departure || actual_arrival)) return 0;
+    if (status == CANCELLED) {
+        if (actual_departure != NULL) return 0;
+        if (actual_arrival   != NULL) return 0;
+    }
 
     //arrival and actual arrival can't be older than departure and actual departure, respectively
     if (datetime_cmp(departure, arrival) != 2) return 0;
