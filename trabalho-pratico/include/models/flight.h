@@ -1,7 +1,7 @@
-#ifndef VOOS_H
-#define VOOS_H
+#ifndef FLIGHT_H
+#define FLIGHT_H
 
-#include "datas.h"
+#include "datetime.h"
 
 typedef enum flightStatus{
     ON_TIME,

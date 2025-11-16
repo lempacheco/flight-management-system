@@ -12,35 +12,48 @@ typedef struct maxData{
     int max_count;
 } MaxData;
 
-void query3(Datetime* initial_date, Datetime* final_date, GHashTable* flight_ht, GHashTable* airport_ht, const char* results_path){
+Query3Result query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager){
+
+    Query3Result result;   // airport = NULL, count = 0, has_result = 0
+
     Q3Data* q3_data = malloc(sizeof(struct q3Data));
     q3_data->origins_count = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     q3_data->initial_date = initial_date;
     q3_data->final_date = final_date;
+
     MaxData* max_data = malloc(sizeof(struct maxData));
     max_data->max_count = -1;
     max_data->most_frequent = NULL;
 
+    GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
     g_hash_table_foreach(flight_ht, (GHFunc)count_origins, q3_data);
 
     if (!g_hash_table_size(q3_data->origins_count)){
-        print_query3(NULL, 0, results_path);
+        // sem resultados válidos
+        result.valid = 0;
         g_hash_table_destroy(q3_data->origins_count);
         free(q3_data);
         free(max_data);
-        return;
+        return result;
     }
 
     char* origin = find_most_common_origin(q3_data->origins_count, max_data);
 
-    Airport* result = g_hash_table_lookup(airport_ht, origin);
+    GHashTable* airport_ht = get_all_airports_by_id(airport_manager);
+    Airport* airport_result = g_hash_table_lookup(airport_ht, origin);
 
-    print_query3(result, max_data->max_count, results_path);
+    if (airport_result != NULL) {
+        result.airport = airport_result;
+        result.count = max_data->max_count;
+        result.valid = 1;
+    }
 
     if (q3_data->origins_count) g_hash_table_destroy(q3_data->origins_count);
     if (q3_data) free(q3_data);
     if (max_data) free(max_data);
     free(origin);
+
+    return result;
 }
 
 void count_origins(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
@@ -60,7 +73,6 @@ void count_origins(__attribute__ ((unused)) gpointer key, gpointer value, gpoint
 
     g_hash_table_insert(data->origins_count, strdup(origin), GINT_TO_POINTER(count + 1));
 }
-
 char* find_most_common_origin(GHashTable* origins_count, MaxData* max_data){
     g_hash_table_foreach(origins_count, (GHFunc)max_count, max_data);
 
@@ -85,23 +97,4 @@ void max_count(gpointer key, gpointer value, gpointer user_data){
             max_data->most_frequent = key;
         }
     }
-}
-
-void print_query3(Airport* result, int count, const char* result_path){
-    FILE* file = fopen(result_path, "w");
-
-    if (!result){
-        fprintf(file, "\n");
-        fclose(file);
-        return;
-    }
-
-    const char* code = get_airport_code(result);
-    const char* name = get_airport_name(result);
-    const char* city = get_airport_city(result);
-    const char* country = get_airport_country(result);
-
-    fprintf(file, "%s,%s,%s,%s,%d\n", code, name, city, country, count);
-
-    fclose(file);
 }

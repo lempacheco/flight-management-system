@@ -1,41 +1,72 @@
 #include "../../include/queries/query1.h"
 
+typedef struct query1_result{
+    char code[4];
+    const char *name;
+    const char *city;
+    const char *country;
+    const char *type;
+    int valid;
+} Query1Result;
 
-// id -> code
-void query1(GHashTable* airport_ht , char code[], const char* filename_output){
-	FILE* file = fopen(filename_output, "w");
-	if (!file) return;
+Query1Result query1(AirportManager* airport_manager, const char code[]){
+	Query1Result result;
+
+	strncpy(result.code, code, sizeof(result.code) - 1);
+    result.code[sizeof(result.code) - 1] = '\0';
+
+	result.valid = 1;
 
 	if (validate_airport_code(code)==0) {
-		fprintf(file, "\n");
-		fclose(file);
-		return;
+		result.valid = 0;
+		return result;
 	}
 
-	Airport* a = get_airport_by_id(airport_ht, code);
+	Airport* a = get_airport_by_id(airport_manager, code);
 	if (!a) {
-		fprintf(file, "\n");
-		fclose(file);
-		return;
+		result.valid = 0;
+		return result;
 	}
 
-	const char* name = get_airport_name(a);
-	const char* city = get_airport_city(a);
-	const char* country = get_airport_country(a);
-	char* type;
+    result.name    = get_airport_name(a);
+    result.city    = get_airport_city(a);
+    result.country = get_airport_country(a);
+
 	if (get_airport_type(a) == 0) {
-		type = "small_airport";
+		result.type = "small_airport";
 	} else if (get_airport_type(a) == 1) {
-		type = "medium_airport";
+		result.type = "medium_airport";
 	} else if (get_airport_type(a) == 2) {
-		type = "large_airport";
+		result.type = "large_airport";
 	} else if (get_airport_type(a) == 3) {
-		type = "heliport";
+		result.type = "heliport";
 	} else {
-		type = "seaplane_base";
+		result.type = "seaplane_base";
 	}
 
-	fprintf(file, "%s,%s,%s,%s,%s\n", code, name, city, country, type);
-
-	fclose(file);
+	return result;
 }
+
+/* const char* get_q1_code(const Query1Result *r){
+	return r->code;
+}
+
+const char* get_q1_city(const Query1Result *r){
+	return r->city;
+}
+
+const char* get_q1_name(const Query1Result *r){
+	return r->name;
+}
+
+const char* get_q1_country(const Query1Result *r){
+	return r->country;
+}
+
+const char* get_q1_type(const Query1Result *r){
+	return r->type;
+}
+
+int get_q1_valid (const Query1Result *r){
+	return r->valid;
+} */

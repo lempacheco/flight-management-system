@@ -3,10 +3,10 @@
 
 #include <glib.h>
 #include <string.h>
-#include "../managers/airport_manager.h"
+#include "../database/airport_manager.h"
 #include "../validations/utils_validation.h"
 #include "../validations/airport_validation.h"
-#include "../models/aeroportos.h"
+#include "../models/airport.h"
 
 void construct_airport(char **, GHashTable*, FILE*, int);
 

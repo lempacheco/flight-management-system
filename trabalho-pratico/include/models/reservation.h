@@ -1,10 +1,10 @@
-#ifndef RESERVAS_H
-#define RESERVAS_H
+#ifndef RESERVATION_H
+#define RESERVATION_H
 
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "voos.h"
+#include "flight.h"
 
 typedef struct reservation Reservation;
 

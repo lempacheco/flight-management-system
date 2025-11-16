@@ -1,4 +1,4 @@
-#include "../../include/models/voos.h"
+#include "../../include/models/flight.h"
 
 typedef struct flight{
     char flight_id[8];

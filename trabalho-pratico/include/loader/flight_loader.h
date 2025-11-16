@@ -2,8 +2,8 @@
 #define FLIGHT_LOADER_H
 
 #include <glib.h>
-#include "../managers/flight_manager.h"
-#include "../models/voos.h"
+#include "../database/flight_manager.h"
+#include "../models/flight.h"
 #include "../validations/utils_validation.h"
 #include "../validations/flight_validation.h"
 

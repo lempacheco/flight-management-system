@@ -1,4 +1,4 @@
-#include "../../include/managers/database.h"
+#include "../../include/database/database.h"
 
 typedef struct database {
 	AirportManager* airport_manager;
@@ -8,13 +8,13 @@ typedef struct database {
 	FlightManager* flight_manager;
 } Database;
 
-Database* create_hash_tables(void){
+Database* create_database(void){
     Database* database = malloc(sizeof (struct database));
-    database->airport_manager = airport_manager_new();   // <- inicializa aqui
-	database->passenger_manager = passenger_manager_new();
-	database->aircraft_manager = aircraft_manager_new();
-	database->reservation_manager = reservation_manager_new();
-	database->flight_manager = flight_manager_new();
+    database->airport_manager = create_airport_manager();   // <- inicializa aqui
+	database->passenger_manager = create_passenger_manager();
+	database->aircraft_manager = create_aircraft_manager();
+	database->reservation_manager = create_reservation_manager();
+	database->flight_manager = create_flight_manager();
 
     return database;
 }
@@ -29,17 +29,12 @@ const AirportManager* get_airport_manager(Database* database){
     return database->airport_manager;
 }
 
-
-const Airport* get_airport_by_id(AirportManager* airport_manager, char* code){
-   return (Airport*)g_hash_table_lookup(airport_manager->airport_by_code, code);
-}
-
 const PassengerManager* get_passenger_manager(Database* database){
 	return database->passenger_manager;
 }
 
 const AircraftManager* get_aircraft_manager(Database* database){
-	return database->aircraft_ht;
+	return database->aircraft_manager;
 }
 
 const ReservationManager* get_reservation_manager(Database* database){

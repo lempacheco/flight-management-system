@@ -1,7 +1,7 @@
 #ifndef FLIGHT_VALIDATION_H
 #define FLIGHT_VALIDATION_H
 
-#include "../models/voos.h"
+#include "../models/flight.h"
 #include "../validations/utils_validation.h"
 #include "../validations/datetime_validation.h"
 #include "../validations/aircraft_validation.h"

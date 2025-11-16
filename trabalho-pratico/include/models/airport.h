@@ -1,5 +1,5 @@
-#ifndef AEROPORTOS_H
-#define AEROPORTOS_H
+#ifndef AIRPORT_H
+#define AIRPORT_H
 
 #include <string.h>
 #include <stdlib.h>

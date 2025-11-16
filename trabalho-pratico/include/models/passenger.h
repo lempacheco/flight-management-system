@@ -1,7 +1,7 @@
-#ifndef PASSAGEIROS_H
-#define PASSAGEIROS_H
+#ifndef PASSENGER_H
+#define PASSENGER_H
 
-#include "datas.h"
+#include "datetime.h"
 #include <stdio.h>
 
 typedef struct passenger Passenger;

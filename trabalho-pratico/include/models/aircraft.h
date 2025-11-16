@@ -1,7 +1,7 @@
-#ifndef AERONAVES_H
-#define AERONAVES_H
+#ifndef AIRCRAFT_H
+#define AIRCRAFT_H
 
-#include "datas.h"
+#include "datetime.h"
 
 typedef struct aircraft Aircraft;
 
