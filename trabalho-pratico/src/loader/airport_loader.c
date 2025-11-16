@@ -1,7 +1,7 @@
 #include "../../include/loader/airport_loader.h"
 
 // len -> max_tokens
-void construct_airport(char **attributes, GHashTable* airport_ht, FILE* errors_file, int size_attributes) {
+void construct_airport(char **attributes, AirportManager* airport_manager, FILE* errors_file, int size_attributes) {
     // if the line contains an error
     int valid = validate_airport(attributes, size_attributes);
 
@@ -35,5 +35,5 @@ void construct_airport(char **attributes, GHashTable* airport_ht, FILE* errors_f
         return;
     }
 
-  	add_airport(airport_ht, airport);
+  	add_airport(airport_manager, airport);
 }

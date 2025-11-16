@@ -1,5 +1,4 @@
 #include "../../include/queries/query3.h"
-#include "glib.h"
 
 typedef struct q3Data{
     GHashTable* origins_count;
@@ -12,7 +11,7 @@ typedef struct maxData{
     int max_count;
 } MaxData;
 
-void query3(Datetime* initial_date, Datetime* final_date, GHashTable* flight_ht, GHashTable* airport_ht, const char* results_path){
+void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager, const char* results_path){
     Q3Data* q3_data = malloc(sizeof(struct q3Data));
     q3_data->origins_count = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     q3_data->initial_date = initial_date;
@@ -20,6 +19,9 @@ void query3(Datetime* initial_date, Datetime* final_date, GHashTable* flight_ht,
     MaxData* max_data = malloc(sizeof(struct maxData));
     max_data->max_count = -1;
     max_data->most_frequent = NULL;
+
+    GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
+    GHashTable* airport_ht = get_all_airports_by_id(airport_manager);
 
     g_hash_table_foreach(flight_ht, (GHFunc)count_origins, q3_data);
 

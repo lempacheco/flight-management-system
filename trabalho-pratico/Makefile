@@ -7,8 +7,8 @@ CFLAGS_DEBUG = -Wall -Wextra -pedantic -O0 -fsanitize=address,undefined -fno-omi
 PKG_CFLAGS := $(shell pkg-config --cflags glib-2.0)
 PKG_LIBS   := $(shell pkg-config --libs   glib-2.0)
 
-SRC = src/**/*.c
-TEST = testes/**/**/*.c
+SRC := $(shell find src -type f -name '*.c' ! -name 'main.c')
+TEST := $(shell find testes -type f -name '*.c' ! -name 'main.c')
 
 .PHONY: programa-principal
 programa-principal:

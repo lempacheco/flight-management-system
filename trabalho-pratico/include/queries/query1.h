@@ -6,10 +6,10 @@
 #include <glib.h>
 #include <stdio.h>
 
-#include "../models/aeroportos.h"
+#include "../models/airport.h"
 #include "../loader/loader.h"
 #include "../parser/parser.h"
-#include "../managers/manager.h"
+#include "../database/database.h"
 #include "../validations/utils_validation.h"
 #include "../validations/airport_validation.h"
 
@@ -17,6 +17,6 @@ typedef struct command Command;
 
 typedef struct queue Queue;
 
-void query1(GHashTable*, char [], const char*);
+void query1(AirportManager*, char [], const char*);
 
 #endif

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "voos.h"
+#include "flight.h"
 
 typedef struct reservation Reservation;
 

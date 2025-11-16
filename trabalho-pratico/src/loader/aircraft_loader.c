@@ -1,6 +1,6 @@
 #include "../../include/loader/aircraft_loader.h"
 
-void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors_file, int size_attributes) {
+void construct_aircraft(char **attributes, AircraftManager* aircraft_manager, FILE* errors_file, int size_attributes) {
     int valid = validate_aircraft(attributes, size_attributes);
 
     if (!valid){
@@ -29,5 +29,5 @@ void construct_aircraft(char **attributes, GHashTable* aircraft_ht, FILE* errors
         printf("ERROR: unallocated memory");
         return;
     }
-  	add_aircraft(aircraft_ht, aircraft);
+  	add_aircraft(aircraft_manager, aircraft);
 }

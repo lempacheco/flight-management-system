@@ -1,4 +1,4 @@
-#include "../../include/models/aeroportos.h"
+#include "../../include/models/airport.h"
 
 typedef struct airport {
 	char code[4]; // IATA: 3 letter code + '\0'

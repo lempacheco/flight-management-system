@@ -1,12 +1,16 @@
 #include "../../include/queries/query2.h"
+#include "glib.h"
 
 typedef struct aircraft_list {
     Aircraft* aircraft;
     int flight_count;
 } Aircraft_list;
 
-void query2(GHashTable* aircraft_ht, GHashTable* flight_ht, int n, char* manufacturer, const char* result_path){
+void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, int n, char* manufacturer, const char* result_path){
     int count = 0;
+    GHashTable* aircraft_ht = get_all_aircrafts_by_id(aircraft_manager);
+    GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
+
     GList* values = NULL;
     values = g_hash_table_get_values(flight_ht);
     GHashTable* q2_data = NULL;

@@ -2,8 +2,8 @@
 #define RESERVATION_VALIDATION_H
 
 #include <ctype.h>
-#include "../models/reservas.h"
-#include "../models/voos.h"
+#include "../models/reservation.h"
+#include "../models/flight.h"
 #include "../validations/flight_validation.h"
 #include "../validations/datetime_validation.h"
 #include "../validations/passenger_validation.h"

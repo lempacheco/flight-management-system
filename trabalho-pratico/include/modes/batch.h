@@ -3,7 +3,7 @@
 
 #include <glib.h>
 #include "../loader/loader.h"
-#include "../managers/manager.h"
+#include "../database/database.h"
 #include "../queries/queries_utils.h"
 #include "../queries/query1.h"
 #include "../queries/query3.h"

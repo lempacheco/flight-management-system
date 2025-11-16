@@ -1,4 +1,4 @@
-#include "../../include/models/passageiros.h"
+#include "../../include/models/passenger.h"
 
 
 typedef struct passenger {
