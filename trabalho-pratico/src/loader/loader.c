@@ -1,5 +1,4 @@
 #include "../../include/loader/loader.h"
-#include "glib.h"
 
 char* create_filename(const char* data_folder, const char* name){
 
@@ -17,16 +16,10 @@ char* create_filename(const char* data_folder, const char* name){
 	return filename;
 }
 
-int load_model(const char* filename, const char* errors_filename, HashTables* ht, Model model){
+void load_model(const char* filename, const char* errors_filename, Database* db, Model model){
     int len;
     FILE* file = fopen(filename, "r");
-
-	if (file == NULL) {
-        printf("Error opening file: '%s'.\n", filename);
-        return 0;
-    }
-
-    FILE* errors_file = fopen(errors_filename, "w"); 
+    FILE* errors_file = fopen(errors_filename, "w");
 
 	int max_tokens;
 
@@ -49,19 +42,18 @@ int load_model(const char* filename, const char* errors_filename, HashTables* ht
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
 		parse_line(line, tokens, max_tokens);
 
-		if (model == PASSENGER) construct_passenger(tokens, get_passenger_ht(ht), errors_file, max_tokens);
-		if (model == AIRCRAFT) construct_aircraft(tokens, get_aircraft_ht(ht), errors_file, max_tokens);
- 		if (model == RESERVATION) construct_reservation(tokens, get_reservation_ht(ht), get_passenger_ht(ht), get_flight_ht(ht), errors_file, max_tokens);
-		if (model == FLIGHT) construct_flight(tokens, get_flight_ht(ht), errors_file, max_tokens);
-		if (model == AIRPORT) construct_airport(tokens, get_airport_ht(ht), errors_file, max_tokens);
+		if (model == PASSENGER) construct_passenger(tokens, get_passenger_manager(db), errors_file, max_tokens);
+		if (model == AIRCRAFT) construct_aircraft(tokens, get_aircraft_manager(db), errors_file, max_tokens);
+ 		if (model == RESERVATION) construct_reservation(tokens, get_reservation_manager(db), get_passenger_manager(db), get_flight_manager(db), errors_file, max_tokens);
+		if (model == FLIGHT) construct_flight(tokens, get_flight_manager(db), errors_file, max_tokens, get_aircraft_manager(db));
+		if (model == AIRPORT) construct_airport(tokens, get_airport_manager(db), errors_file, max_tokens);
 	}
 
 	fclose(errors_file);
 	fclose(file);
-	return 1;
 }
 
-void loader(HashTables* hts, const char* path){
+void loader(Database* db, const char* path){
     //create filenames
 	char* airport_filename = create_filename(path, "/airports.csv");
 	char* passenger_filename = create_filename(path, "/passengers.csv");
@@ -80,27 +72,17 @@ void loader(HashTables* hts, const char* path){
 	// firts lines
 
 	//parse files and load hashtables
-	int r;
-
 	printf("Completed\n\tParsing models...\n");
 	printf("\t\tAircraft...");
-	r = load_model(aircraft_filename, aircraft_errors_filename, hts, AIRCRAFT);
-	if(r == 1){
-		printf("Completed\n\t\tAirport...");
-		r = load_model(airport_filename, airport_errors_filename, hts, AIRPORT);
-	}
-	if(r == 1){
-		printf("Completed\n\t\tPassenger...");
-		r = load_model(passenger_filename, passenger_errors_filename, hts, PASSENGER);
-	}
-	if(r == 1){
-		printf("Completed\n\t\tFlight...");
-		r = load_model(flight_filename, flight_errors_filename, hts, FLIGHT);
-	}
-	if(r == 1){
-		printf("Completed\n\t\tReservation...");
-		r = load_model(reservation_filename, reservation_errors_filename, hts, RESERVATION);
-	}
+	load_model(aircraft_filename, aircraft_errors_filename, db, AIRCRAFT);
+	printf("Completed\n\t\tAirport...");
+	load_model(airport_filename, airport_errors_filename, db, AIRPORT);
+	printf("Completed\n\t\tPassenger...");
+	load_model(passenger_filename, passenger_errors_filename, db, PASSENGER);
+	printf("Completed\n\t\tFlight...");
+	load_model(flight_filename, flight_errors_filename, db, FLIGHT);
+	printf("Completed\n\t\tReservation...");
+ 	load_model(reservation_filename, reservation_errors_filename, db, RESERVATION);
 
 	printf("Completed\n");
 
@@ -117,4 +99,3 @@ void loader(HashTables* hts, const char* path){
 	free(reservation_errors_filename);
 	printf("Completed\n");
 }
-

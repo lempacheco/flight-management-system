@@ -1,4 +1,4 @@
-#include "../../include/models/voos.h"
+#include "../../include/models/flight.h"
 
 typedef struct flight{
     char flight_id[8];
@@ -58,7 +58,6 @@ Flight* create_flight(char flight_id[],
 
 void set_flight_id(Flight* flight, char id[]){
     strncpy(flight->flight_id, id, 7);
-    flight->flight_id[7] = '\0';
 }
 
 void set_flight_departure(Flight* flight, Datetime* departure){

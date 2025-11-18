@@ -48,10 +48,10 @@ int validate_flight_gate(char* gate){
 }
 
 int validate_flight_status(char* status){
-    return (strcmp(status, "CANCELLED") || strcmp(status, "ON TIME") || strcmp(status, "DELAYED"));
+    return (!strcmp(status, "Cancelled") || !strcmp(status, "On Time") || !strcmp(status, "Delayed"));
 }
 
-int validate_flight_logic(Flight* flight){
+int validate_flight_logic(Flight* flight, AircraftManager* aircraft_manager){
     fflush(stdout);
     FlightStatus status = get_flight_status(flight);
 
@@ -67,7 +67,10 @@ int validate_flight_logic(Flight* flight){
     if (!strcmp(destination, origin)) return 0;
 
     //if status is CANCELLED, actual departure and actual arrival should be "N/A"
-    if (status == CANCELLED && (actual_departure || actual_arrival)) return 0;
+    if (status == CANCELLED) {
+        if (actual_departure != NULL) return 0;
+        if (actual_arrival   != NULL) return 0;
+    }
 
     //arrival and actual arrival can't be older than departure and actual departure, respectively
     if (datetime_cmp(departure, arrival) != 2) return 0;
@@ -75,6 +78,8 @@ int validate_flight_logic(Flight* flight){
         if (datetime_cmp(actual_departure, actual_arrival) != 2) return 0;
 
     //aircraft should be an existing aircraft
+    Aircraft* aircraft_exists = g_hash_table_lookup(get_all_aircrafts_by_id(aircraft_manager), get_flight_aircraft(flight));
+    if (aircraft_exists == NULL) return 0;
 
     //if status is delayed actual departure and actual arrival have to be more recent than departure and arrival, respectively
     if (status == DELAYED){

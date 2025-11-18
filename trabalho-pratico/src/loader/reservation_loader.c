@@ -1,7 +1,11 @@
 #include "../../include/loader/reservation_loader.h"
+#include "glib.h"
 
-void construct_reservation(char **attributes, GHashTable* reservation_ht,GHashTable* passenger_ht, GHashTable* flight_ht, FILE* errors_file, int size_attributes) {
-  	int valid = validate_reservation(attributes, size_attributes, passenger_ht, flight_ht);
+void construct_reservation(char **attributes, ReservationManager* reservation_manager,PassengerManager* passenger_manager, FlightManager* flight_manager, FILE* errors_file, int size_attributes) {
+    GHashTable* passenger_ht = get_all_passengers_by_id(passenger_manager);
+    GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
+
+    int valid = validate_reservation(attributes, size_attributes, passenger_ht, flight_ht);
 
     if (!valid) {
 
@@ -47,5 +51,5 @@ void construct_reservation(char **attributes, GHashTable* reservation_ht,GHashTa
         printf("ERROR: unallocated memory");
         return;
     }
-  	add_reservation(reservation_ht, reservation);
+  	add_reservation(reservation_manager, reservation);
 }

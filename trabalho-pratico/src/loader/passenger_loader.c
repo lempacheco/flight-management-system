@@ -1,6 +1,6 @@
 #include "../../include/loader/passenger_loader.h"
 
-void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* errors_file, int size_attributes) {
+void construct_passenger(char **attributes, PassengerManager* passenger_manager, FILE* errors_file, int size_attributes) {
 
     Gender gender = string_to_gender(attributes[5]);
     int valid = validate_passenger(attributes, size_attributes);
@@ -35,5 +35,5 @@ void construct_passenger(char **attributes, GHashTable* passenger_ht, FILE* erro
         printf("ERROR: unallocated memory");
         return;
     }
-  	add_passenger(passenger_ht, passenger);
+  	add_passenger(passenger_manager, passenger);
 }

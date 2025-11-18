@@ -22,7 +22,7 @@ int parse_command(char* line, char* tokens[], int num_tokens){
 	return token_count;
 }
 
-void execute_command(HashTables* hts, const char* filename){
+void execute_command(Database* db, const char* filename){
     int n_commands_executed = 0;
     char* result_filename;
     FILE* file = fopen(filename, "r");
@@ -48,10 +48,10 @@ void execute_command(HashTables* hts, const char* filename){
 					fflush(stdout);
 				}
 				if (count == 2){
-					GHashTable* airport_ht = get_airport_ht(hts);
+					AirportManager* airport_manager = get_airport_manager(db);
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query1(airport_ht, tokens[1], result_filename);
+					query1(airport_manager, tokens[1], result_filename);
 					free(result_filename);
 				}
     		}
@@ -62,19 +62,19 @@ void execute_command(HashTables* hts, const char* filename){
                 fflush(stdout);
                 }
 				if (count == 2){
-					GHashTable* aircraft_ht = get_aircraft_ht(hts);
-					GHashTable* flight_ht = get_flight_ht(hts);
+				    AircraftManager* aircraft_manager = get_aircraft_manager(db);
+					FlightManager* flight_manager = get_flight_manager(db);
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query2(aircraft_ht, flight_ht, atoi(tokens[1]), NULL, result_filename);
+					query2(aircraft_manager, flight_manager, atoi(tokens[1]), NULL, result_filename);
 					free(result_filename);
 				}
 				if (count ==3){
-					GHashTable* aircraft_ht = get_aircraft_ht(hts);
-					GHashTable* flight_ht = get_flight_ht(hts);
+					AircraftManager* aircraft_manager = get_aircraft_manager(db);
+					FlightManager* flight_manager = get_flight_manager(db);
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query2(aircraft_ht, flight_ht, atoi(tokens[1]), tokens[2], result_filename);
+					query2(aircraft_manager, flight_manager, atoi(tokens[1]), tokens[2], result_filename);
 					free(result_filename);
 				}
     		}
@@ -87,11 +87,11 @@ void execute_command(HashTables* hts, const char* filename){
 				if (count == 3){
 				    Datetime* d1 = create_datetime(tokens[1], DATE);
 					Datetime* d2 = create_datetime(tokens[2], DATE);
-					GHashTable* airport_ht = get_airport_ht(hts);
-					GHashTable* flight_ht = get_flight_ht(hts);
+					AirportManager* airport_manager = get_airport_manager(db);
+					FlightManager* flight_manager = get_flight_manager(db);
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query3(d1, d2, flight_ht, airport_ht, result_filename);
+					query3(d1, d2, flight_manager, airport_manager, result_filename);
 					destroy_datetime(d1);
 					destroy_datetime(d2);
 					free(result_filename);

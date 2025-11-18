@@ -5,12 +5,12 @@
 #include <string.h>
 #include <stdio.h>
 
-#include "../models/aeronaves.h"
-#include "../managers/aircraft_manager.h"
+#include "../models/aircraft.h"
+#include "../database/aircraft_manager.h"
 #include "../validations/aircraft_validation.h"
 #include "../validations/utils_validation.h"
 #include "../validations/datetime_validation.h"
 
-void construct_aircraft(char **, GHashTable*, FILE*, int);
+void construct_aircraft(char **, AircraftManager*, FILE*, int);
 
 #endif

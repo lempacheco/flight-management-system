@@ -3,13 +3,13 @@
 
 #include <glib.h>
 #include <string.h>
-#include "../managers/passenger_manager.h"
-#include "../models/passageiros.h"
+#include "../database/passenger_manager.h"
+#include "../models/passenger.h"
 #include "../validations/utils_validation.h"
 #include "../validations/passenger_validation.h"
 #include "../validations/datetime_validation.h"
 
-void construct_passenger(char **, GHashTable*, FILE*, int);
+void construct_passenger(char **, PassengerManager*, FILE*, int);
 
 
 #endif
