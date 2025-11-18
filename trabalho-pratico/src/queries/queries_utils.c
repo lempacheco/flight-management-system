@@ -1,9 +1,8 @@
 #include "../../include/queries/queries_utils.h"
 
 char* create_filename_results(char* results_path, int command_number) {
-    char* filename = malloc(255); //255 bytes is the most a filename can have in most file systems
+    static char filename [PATH_MAX];
 
-	if (!filename) return NULL;
     sprintf(filename, "%s/command%d_output.txt", results_path, command_number);
     return filename;
 }
@@ -52,7 +51,6 @@ void execute_command(Database* db, const char* filename){
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
 					query1(airport_manager, tokens[1], result_filename);
-					free(result_filename);
 				}
     		}
 			if (strcmp(tokens[0], "2") == 0) {
@@ -67,7 +65,6 @@ void execute_command(Database* db, const char* filename){
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
 					query2(aircraft_manager, flight_manager, atoi(tokens[1]), NULL, result_filename);
-					free(result_filename);
 				}
 				if (count ==3){
 					AircraftManager* aircraft_manager = get_aircraft_manager(db);
@@ -75,7 +72,6 @@ void execute_command(Database* db, const char* filename){
 					n_commands_executed++;
 					result_filename = create_filename_results("resultados/", n_commands_executed);
 					query2(aircraft_manager, flight_manager, atoi(tokens[1]), tokens[2], result_filename);
-					free(result_filename);
 				}
     		}
 			if (strcmp(tokens[0], "3") == 0) {
@@ -94,7 +90,6 @@ void execute_command(Database* db, const char* filename){
 					query3(d1, d2, flight_manager, airport_manager, result_filename);
 					destroy_datetime(d1);
 					destroy_datetime(d2);
-					free(result_filename);
 				}
     		}
 		}
