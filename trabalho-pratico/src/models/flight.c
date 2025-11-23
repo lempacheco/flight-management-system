@@ -22,18 +22,8 @@ Flight* initialize_flight() {
     return f;
 }
 
-Flight* create_flight(char flight_id[],
-                        Datetime* departure,
-                        Datetime* actual_departure,
-                        Datetime* arrival,
-                        Datetime* actual_arrival,
-                        int gate,
-                        FlightStatus status,
-                        char origin[],
-                        char destination[],
-                        char aircraft[],
-                        const char* airline,
-                        const char* tracking_url){
+Flight* create_flight(char **attributes, int size_attributes){
+    int valid = validate_flight(attributes, size_attributes, );
 
 	Flight* new_flight = initialize_flight();
 

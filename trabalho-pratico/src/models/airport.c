@@ -24,24 +24,22 @@ Airport* initialize_airport(){
 	return airport;
 }
 
-Airport* create_airport(char code[],
-					   const char* name,
-					   const char* city,
-					   const char* country,
-					   float latitude,
-					   float longitude,
-					   char icao[],
-					   AirportTypes type){
+Airport* create_airport(char** attributes, int size_attributes){
+    int valid = validate_airport(attributes, size_attributes);
+    if (!valid) return NULL;
+
+    AirportTypes type = string_to_airport_type(attributes[7]);
 
 	Airport* new_airport = initialize_airport();
+	if (!new_airport) return NULL;
 
-	set_airport_code(new_airport, code);
-	set_airport_name(new_airport, name);
-	set_airport_city(new_airport, city);
-	set_airport_country(new_airport, country);
-	set_airport_latitude(new_airport, latitude);
-	set_airport_longitude(new_airport, longitude);
-	set_airport_icao(new_airport, icao);
+	set_airport_code(new_airport, attributes[0]);
+	set_airport_name(new_airport, attributes[1]);
+	set_airport_city(new_airport, attributes[2]);
+	set_airport_country(new_airport, attributes[3]);
+	set_airport_latitude(new_airport, atof(attributes[4]));
+	set_airport_longitude(new_airport, atof(attributes[5]));
+	set_airport_icao(new_airport, attributes[6]);
 	set_airport_type(new_airport, type);
 
 	return new_airport;

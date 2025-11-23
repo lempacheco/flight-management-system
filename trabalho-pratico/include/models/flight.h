@@ -2,6 +2,7 @@
 #define VOOS_H
 
 #include "datetime.h"
+#include "../../include/validations/flight_validation.h"
 
 typedef enum flightStatus{
     ON_TIME,
@@ -12,7 +13,7 @@ typedef enum flightStatus{
 typedef struct flight Flight;
 
 Flight* initialize_flight();
-Flight* create_flight(char[], Datetime*, Datetime*, Datetime*, Datetime*, int, FlightStatus, char[], char[], char[], const char*, const char*);
+Flight* create_flight(char**, int);
 
 /* SETTERS */
 

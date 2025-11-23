@@ -1,9 +1,10 @@
-#ifndef AEROPORTOS_H
-#define AEROPORTOS_H
+#ifndef AIRPORT_H
+#define AIRPORT_H
 
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include "../../include/validations/airport_validation.h"
 
 typedef enum airportTypes {
 	small_airport,
@@ -17,14 +18,7 @@ typedef struct airport Airport;
 
 
 Airport* initialize_airport();
-Airport* create_airport(char code[],
-					   const char*,
-					   const char*,
-					   const char*,
-					   float,
-					   float,
-					   char icao[],
-					   AirportTypes);
+Airport* create_airport(char**, int);
 
 /* GETTERS */
 

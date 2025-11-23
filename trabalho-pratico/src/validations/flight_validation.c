@@ -1,5 +1,9 @@
 #include "../../include/validations/flight_validation.h"
 
+int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager){
+    return (validate_flight_syntactic(attributes, size_attributes) && validate_flight_logic(attributes, size_attributes, aircraft_manager));
+}
+
 int validate_flight_syntactic(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
@@ -51,7 +55,7 @@ int validate_flight_status(char* status){
     return (!strcmp(status, "Cancelled") || !strcmp(status, "On Time") || !strcmp(status, "Delayed"));
 }
 
-int validate_flight_logic(Flight* flight, AircraftManager* aircraft_manager){
+int validate_flight_logic(char** attributes, int size_attributes, AircraftManager* aircraft_manager){
     fflush(stdout);
     FlightStatus status = get_flight_status(flight);
 

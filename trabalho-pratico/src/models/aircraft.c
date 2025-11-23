@@ -20,20 +20,25 @@ Aircraft* initialize_aircraft(){
     return aircraft;
 }
 
-Aircraft* create_aircraft(const char* identifier,
-                          const char* manufacturer,
-                          const char* model,
-                          Datetime* year,
-                          int capacity,
-                          int range){
-    Aircraft* new_aircraft = initialize_aircraft();
+Aircraft* create_aircraft(char** attributes, int size_attributes, Database* db){
+    int valid = validate_aircraft(attributes, size_attributes);
+    if (!valid){
+        return NULL;
+    }
 
-    set_aircraft_identifier(new_aircraft, identifier);
-    set_aircraft_manufacturer(new_aircraft, manufacturer);
-    set_aircraft_model(new_aircraft, model);
+    Datetime* year = create_datetime(attributes[3], YEAR);
+
+    Aircraft* new_aircraft = initialize_aircraft();
+    if (!new_aircraft){
+        return NULL;
+    }
+
+    set_aircraft_identifier(new_aircraft, attributes[0]);
+    set_aircraft_manufacturer(new_aircraft, attributes[1]);
+    set_aircraft_model(new_aircraft, attributes[2]);
     set_aircraft_year(new_aircraft,year);
-    set_aircraft_capacity(new_aircraft,capacity);
-    set_aircraft_range(new_aircraft,range);
+    set_aircraft_capacity(new_aircraft,atoi(attributes[4]));
+    set_aircraft_range(new_aircraft,atoi(attributes[5]));
 
     return new_aircraft;
 }
