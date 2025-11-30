@@ -53,35 +53,35 @@ void destroy_datetime(Datetime* datetime){
 
 int get_year(Datetime* datetime){
     char temp[5];
-    strncpy(temp, datetime->value, 4);
+    strlcpy(temp, datetime->value, 4);
     temp[4] = '\0';
     return atoi(temp);
 }
 
 int get_month(Datetime* datetime){
     char temp[3];
-    strncpy(temp, datetime->value+5, 2);
+    strlcpy(temp, datetime->value+5, 2);
     temp[2] = '\0';
     return atoi(temp);
 }
 
 int get_day(Datetime* datetime){
     char temp[3];
-    strncpy(temp, datetime->value+8, 2);
+    strlcpy(temp, datetime->value+8, 2);
     temp[2] = '\0';
     return atoi(temp);
 }
 
 int get_hour(Datetime* datetime){
     char temp[3];
-    strncpy(temp, datetime->value+11, 2);
+    strlcpy(temp, datetime->value+11, 2);
     temp[2] = '\0';
     return atoi(temp);
 }
 
 int get_minute(Datetime* datetime){
     char temp[3];
-    strncpy(temp, datetime->value+14, 2);
+    strlcpy(temp, datetime->value+14, 2);
     temp[2] = '\0';
     return atoi(temp);
 }

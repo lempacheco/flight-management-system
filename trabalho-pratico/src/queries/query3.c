@@ -69,7 +69,7 @@ char* find_most_common_origin(GHashTable* origins_count, MaxData* max_data){
     if (max_data->most_frequent == NULL) return NULL;
 
     char* result = malloc(5 * sizeof(char));
-    strncpy(result, max_data->most_frequent, 4);
+    strlcpy(result, max_data->most_frequent, 4);
     result[4] = '\0';
 
     return result;

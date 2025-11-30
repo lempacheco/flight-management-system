@@ -4,14 +4,11 @@ char* create_filename(const char* data_folder, const char* name){
 
 	if (!data_folder) return NULL;
 	int l1 = strlen(data_folder);
-	//int l2 = strlen(name);
 
 	static char filename [PATH_MAX];
 
 	strcpy(filename, data_folder);
 	strcpy(filename+l1, name);
-
-	//filename[l1+l2] = '\0';
 
 	return filename;
 }
@@ -56,28 +53,28 @@ void load_model(const char* filename, const char* errors_filename, Database* db,
 void loader(Database* db, const char* path){
     //create filenames
 	char airport_filename [PATH_MAX];
-	strcpy(airport_filename, create_filename(path, "/airports.csv"));
+	strlcpy(airport_filename, create_filename(path, "/airports.csv"), sizeof(airport_filename));
 	char passenger_filename [PATH_MAX];
-	strcpy(passenger_filename, create_filename(path, "/passengers.csv"));
+	strlcpy(passenger_filename, create_filename(path, "/passengers.csv"), sizeof(passenger_filename));
 	char flight_filename [PATH_MAX];
-	strcpy(flight_filename, create_filename(path, "/flights.csv"));
+	strlcpy(flight_filename, create_filename(path, "/flights.csv"), sizeof(flight_filename));
 	char aircraft_filename [PATH_MAX];
-	strcpy(aircraft_filename, create_filename(path, "/aircrafts.csv"));
+	strlcpy(aircraft_filename, create_filename(path, "/aircrafts.csv"), sizeof(aircraft_filename));
 	char reservation_filename [PATH_MAX];
-	strcpy(reservation_filename, create_filename(path, "/reservations.csv"));
+	strlcpy(reservation_filename, create_filename(path, "/reservations.csv"), sizeof(reservation_filename));
 
 	//create errors filenames
 	printf("\tCreating errors filenames...");
 	char aircraft_errors_filename[PATH_MAX];
-	strcpy(aircraft_errors_filename,create_filename(RESULTS_FOLDER_PATH, "aircrafts_errors.csv"));
+	strlcpy(aircraft_errors_filename,create_filename(RESULTS_FOLDER_PATH, "aircrafts_errors.csv"), sizeof(aircraft_errors_filename));
 	char airport_errors_filename [PATH_MAX];
-	strcpy(airport_errors_filename, create_filename(RESULTS_FOLDER_PATH, "airports_errors.csv"));
+	strlcpy(airport_errors_filename, create_filename(RESULTS_FOLDER_PATH, "airports_errors.csv"), sizeof(airport_errors_filename));
 	char passenger_errors_filename [PATH_MAX]; 
-	strcpy(passenger_errors_filename, create_filename(RESULTS_FOLDER_PATH, "passengers_errors.csv"));
+	strlcpy(passenger_errors_filename, create_filename(RESULTS_FOLDER_PATH, "passengers_errors.csv"), sizeof(passenger_errors_filename));
 	char flight_errors_filename [PATH_MAX];
-	strcpy(flight_errors_filename, create_filename(RESULTS_FOLDER_PATH, "flights_errors.csv"));
+	strlcpy(flight_errors_filename, create_filename(RESULTS_FOLDER_PATH, "flights_errors.csv"), sizeof(flight_errors_filename));
 	char reservation_errors_filename [PATH_MAX];
-	strcpy(reservation_errors_filename, create_filename(RESULTS_FOLDER_PATH, "reservations_errors.csv"));
+	strlcpy(reservation_errors_filename, create_filename(RESULTS_FOLDER_PATH, "reservations_errors.csv"), sizeof(reservation_errors_filename));
 
 	// firts lines
 

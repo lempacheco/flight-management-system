@@ -28,15 +28,15 @@ void run_commands(char** argv){
     char** args_batch = malloc(3*sizeof(char*));
 
     args_batch[0] = malloc(len_program+1);
-    strncpy(args_batch[0], argv[0], len_program);
+    strlcpy(args_batch[0], argv[0], len_program);
     args_batch[0][len_program] = '\0';
 
     args_batch[1] = malloc(len_datasets+1);
-    strncpy(args_batch[1], argv[1], len_datasets);
+    strlcpy(args_batch[1], argv[1], len_datasets);
     args_batch[1][len_datasets] = '\0';
 
     args_batch[2] = malloc(len_input+1);
-    strncpy(args_batch[2], argv[3], len_input);
+    strlcpy(args_batch[2], argv[3], len_input);
     args_batch[2][len_input] = '\0';
 
     batch(args_batch);
