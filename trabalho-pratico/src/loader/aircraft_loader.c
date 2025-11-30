@@ -15,7 +15,7 @@ void construct_aircraft(char **attributes, AircraftManager* aircraft_manager, FI
         return;
     }
 
-    if(!validate_datetime_value(attributes[3], YEAR)) return;
+    if(!validate_datetime_value(attributes[3], "year")) return;
     Datetime* year = create_datetime(attributes[3], YEAR);
 
 	Aircraft* aircraft = create_aircraft (attributes[0],

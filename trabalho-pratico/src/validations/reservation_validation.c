@@ -119,8 +119,35 @@ int validate_reservation_priority_boarding(char* priority_boarding){
 
 } */
 
-int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
-    if (!attributes || !flight_ht) return 0;
+
+char** string_to_reservation_flight_ids(char* s){
+    int n_ids;
+
+    if(s[10]==',') n_ids = 2;
+    else n_ids = 1;
+
+    char** r = malloc(2 * sizeof(char*));
+    if (!r) return NULL;
+
+    r[0] = malloc(8*sizeof(char));
+    strncpy(r[0], s+2, 7);
+    r[0][7] = '\0';
+
+    if(n_ids == 2){
+        r[1] = malloc(8*sizeof(char));
+        if (!r[1]) { free(r[0]); free(r); return NULL; }
+        strncpy(r[1], s+13, 7);
+        r[1][7] = '\0';
+    }
+    else r[1] = NULL;
+
+    return r;
+}
+
+int validate_reservation_valid_flights(char* attributes, FlightManager* flight_manager){
+    GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
+
+	if (!attributes || !flight_ht) return 0;
 
     char **ids = string_to_reservation_flight_ids(attributes);
     if (!ids || !ids[0]) {
@@ -160,8 +187,9 @@ int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
 }
 
 
-int validate_reservation_valid_passengers(char* document_number, GHashTable* passanger_ht){
-    Passenger* p = g_hash_table_lookup(passanger_ht, document_number);
+int validate_reservation_valid_passengers(char* document_number, PassengerManager* passanger_manager){
+	GHashTable* passenger_ht = get_all_passengers_by_id(passanger_manager);
+    Passenger* p = g_hash_table_lookup(passenger_ht, document_number);
     return (p != NULL);
 }
 
@@ -176,7 +204,7 @@ int validate_reservation_valid_passengers(char* document_number, GHashTable* pas
     const char* qr_code;
 */
 
-int validate_reservation(char **attributes, int size_attributes, GHashTable* passenger_ht, GHashTable* flight_ht) {
+int validate_reservation(char **attributes, int size_attributes, PassengerManager* passenger_manager, FlightManager* flight_manager) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
 
@@ -186,7 +214,7 @@ int validate_reservation(char **attributes, int size_attributes, GHashTable* pas
             validate_reservation_seat(attributes[3]) &&
             validate_reservation_extra_luggage(attributes[5]) &&
             validate_reservation_priority_boarding(attributes[6])&&
-            validate_reservation_valid_flights(attributes[1], flight_ht)&&
-            validate_reservation_valid_passengers( attributes[2], passenger_ht)
+            validate_reservation_valid_flights(attributes[1], flight_manager)&&
+            validate_reservation_valid_passengers( attributes[2], passenger_manager)
           );
 }

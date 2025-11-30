@@ -141,30 +141,6 @@ void destroy_reservation(Reservation* reservation){
 
 /* HELPERS */
 
-char** string_to_reservation_flight_ids(char* s){
-    int n_ids;
-
-    if(s[10]==',') n_ids = 2;
-    else n_ids = 1;
-
-    char** r = malloc(2 * sizeof(char*));
-    if (!r) return NULL;
-
-    r[0] = malloc(8*sizeof(char));
-    strncpy(r[0], s+2, 7);
-    r[0][7] = '\0';
-
-    if(n_ids == 2){
-        r[1] = malloc(8*sizeof(char));
-        if (!r[1]) { free(r[0]); free(r); return NULL; }
-        strncpy(r[1], s+13, 7);
-        r[1][7] = '\0';
-    }
-    else r[1] = NULL;
-
-    return r;
-}
-
 int string_to_bool(char* str){
     if (strcmp(str, "true")==0) return 1;
     else if (strcmp(str, "false")==0) return 0;

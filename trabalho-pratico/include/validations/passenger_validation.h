@@ -1,7 +1,6 @@
 #ifndef PASSENGER_VALIDATION_H
 #define PASSENGER_VALIDATION_H
 
-#include "../models/passenger.h"
 #include "../validations/datetime_validation.h"
 #include "../validations/utils_validation.h"
 #include <ctype.h>

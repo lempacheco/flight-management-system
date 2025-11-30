@@ -65,7 +65,7 @@ int validate_passenger(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
     return (validate_passenger_document_number(attributes[0]) &&
-            validate_datetime_value(attributes[3], DATE) &&
+            validate_datetime_value(attributes[3], "date") &&
             validate_passenger_email(attributes[6]) &&
             validate_passenger_gender(attributes[5])
            );
