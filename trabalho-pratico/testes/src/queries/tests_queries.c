@@ -5,8 +5,8 @@ void test_queries(int number_of_cmds, char* results_path, char* expected_path){
     char *filename_results = NULL, *filename_expected = NULL;
 
     for (i=1; r && i<=number_of_cmds; i++){
-        filename_results = create_filename_results(results_path, i);
-        filename_expected = create_filename_results(expected_path, i);
+        strcpy(filename_results, create_filename_results(results_path, i));
+        strcpy(filename_expected, create_filename_results(expected_path, i));
 
         if (!filename_results || !filename_expected) {
             printf("\tCommand %d: failed to create filename\n", i);
@@ -27,8 +27,5 @@ void test_queries(int number_of_cmds, char* results_path, char* expected_path){
             count_failed = 0;
             count_passed = 0;
         }
-
-        if (filename_results != NULL) free(filename_results);
-        if (filename_expected != NULL) free(filename_expected);
     }
 }
