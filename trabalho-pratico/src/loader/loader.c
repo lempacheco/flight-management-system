@@ -4,9 +4,9 @@ char* create_filename(const char* data_folder, const char* name){
 
 	if (!data_folder) return NULL;
 	int l1 = strlen(data_folder);
-	//int l2 = strlen(name);
+	int l2 = strlen(name);
 
-	static char filename [PATH_MAX];
+	char* filename = malloc(sizeof(char) * (l1+l2+1));
 
 	strcpy(filename, data_folder);
 	strcpy(filename+l1, name);
@@ -55,29 +55,19 @@ void load_model(const char* filename, const char* errors_filename, Database* db,
 
 void loader(Database* db, const char* path){
     //create filenames
-	char airport_filename [PATH_MAX];
-	strcpy(airport_filename, create_filename(path, "/airports.csv"));
-	char passenger_filename [PATH_MAX];
-	strcpy(passenger_filename, create_filename(path, "/passengers.csv"));
-	char flight_filename [PATH_MAX];
-	strcpy(flight_filename, create_filename(path, "/flights.csv"));
-	char aircraft_filename [PATH_MAX];
-	strcpy(aircraft_filename, create_filename(path, "/aircrafts.csv"));
-	char reservation_filename [PATH_MAX];
-	strcpy(reservation_filename, create_filename(path, "/reservations.csv"));
+	char* airport_filename = create_filename(path, "/airports.csv");
+	char* passenger_filename = create_filename(path, "/passengers.csv");
+	char* flight_filename = create_filename(path, "/flights.csv");
+	char* aircraft_filename = create_filename(path, "/aircrafts.csv");
+	char* reservation_filename = create_filename(path, "/reservations.csv");
 
 	//create errors filenames
 	printf("\tCreating errors filenames...");
-	char aircraft_errors_filename[PATH_MAX];
-	strcpy(aircraft_errors_filename,create_filename(RESULTS_FOLDER_PATH, "aircrafts_errors.csv"));
-	char airport_errors_filename [PATH_MAX];
-	strcpy(airport_errors_filename, create_filename(RESULTS_FOLDER_PATH, "airports_errors.csv"));
-	char passenger_errors_filename [PATH_MAX]; 
-	strcpy(passenger_errors_filename, create_filename(RESULTS_FOLDER_PATH, "passengers_errors.csv"));
-	char flight_errors_filename [PATH_MAX];
-	strcpy(flight_errors_filename, create_filename(RESULTS_FOLDER_PATH, "flights_errors.csv"));
-	char reservation_errors_filename [PATH_MAX];
-	strcpy(reservation_errors_filename, create_filename(RESULTS_FOLDER_PATH, "reservations_errors.csv"));
+	char* aircraft_errors_filename = create_filename(RESULTS_FOLDER_PATH, "aircrafts_errors.csv");
+	char* airport_errors_filename = create_filename(RESULTS_FOLDER_PATH, "airports_errors.csv");
+	char* passenger_errors_filename = create_filename(RESULTS_FOLDER_PATH, "passengers_errors.csv");
+	char* flight_errors_filename = create_filename(RESULTS_FOLDER_PATH, "flights_errors.csv");
+	char* reservation_errors_filename = create_filename(RESULTS_FOLDER_PATH, "reservations_errors.csv");
 
 	// firts lines
 
@@ -94,5 +84,18 @@ void loader(Database* db, const char* path){
 	printf("Completed\n\t\tReservation...");
  	load_model(reservation_filename, reservation_errors_filename, db, RESERVATION);
 
+	printf("Completed\n");
+
+	printf("\tFreeing filenames...");
+	free(airport_filename);
+	free(airport_errors_filename);
+	free(aircraft_filename);
+	free(aircraft_errors_filename);
+	free(flight_filename);
+	free(flight_errors_filename);
+	free(passenger_filename);
+	free(passenger_errors_filename);
+	free(reservation_filename);
+	free(reservation_errors_filename);
 	printf("Completed\n");
 }
