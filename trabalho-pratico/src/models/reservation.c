@@ -85,7 +85,7 @@ const char* get_reservation_qr_code(Reservation* reservation){
 /* SETTERS */
 
 void set_reservation_id(Reservation* reservation, char* reservation_id){
-    strcpy(reservation->reservation_id,reservation_id);
+    strlcpy(reservation->reservation_id,reservation_id, 11);
 }
 
 void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
@@ -100,11 +100,11 @@ void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
 }
 
 void set_reservation_document_number(Reservation* reservation, char* document_number){
-    strcpy(reservation->document_number,document_number);
+    strlcpy(reservation->document_number,document_number, 10);
 }
 
 void set_reservation_seat(Reservation* reservation, char* seat){
-    strcpy(reservation->seat,seat);
+    strlcpy(reservation->seat,seat,4);
 }
 
 void set_reservation_price(Reservation* reservation, float price){
@@ -151,14 +151,12 @@ char** string_to_reservation_flight_ids(char* s){
     if (!r) return NULL;
 
     r[0] = malloc(8*sizeof(char));
-    strlcpy(r[0], s+2, 7);
-    r[0][7] = '\0';
+    strlcpy(r[0], s+2, 8);
 
     if(n_ids == 2){
         r[1] = malloc(8*sizeof(char));
         if (!r[1]) { free(r[0]); free(r); return NULL; }
-        strlcpy(r[1], s+13, 7);
-        r[1][7] = '\0';
+        strlcpy(r[1], s+13, 8);    
     }
     else r[1] = NULL;
 
