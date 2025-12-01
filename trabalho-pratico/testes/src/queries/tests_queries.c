@@ -2,17 +2,21 @@
 
 void test_queries(int number_of_cmds, char* results_path, char* expected_path){
     int i, count_passed=0, count_failed=0, r=1, passed;
-    char *filename_results = NULL, *filename_expected = NULL;
+    char *filepath_results = NULL, *filepath_expected = NULL;
 
     for (i=1; r && i<=number_of_cmds; i++){
-        filename_results = create_filename_results(results_path, i);
-        filename_expected = create_filename_results(expected_path, i);
+
+        char *filename_results = create_filename_results(results_path, i);
+        char *filename_expected = create_filename_results(expected_path, i);
 
         if (!filename_results || !filename_expected) {
             printf("\tCommand %d: failed to create filename\n", i);
             r=0;
         }
-
+        if(r==0){
+            strlcpy(filepath_results, create_filename_results(results_path, i), PATH_MAX);
+            strlcpy(filepath_expected, create_filename_results(expected_path, i), PATH_MAX);
+        }
         passed = compare_files(filename_results, filename_expected);
 
         if(passed == 1){
