@@ -40,7 +40,7 @@ int validate_flight_datetime_value(char* value, char* status, int isActual){
         else return 0;
     }
 
-    return validate_datetime_value(value, DATETIME);
+    return validate_datetime_value(value, "datetime");
 }
 
 int validate_flight_gate(char* gate){
@@ -55,41 +55,42 @@ int validate_flight_status(char* status){
     return (!strcmp(status, "Cancelled") || !strcmp(status, "On Time") || !strcmp(status, "Delayed"));
 }
 
-int validate_flight_logic(char** attributes, int size_attributes, AircraftManager* aircraft_manager){
+int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
     fflush(stdout);
-    FlightStatus status = get_flight_status(flight);
 
-    Datetime* departure = get_flight_departure(flight);
-    Datetime* actual_departure = get_flight_actual_departure(flight);
-    Datetime* arrival = get_flight_arrival(flight);
-    Datetime* actual_arrival = get_flight_actual_arrival(flight);
+    char* status = attributes[6];
 
-    char* destination = get_flight_destination(flight);
-    char* origin = get_flight_origin(flight);
+    char* departure = attributes[1];
+    char* actual_departure = attributes[2];
+    char* arrival = attributes[3];
+    char* actual_arrival = attributes[4];
+
+    char* destination = attributes[8];
+    char* origin = attributes[7];
 
     //destination has to be different than origin
     if (!strcmp(destination, origin)) return 0;
 
     //if status is CANCELLED, actual departure and actual arrival should be "N/A"
-    if (status == CANCELLED) {
+    if (strcmp(status, "Cancelled")==0) {
         if (actual_departure != NULL) return 0;
         if (actual_arrival   != NULL) return 0;
     }
 
     //arrival and actual arrival can't be older than departure and actual departure, respectively
-    if (datetime_cmp(departure, arrival) != 2) return 0;
+    if (datetime_cmp_from_string(departure, arrival, 1, 1) != 2) return 0; //PROBLEMA AQUI
     if (actual_departure && actual_arrival)
-        if (datetime_cmp(actual_departure, actual_arrival) != 2) return 0;
+        if (datetime_cmp_from_string(actual_departure, actual_arrival, 1, 1) != 2) return 0;
 
     //aircraft should be an existing aircraft
-    Aircraft* aircraft_exists = g_hash_table_lookup(get_all_aircrafts_by_id(aircraft_manager), get_flight_aircraft(flight));
+    Aircraft* aircraft_exists = g_hash_table_lookup(get_all_aircrafts_by_id(aircraft_manager), attributes[9]);
     if (aircraft_exists == NULL) return 0;
 
     //if status is delayed actual departure and actual arrival have to be more recent than departure and arrival, respectively
-    if (status == DELAYED){
+    if (strcmp(status, "Delayed")==0){
         if (actual_departure && actual_arrival){
-            if (datetime_cmp(actual_departure, departure) != 1) return 0;
-            if (datetime_cmp(actual_arrival, arrival) != 1) return 0;
+            if (datetime_cmp_from_string(actual_departure, departure, 1, 1) != 1) return 0;
+            if (datetime_cmp_from_string(actual_arrival, arrival, 1, 1) != 1) return 0;
         }else return 0;//actual_departure and actual_arrival shouldnt be NULL with DELAYED status
     }
 
