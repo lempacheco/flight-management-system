@@ -57,7 +57,7 @@ Flight* create_flight(char flight_id[],
 /* SETTERS */
 
 void set_flight_id(Flight* flight, char id[]){
-    strncpy(flight->flight_id, id, 7);
+    strlcpy(flight->flight_id, id, 8);
 }
 
 void set_flight_departure(Flight* flight, Datetime* departure){
@@ -85,15 +85,15 @@ void set_flight_status(Flight* flight, FlightStatus status){
 }
 
 void set_flight_origin(Flight* flight, char origin[]){
-    strcpy(flight->origin, origin);
+    strlcpy(flight->origin, origin, 4);
 }
 
 void set_flight_destination(Flight* flight, char destination[]){
-    strcpy(flight->destination, destination);
+    strlcpy(flight->destination, destination, 4);
 }
 
 void set_flight_aircraft(Flight* flight, char aircraft[]){
-    strcpy(flight->aircraft, aircraft);
+    strlcpy(flight->aircraft, aircraft, 9);
 }
 
 void set_flight_airline(Flight* flight, const char* airline){
