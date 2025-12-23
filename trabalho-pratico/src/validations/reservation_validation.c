@@ -45,11 +45,9 @@ int validate_reservation_flight_ids(char* flight_ids){
 
 	// validate ids
 	char flight_id1[8], flight_id2[8];
-	strncpy(flight_id1, flight_ids+2, 7);
-	flight_id1[7] = '\0';
+	strlcpy(flight_id1, flight_ids+2, 8);
 	if (len == 22){
-        strncpy(flight_id2, flight_ids+13, 7);
-        flight_id2[7] = '\0';
+        strlcpy(flight_id2, flight_ids+13, 8);
 	}
 	if (len == 11){
 		return (validate_flight_id(flight_id1));
