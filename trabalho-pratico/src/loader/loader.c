@@ -5,7 +5,7 @@ char* create_filename(const char* data_folder, const char* name){
 	if (!data_folder) return NULL;
 	int l1 = strlen(data_folder);
 
-	static char filename [PATH_MAX];
+	char* filename = malloc(sizeof(char) * (l1+l2+1));
 
 	strlcpy(filename, data_folder, PATH_MAX);
 	strlcpy(filename+l1, name, PATH_MAX-l1);
@@ -91,5 +91,18 @@ void loader(Database* db, const char* path){
 	printf("Completed\n\t\tReservation...");
  	load_model(reservation_filename, reservation_errors_filename, db, RESERVATION);
 
+	printf("Completed\n");
+
+	printf("\tFreeing filenames...");
+	free(airport_filename);
+	free(airport_errors_filename);
+	free(aircraft_filename);
+	free(aircraft_errors_filename);
+	free(flight_filename);
+	free(flight_errors_filename);
+	free(passenger_filename);
+	free(passenger_errors_filename);
+	free(reservation_filename);
+	free(reservation_errors_filename);
 	printf("Completed\n");
 }

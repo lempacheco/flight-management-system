@@ -23,5 +23,8 @@ void test_queries(int number_of_cmds, char* results_path, char* expected_path){
             count_failed = 0;
             count_passed = 0;
         }
+
+        if (filename_results != NULL) free(filename_results);
+        if (filename_expected != NULL) free(filename_expected);
     }
 }
