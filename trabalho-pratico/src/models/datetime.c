@@ -84,7 +84,7 @@ int get_day(Datetime* datetime){
 
 int get_hour_from_string(const char* value){
     char temp[3];
-    strlcpy(temp, datetime->value+11, 3);
+    strlcpy(temp, value+11, 3);
     return atoi(temp);
 }
 
@@ -94,7 +94,7 @@ int get_hour(Datetime* datetime){
 
 int get_minute_from_string(const char* value){
     char temp[3];
-    strlcpy(temp, datetime->value+14, 3);
+    strlcpy(temp, value+14, 3);
     return atoi(temp);
 }
 
