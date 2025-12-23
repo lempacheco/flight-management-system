@@ -1,22 +1,14 @@
 #include "../../include/queries/tests_queries.h"
+#include <linux/limits.h>
 
 void test_queries(int number_of_cmds, char* results_path, char* expected_path){
     int i, count_passed=0, count_failed=0, r=1, passed;
-    char *filepath_results = NULL, *filepath_expected = NULL;
+    static char filename_results[PATH_MAX], filename_expected[PATH_MAX];
 
     for (i=1; r && i<=number_of_cmds; i++){
+        strlcpy(filename_results, create_filename_results(results_path, i), PATH_MAX);
+        strlcpy(filename_expected, create_filename_results(expected_path, i), PATH_MAX);
 
-        char *filename_results = create_filename_results(results_path, i);
-        char *filename_expected = create_filename_results(expected_path, i);
-
-        if (!filename_results || !filename_expected) {
-            printf("\tCommand %d: failed to create filename\n", i);
-            r=0;
-        }
-        if(r==0){
-            strlcpy(filepath_results, create_filename_results(results_path, i), PATH_MAX);
-            strlcpy(filepath_expected, create_filename_results(expected_path, i), PATH_MAX);
-        }
         passed = compare_files(filename_results, filename_expected);
 
         if(passed == 1){
