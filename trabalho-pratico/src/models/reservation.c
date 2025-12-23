@@ -25,24 +25,32 @@ Reservation* initialize_reservation(){
     return reservation;
 }
 
-Reservation* create_reservation(char* reservation_id,
-                                char** flight_ids,
-                                char* document_num,
-                                char* seat,
-                                float price,
-                                int lug,
-                                int priority,
-                                const char* qr){
+Reservation* create_reservation(char** attributes){
+    int i;
     Reservation* r = initialize_reservation();
+    char** flight_ids= string_to_reservation_flight_ids(attributes[1]);
+    if (!flight_ids) {
+            fprintf(stderr, "ERROR: no memory for flight_ids\n");
+            return NULL;
+    }
 
-    set_reservation_id(r, reservation_id);
+    float price = atof(attributes[4]);
+    int extra_luggage = string_to_bool(attributes[5]);
+    int priority_boarding = string_to_bool(attributes[6]);
+
+    set_reservation_id(r, attributes[0]);
     set_reservation_flight_ids(r, flight_ids);
-    set_reservation_document_number(r, document_num);
-    set_reservation_seat(r,seat);
+    set_reservation_document_number(r, attributes[2]);
+    set_reservation_seat(r,attributes[3]);
     set_reservation_price(r,price);
-    set_reservation_extra_luggage(r,lug);
-    set_reservation_priority_boarding(r,priority);
-    set_reservation_qr_code(r,qr);
+    set_reservation_extra_luggage(r,extra_luggage);
+    set_reservation_priority_boarding(r,priority_boarding);
+    set_reservation_qr_code(r,attributes[7]);
+
+    for (i=0; i<2; i++){
+        if (flight_ids[i] != NULL) free(flight_ids[i]);
+    }
+    free(flight_ids);
 
     return r;
 
@@ -90,8 +98,10 @@ void set_reservation_id(Reservation* reservation, char* reservation_id){
 
 void set_reservation_flight_ids(Reservation* reservation, char** flight_ids){
     int i;
+
     for(i=0;i<2;i++){
-        free(reservation->flight_ids[i]);
+        if (reservation->flight_ids[i] != NULL) free(reservation->flight_ids[i]);
+
         if(flight_ids[i]!=NULL){
             reservation->flight_ids[i]=strdup(flight_ids[i]);
         }
@@ -140,28 +150,6 @@ void destroy_reservation(Reservation* reservation){
 }
 
 /* HELPERS */
-
-char** string_to_reservation_flight_ids(char* s){
-    int n_ids;
-
-    if(s[10]==',') n_ids = 2;
-    else n_ids = 1;
-
-    char** r = malloc(2 * sizeof(char*));
-    if (!r) return NULL;
-
-    r[0] = malloc(8*sizeof(char));
-    strlcpy(r[0], s+2, 8);
-
-    if(n_ids == 2){
-        r[1] = malloc(8*sizeof(char));
-        if (!r[1]) { free(r[0]); free(r); return NULL; }
-        strlcpy(r[1], s+13, 8);    
-    }
-    else r[1] = NULL;
-
-    return r;
-}
 
 int string_to_bool(char* str){
     if (strcmp(str, "true")==0) return 1;

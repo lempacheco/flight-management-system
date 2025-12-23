@@ -1,6 +1,5 @@
 #include "../../include/validations/airport_validation.h"
 
-
 int validate_airport_code (char code[]){
 	if (code[0] == '\0') {
 		return 0;
@@ -35,7 +34,7 @@ int validate_icao (char icao[]){
 	return r;
 }
 
-int validate_latitude_longitude (const char* value){
+int validate_latitude_longitude_syntactic (const char* value){
 	int i, r=1;
 
 	// if the value is negative
@@ -54,6 +53,24 @@ int validate_latitude_longitude (const char* value){
 	return r;
 }
 
+int validate_latitude(const char *value){
+    if (!validate_latitude_longitude_syntactic(value)) return 0;
+
+    float lat = atof(value);
+
+    if (lat < -90 || lat > 90) return 0;
+    else return 1;
+}
+
+int validate_longitude(const char *value){
+    if (!validate_latitude_longitude_syntactic(value)) return 0;
+
+    float lon = atof(value);
+
+    if (lon < -180 || lon > 180) return 0;
+    else return 1;
+}
+
 int validate_airport_type (const char* type){
 	return (strcmp(type, "small_airport")==0 ||
 		    strcmp(type, "medium_airport")==0 ||
@@ -63,23 +80,12 @@ int validate_airport_type (const char* type){
 		    );
 }
 
-/*
-code = attributes[0]
-name = attributes[1]
-city = attributes[2]
-country = attributes[3]
-lati = attributes[4]
-long = attributes[5]
-icao = attributes[6]
-type = attributes[7]
- */
-
 int validate_airport(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
     return (validate_airport_code(attributes[0]) &&
-            validate_latitude_longitude(attributes[4]) &&
-            validate_latitude_longitude(attributes[5])  &&
+            validate_latitude(attributes[4]) &&
+            validate_longitude(attributes[5])  &&
             validate_icao(attributes[6]) &&
             validate_airport_type(attributes[7])
             );

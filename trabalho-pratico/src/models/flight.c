@@ -22,34 +22,37 @@ Flight* initialize_flight() {
     return f;
 }
 
-Flight* create_flight(char flight_id[],
-                        Datetime* departure,
-                        Datetime* actual_departure,
-                        Datetime* arrival,
-                        Datetime* actual_arrival,
-                        int gate,
-                        FlightStatus status,
-                        char origin[],
-                        char destination[],
-                        char aircraft[],
-                        const char* airline,
-                        const char* tracking_url){
-
+Flight* create_flight(char **attributes){
 	Flight* new_flight = initialize_flight();
 
-	set_flight_id(new_flight, flight_id);
+	FlightStatus status;
+    if (!strcmp(attributes[6], "On Time")) status=ON_TIME;
+    else if (!strcmp(attributes[6], "Delayed")) status=DELAYED;
+    else status=CANCELLED;
+
+    int gate = atoi(attributes[5]);
+    Datetime* departure = create_datetime(attributes[1], DATETIME);
+    Datetime* arrival = create_datetime(attributes[3], DATETIME);
+
+    Datetime* actual_departure = NULL;
+    Datetime* actual_arrival = NULL;
+    if (status != CANCELLED){
+        actual_departure = create_datetime(attributes[2], DATETIME);
+        actual_arrival   = create_datetime(attributes[4], DATETIME);
+    }
+
+    set_flight_id(new_flight, attributes[0]);
 	set_flight_departure(new_flight, departure);
 	set_flight_actual_departure(new_flight, actual_departure);
 	set_flight_arrival(new_flight, arrival);
 	set_flight_actual_arrival(new_flight, actual_arrival);
 	set_flight_gate(new_flight, gate);
 	set_flight_status(new_flight, status);
-	set_flight_origin(new_flight, origin);
-	set_flight_destination(new_flight, destination);
-	set_flight_aircraft(new_flight, aircraft);
-	set_flight_airline(new_flight, airline);
-	set_flight_tracking_url(new_flight, tracking_url);
-
+	set_flight_origin(new_flight, attributes[7]);
+	set_flight_destination(new_flight, attributes[8]);
+	set_flight_aircraft(new_flight, attributes[9]);
+	set_flight_airline(new_flight, attributes[10]);
+	set_flight_tracking_url(new_flight, attributes[11]);
 
 	return new_flight;
 }

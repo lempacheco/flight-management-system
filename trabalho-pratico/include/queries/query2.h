@@ -8,7 +8,6 @@
 
 #include "../models/aircraft.h"
 #include "../models/flight.h"
-#include "../loader/aircraft_loader.h"
 #include "../database/flight_manager.h"
 #include "../database/aircraft_manager.h"
 

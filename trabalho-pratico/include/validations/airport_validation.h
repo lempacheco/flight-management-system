@@ -1,7 +1,6 @@
 #ifndef AIRPORT_VALIDATION_H
 #define AIRPORT_VALIDATION_H
 
-#include "../models/airport.h"
 #include "../validations/datetime_validation.h"
 #include "../validations/utils_validation.h"
 

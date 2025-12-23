@@ -51,41 +51,59 @@ void destroy_datetime(Datetime* datetime){
 
 /* HELPERS */
 
-int get_year(Datetime* datetime){
+int get_year_from_string(const char* value){
     char temp[5];
-    strlcpy(temp, datetime->value, 5);
+    strlcpy(temp, value, 5);
+    return atoi(temp);
+}
+
+int get_year(Datetime* datetime){
+    return get_year_from_string(datetime->value);
+}
+
+int get_month_from_string(const char* value){
+    char temp[3];
+    strncpy(temp, value+5, 2);
+    temp[2] = '\0';
     return atoi(temp);
 }
 
 int get_month(Datetime* datetime){
+    return get_month_from_string(datetime->value);
+}
+
+int get_day_from_string(const char* value){
     char temp[3];
-    strlcpy(temp, datetime->value+5, 3);
+    strlcpy(temp, value+8, 3);
     return atoi(temp);
 }
 
 int get_day(Datetime* datetime){
-    char temp[3];
-    strlcpy(temp, datetime->value+8, 3);
-    return atoi(temp);
+    return get_day_from_string(datetime->value);
 }
 
-int get_hour(Datetime* datetime){
+int get_hour_from_string(const char* value){
     char temp[3];
     strlcpy(temp, datetime->value+11, 3);
     return atoi(temp);
 }
 
-int get_minute(Datetime* datetime){
+int get_hour(Datetime* datetime){
+    return get_hour_from_string(datetime->value);
+}
+
+int get_minute_from_string(const char* value){
     char temp[3];
     strlcpy(temp, datetime->value+14, 3);
     return atoi(temp);
 }
 
-int datetime_cmp(Datetime* d1, Datetime* d2){ //returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
-    if (d1 == NULL || d2 == NULL) return -1;
+int get_minute(Datetime* datetime){
+    return get_minute_from_string(datetime->value);
+}
 
-    DateTimeTypes type1 = d1->type;
-    DateTimeTypes type2 = d2->type;
+int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
+    if (d1 == NULL || d2 == NULL) return -1;
 
     int year1=0, year2=0,
         month1=0, month2=0,
@@ -93,18 +111,18 @@ int datetime_cmp(Datetime* d1, Datetime* d2){ //returns 1 if d1 is more recent, 
         hour1=0, hour2=0,
         minute1=0, minute2=0;
 
-    year1 = get_year(d1);
-    year2 = get_year(d2);
+    year1 = get_year_from_string(d1);
+    year2 = get_year_from_string(d2);
 
     if (year1 > year2) return 1;
     else if (year1 < year2) return 2;
 
-    if (type1 == YEAR || type2 == YEAR) return 0;
+    if (t1==2 || t2==2) return 0;
 
-    month1 = get_month(d1);
-    day1 = get_day(d1);
-    month2 = get_month(d2);
-    day2 = get_day(d2);
+    month1 = get_month_from_string(d1);
+    day1 = get_day_from_string(d1);
+    month2 = get_month_from_string(d2);
+    day2 = get_day_from_string(d2);
 
     if (month1 > month2) return 1;
     else if (month1 < month2) return 2;
@@ -112,12 +130,12 @@ int datetime_cmp(Datetime* d1, Datetime* d2){ //returns 1 if d1 is more recent, 
     if (day1 > day2) return 1;
     else if (day1 < day2) return 2;
 
-    if (type1 == DATE || type2 == DATE) return 0;
+    if (t1==0 || t2==0) return 0;
 
-    hour1 = get_hour(d1);
-    minute1 = get_minute(d1);
-    hour2 = get_hour(d2);
-    minute2 = get_minute(d2);
+    hour1 = get_hour_from_string(d1);
+    minute1 = get_minute_from_string(d1);
+    hour2 = get_hour_from_string(d2);
+    minute2 = get_minute_from_string(d2);
 
     if (hour1 > hour2) return 1;
     else if (hour1 < hour2) return 2;
@@ -126,6 +144,11 @@ int datetime_cmp(Datetime* d1, Datetime* d2){ //returns 1 if d1 is more recent, 
     else if (minute1 < minute2) return 2;
 
     return 0;
+}
+
+int datetime_cmp(Datetime* d1, Datetime* d2){
+    if (!d1 || !d2) return -1;
+    return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
 }
 
 void print_datetime_value(Datetime* datetime){
