@@ -20,12 +20,7 @@ Aircraft* initialize_aircraft(){
     return aircraft;
 }
 
-Aircraft* create_aircraft(char** attributes, int size_attributes, Database* db){
-    int valid = validate_aircraft(attributes, size_attributes);
-    if (!valid){
-        return NULL;
-    }
-
+Aircraft* create_aircraft(char** attributes){
     Datetime* year = create_datetime(attributes[3], YEAR);
 
     Aircraft* new_aircraft = initialize_aircraft();

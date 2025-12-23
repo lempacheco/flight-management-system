@@ -18,7 +18,7 @@ typedef struct airport Airport;
 
 
 Airport* initialize_airport();
-Airport* create_airport(char**, int);
+Airport* create_airport(char**);
 
 /* GETTERS */
 

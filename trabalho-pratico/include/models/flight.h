@@ -13,7 +13,7 @@ typedef enum flightStatus{
 typedef struct flight Flight;
 
 Flight* initialize_flight();
-Flight* create_flight(char**, int);
+Flight* create_flight(char**);
 
 /* SETTERS */
 

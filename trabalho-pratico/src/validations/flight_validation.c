@@ -1,7 +1,7 @@
 #include "../../include/validations/flight_validation.h"
 
 int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager){
-    return (validate_flight_syntactic(attributes, size_attributes) && validate_flight_logic(attributes, size_attributes, aircraft_manager));
+    return (validate_flight_syntactic(attributes, size_attributes) && validate_flight_logic(attributes, aircraft_manager));
 }
 
 int validate_flight_syntactic(char **attributes, int size_attributes) {
@@ -56,8 +56,6 @@ int validate_flight_status(char* status){
 }
 
 int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
-    fflush(stdout);
-
     char* status = attributes[6];
 
     char* departure = attributes[1];
@@ -73,13 +71,13 @@ int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
 
     //if status is CANCELLED, actual departure and actual arrival should be "N/A"
     if (strcmp(status, "Cancelled")==0) {
-        if (actual_departure != NULL) return 0;
-        if (actual_arrival   != NULL) return 0;
+        if (strcmp(actual_departure, "N/A") != 0) return 0;
+        if (strcmp(actual_arrival, "N/A") != 0) return 0;
     }
 
     //arrival and actual arrival can't be older than departure and actual departure, respectively
     if (datetime_cmp_from_string(departure, arrival, 1, 1) != 2) return 0; //PROBLEMA AQUI
-    if (actual_departure && actual_arrival)
+    if ((strcmp(actual_departure, "N/A") != 0) && (strcmp(actual_arrival, "N/A") != 0))
         if (datetime_cmp_from_string(actual_departure, actual_arrival, 1, 1) != 2) return 0;
 
     //aircraft should be an existing aircraft

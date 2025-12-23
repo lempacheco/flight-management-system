@@ -151,7 +151,8 @@ int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //
 }
 
 int datetime_cmp(Datetime* d1, Datetime* d2){
-    return datetime_cmp_from_string(d1->value, d2->value, (int)d1->type, (int)d2->type);
+    if (!d1 || !d2) return -1;
+    return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
 }
 
 void print_datetime_value(Datetime* datetime){

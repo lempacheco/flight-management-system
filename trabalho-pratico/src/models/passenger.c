@@ -15,29 +15,22 @@ typedef struct passenger {
 } Passenger;
 
 
-Passenger* create_passenger (char document_number[],
-						    const char* first_name,
-						    const char* last_name,
-						    Datetime* dob,
-						    const char* nationality,
-						    Gender gender,
-						    const char* email,
-						    const char* phone,
-						    const char* address,
-						    const char* photo) {
-
+Passenger* create_passenger (char** attributes) {
 	Passenger* passenger = initialize_passenger();
 
-	set_passenger_doc_number(passenger, document_number);
-	set_passenger_first_name(passenger, first_name);
-	set_passenger_last_name(passenger, last_name);
-	set_passenger_dob(passenger, dob);
-	set_passenger_nationality(passenger, nationality),
+	Gender gender = string_to_gender(attributes[5]);
+	Datetime* date = create_datetime(attributes[3], DATE);
+
+	set_passenger_doc_number(passenger, attributes[0]);
+	set_passenger_first_name(passenger, attributes[1]);
+	set_passenger_last_name(passenger, attributes[2]);
+	set_passenger_dob(passenger, date);
+	set_passenger_nationality(passenger, attributes[4]),
 	set_passenger_gender(passenger, gender);
-	set_passenger_email(passenger, email);
-	set_passenger_phone(passenger, phone);
-	set_passenger_address(passenger, address);
-	set_passenger_photo(passenger, photo);
+	set_passenger_email(passenger, attributes[6]);
+	set_passenger_phone(passenger, attributes[7]);
+	set_passenger_address(passenger, attributes[8]);
+	set_passenger_photo(passenger, attributes[9]);
 
 	return passenger;
 

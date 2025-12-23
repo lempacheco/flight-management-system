@@ -6,8 +6,14 @@
 #include <stdio.h>
 #include "../../../include/database/database.h"
 #include "../../../include/io/file.h"
+#include "../../../include/validations/passenger_validation.h"
+#include "../../../include/validations/reservation_validation.h"
 
 #define SEPARATOR "\",\""
+
+typedef enum modelType{
+    AIRCRAFT, AIRPORT, FLIGHT, PASSENGER, RESERVATION
+}ModelType;
 
 void parse_model(const char*,
                  const char*,
@@ -15,9 +21,7 @@ void parse_model(const char*,
                  const char*,
                  int,
                  int,
-                 void* (*get_manager)(Database*),
-                 void* (*create_model)(char**, int),
-                 void (*add_model)(void*,void*),
+                 ModelType,
                  Database*);
 int parse_line(char* line, char* tokens[], int num_tokens);
 char* string_separator(char** line, const char* separator);

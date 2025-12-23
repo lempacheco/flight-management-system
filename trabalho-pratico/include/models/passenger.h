@@ -11,16 +11,7 @@ typedef enum gender {
 	O
 } Gender;
 
-Passenger* create_passenger(char documentNumber[],
-						   const char*,
-						   const char*,
-						   Datetime*,
-						   const char*,
-						   Gender,
-						   const char*,
-						   const char*,
-						   const char*,
-						   const char*);
+Passenger* create_passenger(char** attributes);
 
 Passenger* initialize_passenger();
 

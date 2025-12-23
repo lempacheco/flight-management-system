@@ -7,7 +7,7 @@
 #include <stdio.h>
 
 #include "../loader/loader.h"
-#include "../parser/parser.h"
+#include "../io/parser/parser.h"
 #include "query1.h"
 #include "query2.h"
 #include "query3.h"

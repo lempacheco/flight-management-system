@@ -34,17 +34,15 @@ int validate_datetime_value(char* value, char* type){
 	time_t current_time = time(NULL);
 	struct tm *t = localtime(&current_time);
 
-	int year, month, day, hour, minute;
+	int year, month=0, day=0, hour=0, minute=0;
 
-	year = get_year_from_string(value); // string
-	month = get_month_from_string(value);
-	day = get_day_from_string(value);
-	hour = get_hour_from_string(value);
-	minute = get_minute_from_string(value);
+	year = get_year_from_string(value);
 
 	if (year > t->tm_year + 1900) r=0;
 
 	if ((strcmp(type, "year")!=0)){
+    	month = get_month_from_string(value);
+    	day = get_day_from_string(value);
 
 		if (month < 1 || month > 12) r=0;
 		if (day < 1 || day > 31) r=0;
@@ -52,7 +50,9 @@ int validate_datetime_value(char* value, char* type){
 		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) r=0;
 		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) r=0;
 	}
-	if ((strcmp(type, "datetime")!=0)){
+	if ((strcmp(type, "datetime")==0)){
+    	hour = get_hour_from_string(value);
+    	minute = get_minute_from_string(value);
 
 		if (hour < 0 || hour > 23) r=0;
 		if (minute < 0 || minute > 59) r=0;

@@ -24,10 +24,7 @@ Airport* initialize_airport(){
 	return airport;
 }
 
-Airport* create_airport(char** attributes, int size_attributes){
-    int valid = validate_airport(attributes, size_attributes);
-    if (!valid) return NULL;
-
+Airport* create_airport(char** attributes){
     AirportTypes type = string_to_airport_type(attributes[7]);
 
 	Airport* new_airport = initialize_airport();

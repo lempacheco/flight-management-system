@@ -7,7 +7,7 @@
 typedef struct aircraft Aircraft;
 
 Aircraft* initialize_aircraft();
-Aircraft* create_aircraft(char** attributes, int size_attributes);
+Aircraft* create_aircraft(char** attributes);
 
 
 /* GETTERS */

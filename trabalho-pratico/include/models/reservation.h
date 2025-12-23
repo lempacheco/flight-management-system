@@ -9,7 +9,7 @@
 typedef struct reservation Reservation;
 
 Reservation* initialize_reservation();
-Reservation* create_reservation(char[], char*[], char[], char[], float, int, int, const char*);
+Reservation* create_reservation(char**);
 
 char* get_reservation_id(Reservation*);
 char** get_reservation_flight_ids(Reservation*);
