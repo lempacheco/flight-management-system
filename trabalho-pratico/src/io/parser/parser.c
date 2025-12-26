@@ -64,8 +64,8 @@ void parse_model(const char* datasets_directory,
     int len;
 
     //create filenames and open files
-    char* dataset_path = create_path(datasets_directory, dataset_filename);
-    char* errors_path = create_path(results_directory, errors_filename);
+    char* dataset_path = create_file_path(datasets_directory, dataset_filename);
+    char* errors_path = create_file_path(results_directory, errors_filename);
 
     FILE* dataset_file = open_file(dataset_path, "r");
     FILE* errors_file = open_file(errors_path, "w");
@@ -132,4 +132,18 @@ void parse_model(const char* datasets_directory,
 	fclose(dataset_file);
 	free(dataset_path);
 	free(errors_path);
+}
+
+int parse_command(char* line, char* tokens[], int num_tokens){
+	int token_count = 0;
+	char* token = string_separator(&line, " ");
+
+	while(token!=NULL && token_count < num_tokens){
+		tokens[token_count] = token;
+		token_count++;
+
+		token = string_separator(&line, " ");
+	}
+
+	return token_count;
 }

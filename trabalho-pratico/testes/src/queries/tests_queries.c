@@ -1,14 +1,13 @@
 #include "../../include/queries/tests_queries.h"
 
-void test_queries(int number_of_cmds, char* results_path, char* expected_path){
+void test_queries(int number_of_cmds, char* actual_directory_path, char* expected_directory_path){
     int i, count_passed=0, count_failed=0, r=1, passed;
-    static char filename_results[PATH_MAX], filename_expected[PATH_MAX];
 
     for (i=1; r && i<=number_of_cmds; i++){
-        strlcpy(filename_results, create_filename_results(results_path, i), PATH_MAX);
-        strlcpy(filename_expected, create_filename_results(expected_path, i), PATH_MAX);
+        char* actual_file_path = create_results_file_path(actual_directory_path, i);
+        char* expected_file_path = create_results_file_path(expected_directory_path, i);
 
-        passed = compare_files(filename_results, filename_expected);
+        passed = compare_files(actual_file_path, expected_file_path);
 
         if(passed == 1){
             count_passed++;

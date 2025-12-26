@@ -11,7 +11,7 @@ typedef struct maxData{
     int max_count;
 } MaxData;
 
-void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager, const char* results_path){
+void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
     Q3Data* q3_data = malloc(sizeof(struct q3Data));
     q3_data->origins_count = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     q3_data->initial_date = initial_date;
@@ -26,7 +26,6 @@ void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_
     g_hash_table_foreach(flight_ht, (GHFunc)count_origins, q3_data);
 
     if (!g_hash_table_size(q3_data->origins_count)){
-        print_query3(NULL, 0, results_path);
         g_hash_table_destroy(q3_data->origins_count);
         free(q3_data);
         free(max_data);
@@ -35,9 +34,8 @@ void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_
 
     char* origin = find_most_common_origin(q3_data->origins_count, max_data);
 
-    Airport* result = g_hash_table_lookup(airport_ht, origin);
-
-    print_query3(result, max_data->max_count, results_path);
+    *result_airport = g_hash_table_lookup(airport_ht, origin);
+    *result_count = max_data->max_count;
 
     if (q3_data->origins_count) g_hash_table_destroy(q3_data->origins_count);
     if (q3_data) free(q3_data);
@@ -69,7 +67,7 @@ char* find_most_common_origin(GHashTable* origins_count, MaxData* max_data){
     if (max_data->most_frequent == NULL) return NULL;
 
     char* result = malloc(5 * sizeof(char));
-    strlcpy(result, max_data->most_frequent, 5);
+    snprintf(result, 5, "%s", max_data->most_frequent);
 
     return result;
 }
@@ -86,23 +84,4 @@ void max_count(gpointer key, gpointer value, gpointer user_data){
             max_data->most_frequent = key;
         }
     }
-}
-
-void print_query3(Airport* result, int count, const char* result_path){
-    FILE* file = fopen(result_path, "w");
-
-    if (!result){
-        fprintf(file, "\n");
-        fclose(file);
-        return;
-    }
-
-    const char* code = get_airport_code(result);
-    const char* name = get_airport_name(result);
-    const char* city = get_airport_city(result);
-    const char* country = get_airport_country(result);
-
-    fprintf(file, "%s,%s,%s,%s,%d\n", code, name, city, country, count);
-
-    fclose(file);
 }
