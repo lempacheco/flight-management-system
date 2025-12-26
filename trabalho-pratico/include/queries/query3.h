@@ -11,7 +11,7 @@ typedef struct q3Data Q3Data;
 
 typedef struct maxData MaxData;
 
-void query3(Datetime*, Datetime*, FlightManager*, AirportManager*, const char*);
+void query3(Datetime*, Datetime*, FlightManager*, AirportManager*, Airport**, int*);
 void count_origins(gpointer, gpointer, gpointer);
 char* find_most_common_origin(GHashTable*, MaxData*);
 void max_count(gpointer, gpointer, gpointer);

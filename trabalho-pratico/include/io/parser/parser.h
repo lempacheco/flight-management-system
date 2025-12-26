@@ -26,5 +26,6 @@ void parse_model(const char*,
 int parse_line(char* line, char* tokens[], int num_tokens);
 char* string_separator(char** line, const char* separator);
 char* trim_quotes_and_newlines(char* line);
+int parse_command(char* line, char* tokens[], int num_tokens);
 
 #endif

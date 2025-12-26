@@ -1,105 +1,87 @@
 #include "../../include/queries/queries_utils.h"
 
-char* create_filename_results(char* results_path, int command_number) {
-    char* filename = malloc(255); //255 bytes is the most a filename can have in most file systems
-
-	if (!filename) return NULL;
-    sprintf(filename, "%s/command%d_output.txt", results_path, command_number);
-    return filename;
-}
-
-int parse_command(char* line, char* tokens[], int num_tokens){
-	int token_count = 0;
-	char* token = string_separator(&line, " ");
-
-	while(token!=NULL && token_count < num_tokens){
-		tokens[token_count] = token;
-		token_count++;
-
-		token = string_separator(&line, " ");
-	}
-
-	return token_count;
-}
-
-void execute_command(Database* db, const char* filename){
-    int n_commands_executed = 0;
+//why is the string length 300
+void execute_command(Database* db, const char* input_path){
+    int i, len;
     char* result_filename;
-    FILE* file = fopen(filename, "r");
-	 if (!file) {
-        perror("fopen");
-        return;
-    }
-    int isQ1=0, isQ2=0, isQ3=0;
+    char n_query, separator;
+
+    FILE* input_file = open_file(input_path, "r");
 
     char line[300];
     char* tokens[300];
 
     char* result;
-	while((result = fgets(line, 300, file)) != NULL){
+	for(i=1; (result = fgets(line, 300, input_file)) != NULL; i++){
     	if (result[strlen(result) - 1] == '\n') result[strlen(result) - 1] = '\0';
     	int count = parse_command(line, tokens, 300);
+        result_filename = create_results_file_path("resultados/", i);
+        FILE* result_file = open_file(result_filename, "w");
 
-    	if (count >= 1) {
-			if (strcmp(tokens[0], "1") == 0) {
-			    if(!isQ1){
-					isQ1++;
-					printf("\nQuery 1...");
-					fflush(stdout);
-				}
-				if (count == 2){
-					AirportManager* airport_manager = get_airport_manager(db);
-					n_commands_executed++;
-					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query1(airport_manager, tokens[1], result_filename);
-					free(result_filename);
-				}
-    		}
-			if (strcmp(tokens[0], "2") == 0) {
-                if(!isQ2){
-               	isQ2++;
-               	printf("Completed\nQuery 2...");
-                fflush(stdout);
+        if ((len = strlen(tokens[0]) >= 1)){
+            n_query = tokens[0][0];
+
+            if (len == 1) separator = ';';
+            else if (len != 1 && tokens[0][len-1] == 'S') separator = '=';
+            else separator = '\0';
+
+            if (separator){
+                switch (n_query){
+                    case '1':
+                        execute_query1(db, tokens, result_filename, count, separator);
+                        break;
+                    case '2':
+                        execute_query2(db, tokens, result_filename, count, separator);
+                        break;
+                    case '3':
+                        execute_query3(db, tokens, result_filename, count, separator);
+                        break;
                 }
-				if (count == 2){
-				    AircraftManager* aircraft_manager = get_aircraft_manager(db);
-					FlightManager* flight_manager = get_flight_manager(db);
-					n_commands_executed++;
-					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query2(aircraft_manager, flight_manager, atoi(tokens[1]), NULL, result_filename);
-					free(result_filename);
-				}
-				if (count ==3){
-					AircraftManager* aircraft_manager = get_aircraft_manager(db);
-					FlightManager* flight_manager = get_flight_manager(db);
-					n_commands_executed++;
-					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query2(aircraft_manager, flight_manager, atoi(tokens[1]), tokens[2], result_filename);
-					free(result_filename);
-				}
-    		}
-			if (strcmp(tokens[0], "3") == 0) {
-                if(!isQ3){
-                   	isQ3++;
-                   	printf("Completed\nQuery 3...");
-                    fflush(stdout);
-                }
-				if (count == 3){
-				    Datetime* d1 = create_datetime(tokens[1], DATE);
-					Datetime* d2 = create_datetime(tokens[2], DATE);
-					AirportManager* airport_manager = get_airport_manager(db);
-					FlightManager* flight_manager = get_flight_manager(db);
-					n_commands_executed++;
-					result_filename = create_filename_results("resultados/", n_commands_executed);
-					query3(d1, d2, flight_manager, airport_manager, result_filename);
-					destroy_datetime(d1);
-					destroy_datetime(d2);
-					free(result_filename);
-				}
-    		}
-		}
+            }
+        }
+        free(result_filename);
+        fclose(result_file);
 	}
+    fclose(input_file);
+}
 
-    fclose(file);
-	printf("Completed\n");
+void execute_query1(Database* db, char** tokens, char* result_filename, int count, char separator){
+    if (count == 2){
+        AirportManager* airport_manager = get_airport_manager(db);
+        query1(airport_manager, tokens[1], result_filename);
+    }
+}
+
+void execute_query2(Database* db, char** tokens, char* result_filename, int count, char separator){
+    AircraftManager* aircraft_manager = get_aircraft_manager(db);
+    FlightManager* flight_manager = get_flight_manager(db);
+
+    char* manufacturer = NULL;
+	if (count == 2) manufacturer = NULL;
+	else if (count == 3) manufacturer = tokens[2];
+	else return;
+
+	query2(aircraft_manager, flight_manager, atoi(tokens[1]), manufacturer, result_filename);
+}
+
+void execute_query3(Database* db, char** tokens, char* result_path, int count, char separator){
+    if (count == 3){
+	    Datetime* d1 = create_datetime(tokens[1], DATE);
+		Datetime* d2 = create_datetime(tokens[2], DATE);
+		AirportManager* airport_manager = get_airport_manager(db);
+		FlightManager* flight_manager = get_flight_manager(db);
+
+		Airport** result_airport = malloc(sizeof(Airport*));
+		int* result_count = malloc(sizeof(int));
+
+		query3(d1, d2, flight_manager, airport_manager, result_airport, result_count);
+		char* result = format_output_query3(result_airport, result_count, separator);
+		write_to_result_file(result, result_path);
+
+		free(result);
+		free(result_count);
+		free(result_airport);
+		destroy_datetime(d1);
+		destroy_datetime(d2);
+	}
 }
