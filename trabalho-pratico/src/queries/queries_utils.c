@@ -45,10 +45,26 @@ void execute_command(Database* db, const char* input_path){
     fclose(input_file);
 }
 
-void execute_query1(Database* db, char** tokens, char* result_filename, int count, char separator){
+void execute_query1(Database* db, char** tokens, char* result_path, int count, char separator){
     if (count == 2){
         AirportManager* airport_manager = get_airport_manager(db);
-        query1(airport_manager, tokens[1], result_filename);
+        ReservationManager* reservation_manager = get_reservation_manager(db);
+        FlightManager* flight_manager = get_flight_manager(db);
+
+        Airport** result_airport = malloc(sizeof(Airport*));
+        *result_airport = NULL;
+		int* arrivals = malloc(sizeof(int));
+        int* departures = malloc(sizeof(int));
+
+        query1(airport_manager, reservation_manager, flight_manager, tokens[1], result_airport, arrivals, departures);
+
+        char* result = format_output_query1(result_airport, arrivals, departures, separator);
+		write_to_result_file(result, result_path);
+
+		free(result);
+		free(arrivals);
+        free(departures);
+		free(result_airport);
     }
 }
 
@@ -72,6 +88,7 @@ void execute_query3(Database* db, char** tokens, char* result_path, int count, c
 		FlightManager* flight_manager = get_flight_manager(db);
 
 		Airport** result_airport = malloc(sizeof(Airport*));
+        *result_airport = NULL;
 		int* result_count = malloc(sizeof(int));
 
 		query3(d1, d2, flight_manager, airport_manager, result_airport, result_count);

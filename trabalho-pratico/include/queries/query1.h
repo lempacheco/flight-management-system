@@ -16,11 +16,14 @@
 typedef struct q1 Q1;
 typedef struct q1Data Q1Data;
 
-void count_reservation_flights(__attribute__ ((unused)) gpointer, gpointer, gpointer);
-GHashTable* count_reservation_by_fligth_id(ReservationManager *);
-void q1_process_flight(__attribute__ ((unused)) gpointer, gpointer, gpointer);
-void q1_count_arrivals_departures (ReservationManager*, FlightManager*, char [], int *, int *);
+void count_reservation_flights(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data);
 
-void query1(AirportManager*, ReservationManager*, FlightManager*, char [], Airport**, int*, int*);
+void q1_count_arrivals_departures(ReservationManager* reservation_manager,
+                                  FlightManager* flight_manager,
+                                  char code[],
+                                  int *arrivals,
+                                  int *departures);
 
+
+void query1(AirportManager* airport_manager, ReservationManager* reservation_manager, FlightManager* flight_manager, char code[], Airport** airport_result, int* arrivals, int* departures);
 #endif

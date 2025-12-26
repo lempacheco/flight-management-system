@@ -1,4 +1,4 @@
-#include "../../include/modes/interactive.h"
+/* #include "../../include/modes/interactive.h"
 
 
 int read_line(char* line, size_t s){
@@ -25,7 +25,7 @@ void interactive(void) {
 	loader(db, path);
 	printf("Dataset carregado...");
 	fflush(stdout);
-	
+
 	// 2 - cmd
 	char* cmd;
 	printf("Que query deseja executar?");
@@ -49,4 +49,4 @@ void interactive(void) {
 		query1(airport_manager, code, stdout);
 	}
 
-}
+} */
