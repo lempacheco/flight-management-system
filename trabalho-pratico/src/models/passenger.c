@@ -98,7 +98,7 @@ const char* get_passenger_photo (Passenger* passenger){
 
 void set_passenger_doc_number (Passenger* passenger, char new_value[]){
 
-    strlcpy(passenger->document_number, new_value, 10);
+    snprintf(passenger->document_number, 10, "%s", new_value);
 }
 
 void set_passenger_first_name (Passenger* passenger, const char* new_value){
