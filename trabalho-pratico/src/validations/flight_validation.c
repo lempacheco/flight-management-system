@@ -21,13 +21,13 @@ int validate_flight_syntactic(char **attributes, int size_attributes) {
 }
 
 int validate_flight_id(char* id){
-    int i, r=1;
-    if (strlen(id) != 7) return 0;
+    int i, r=1, len=strlen(id);
+    if (len != 7 && len != 8) return 0;
 
     if (id[0] < 'A' || id[0] > 'Z') return 0;
     if (id[1] < 'A' || id[1] > 'Z') return 0;
 
-    for (i=2; i<6 && r; i++){
+    for (i=2; i<len-1 && r; i++){
         if (id[i] < '0' || id[i] > '9') r=0;
     }
 

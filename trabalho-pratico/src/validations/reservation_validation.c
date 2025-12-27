@@ -14,42 +14,40 @@ int validate_reservation_id(char* reservation_id){
 }
 
 int validate_reservation_flight_ids(char* flight_ids){
-	int i, r=1;
+	int id1_has_optional_digit, start_id2;
 
 	if (flight_ids == NULL) return 0;
 
 	int len = strlen(flight_ids);
-	if(len != 22 && len != 11) return 0;
+	if(len != 11 && len != 12 && len != 22 && len != 23 && len != 24) return 0;
 
 	//validate symbols
-	for (i=0; r && i<len; i++){
-	    if (i==2 || i==13){
-			i+=7;
-		}else if (i==0){
-			if (flight_ids[i] != '[') r=0;
-		}else if(i==1 || i==9 || i==12 || i==20){
-		    if (flight_ids[i] != '\'') r=0;
-		}else if(i==10){
-		    if (len==11){
-				if (flight_ids[i] != ']') r=0;
-			}else{
-			    if (flight_ids[i] != ',') r=0;
-			}
-		}else if(i==11){
-		    if (flight_ids[i] != ' ') r=0;
-		}else if(i==21){
-		    if (flight_ids[i] != ']') r=0;
-		}
+	if (flight_ids[0] != '[' || flight_ids[len-1] != ']') return 0;
+	if (flight_ids[1] != '\'' || flight_ids[len-2] != '\'') return 0;
+
+	if (flight_ids[9] == '\'') id1_has_optional_digit = 0;
+	else id1_has_optional_digit = 1;
+
+	if(flight_ids[9 + id1_has_optional_digit] != '\'') return 0;
+	if (len > 12){
+	    if(flight_ids[10 + id1_has_optional_digit] != ',') return 0;
+		if(flight_ids[11 + id1_has_optional_digit] != ' ') return 0;
+		if(flight_ids[12 + id1_has_optional_digit] != '\'') return 0;
 	}
-	if (!r) return 0;
+
+	start_id2 = 13 + id1_has_optional_digit;
 
 	// validate ids
-	char flight_id1[8], flight_id2[8];
-	snprintf(flight_id1, 8, "%s", flight_ids+2);
-	if (len == 22){
-        snprintf(flight_id2, 8, "%s", flight_ids+13);
+	char flight_id1[9], flight_id2[9];
+	snprintf(flight_id1, 9, "%s", flight_ids+2);
+	if (flight_id1[7] == '\'') flight_id1[7] = '\0';
+
+	if (len > 12){
+        snprintf(flight_id2, 8, "%s", flight_ids+start_id2);
+        if (flight_id2[7] == '\'') flight_id2[7] = '\0';
 	}
-	if (len == 11){
+
+	if (len <= 12){
 		return (validate_flight_id(flight_id1));
 	}
 	else return (validate_flight_id(flight_id1) && validate_flight_id(flight_id2));
@@ -120,22 +118,30 @@ int validate_reservation_priority_boarding(char* priority_boarding){
 
 char** string_to_reservation_flight_ids(char* s){
     int n_ids;
+    int len = strlen(s);
+    int start_of_next_str;
 
-    if(s[10]==',') n_ids = 2;
+    if(len > 12) n_ids = 2;
     else n_ids = 1;
 
     char** r = malloc(2 * sizeof(char*));
     if (!r) return NULL;
 
-    r[0] = malloc(8*sizeof(char));
-    strncpy(r[0], s+2, 7);
-    r[0][7] = '\0';
+    r[0] = malloc(9*sizeof(char));
+    snprintf(r[0], 8, "%s", s+2);
+    if (s[9] != '\''){
+        r[0][7] = s[9];
+        r[0][8] = '\0';
+        start_of_next_str = 14;
+    }else start_of_next_str = 13;
 
     if(n_ids == 2){
-        r[1] = malloc(8*sizeof(char));
-        if (!r[1]) { free(r[0]); free(r); return NULL; }
-        strncpy(r[1], s+13, 7);
-        r[1][7] = '\0';
+        r[1] = malloc(9*sizeof(char));
+        snprintf(r[1], 8, "%s", s+start_of_next_str);
+        if (s[start_of_next_str+7] != '\''){
+            r[1][7] = s[start_of_next_str+7];
+            r[1][8] = '\0';
+        }
     }
     else r[1] = NULL;
 
