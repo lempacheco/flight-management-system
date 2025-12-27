@@ -1,7 +1,7 @@
 #include "../../include/models/flight.h"
 
 typedef struct flight{
-    char flight_id[8];
+    char flight_id[9];
     Datetime* departure;
     Datetime* actual_departure;
     Datetime* arrival;
@@ -60,7 +60,7 @@ Flight* create_flight(char **attributes){
 /* SETTERS */
 
 void set_flight_id(Flight* flight, char id[]){
-    strlcpy(flight->flight_id, id, 8);
+    snprintf(flight->flight_id, 9, "%s", id);
 }
 
 void set_flight_departure(Flight* flight, Datetime* departure){
@@ -88,15 +88,15 @@ void set_flight_status(Flight* flight, FlightStatus status){
 }
 
 void set_flight_origin(Flight* flight, char origin[]){
-    strlcpy(flight->origin, origin, 4);
+    snprintf(flight->origin, 4, "%s", origin);
 }
 
 void set_flight_destination(Flight* flight, char destination[]){
-    strlcpy(flight->destination, destination, 4);
+    snprintf(flight->destination, 4, "%s", destination);
 }
 
 void set_flight_aircraft(Flight* flight, char aircraft[]){
-    strlcpy(flight->aircraft, aircraft, 9);
+    snprintf(flight->aircraft, 9, "%s", aircraft);
 }
 
 void set_flight_airline(Flight* flight, const char* airline){
