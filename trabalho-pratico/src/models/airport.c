@@ -34,8 +34,8 @@ Airport* create_airport(char** attributes){
 	set_airport_name(new_airport, attributes[1]);
 	set_airport_city(new_airport, attributes[2]);
 	set_airport_country(new_airport, attributes[3]);
-	set_airport_latitude(new_airport, atof(attributes[4]));
-	set_airport_longitude(new_airport, atof(attributes[5]));
+	// set_airport_latitude(new_airport, atof(attributes[4])); -- eliminar
+	// set_airport_longitude(new_airport, atof(attributes[5])); -- eliminar
 	set_airport_icao(new_airport, attributes[6]);
 	set_airport_type(new_airport, type);
 

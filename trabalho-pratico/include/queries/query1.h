@@ -16,14 +16,18 @@
 typedef struct q1 Q1;
 typedef struct q1Data Q1Data;
 
-void count_reservation_flights(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data);
+/* void count_reservation_flights(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data);
 
 void q1_count_arrivals_departures(ReservationManager* reservation_manager,
                                   FlightManager* flight_manager,
                                   char code[],
                                   int *arrivals,
                                   int *departures);
+ */
 
-
+Q1* get_or_create_q1_stats (AirportManager* airport_manager, const char code[]);
+void q1_accumulate_reservation(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data);
+void build_q1_stats (AirportManager*, ReservationManager*, FlightManager*);
 void query1(AirportManager* airport_manager, ReservationManager* reservation_manager, FlightManager* flight_manager, char code[], Airport** airport_result, int* arrivals, int* departures);
+
 #endif

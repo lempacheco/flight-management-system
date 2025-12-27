@@ -46,7 +46,7 @@ Reservation* create_reservation(char** attributes){
     set_reservation_price(r,price);
     set_reservation_extra_luggage(r,extra_luggage);
     set_reservation_priority_boarding(r,priority_boarding);
-    set_reservation_qr_code(r,attributes[7]);
+    // set_reservation_qr_code(r,attributes[7]); -- eliminar
 
     for (i=0; i<2; i++){
         if (flight_ids[i] != NULL) free(flight_ids[i]);

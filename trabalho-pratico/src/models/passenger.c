@@ -25,12 +25,12 @@ Passenger* create_passenger (char** attributes) {
 	set_passenger_first_name(passenger, attributes[1]);
 	set_passenger_last_name(passenger, attributes[2]);
 	set_passenger_dob(passenger, date);
-	set_passenger_nationality(passenger, attributes[4]),
+	set_passenger_nationality(passenger, attributes[4]); 
 	set_passenger_gender(passenger, gender);
-	set_passenger_email(passenger, attributes[6]);
-	set_passenger_phone(passenger, attributes[7]);
-	set_passenger_address(passenger, attributes[8]);
-	set_passenger_photo(passenger, attributes[9]);
+	// set_passenger_email(passenger, attributes[6]); -- eliminar
+	// set_passenger_phone(passenger, attributes[7]); -- eliminar
+	// set_passenger_address(passenger, attributes[8]); -- eliminar
+	// set_passenger_photo(passenger, attributes[9]); -- eliminar
 
 	return passenger;
 

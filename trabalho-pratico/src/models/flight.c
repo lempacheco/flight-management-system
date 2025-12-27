@@ -52,7 +52,7 @@ Flight* create_flight(char **attributes){
 	set_flight_destination(new_flight, attributes[8]);
 	set_flight_aircraft(new_flight, attributes[9]);
 	set_flight_airline(new_flight, attributes[10]);
-	set_flight_tracking_url(new_flight, attributes[11]);
+	// set_flight_tracking_url(new_flight, attributes[11]); -- eliminar
 
 	return new_flight;
 }
