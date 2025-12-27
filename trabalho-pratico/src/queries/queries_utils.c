@@ -68,16 +68,26 @@ void execute_query1(Database* db, char** tokens, char* result_path, int count, c
     }
 }
 
-void execute_query2(Database* db, char** tokens, char* result_filename, int count, char separator){
+void execute_query2(Database* db, char** tokens, char* result_path, int count, char separator){
     AircraftManager* aircraft_manager = get_aircraft_manager(db);
     FlightManager* flight_manager = get_flight_manager(db);
+    int* len = malloc(sizeof(int));
+    Aircraft*** result_aircrafts = malloc(sizeof(Aircraft**));
+    int** result_flight_counts = malloc(sizeof(int*));
 
     char* manufacturer = NULL;
 	if (count == 2) manufacturer = NULL;
 	else if (count == 3) manufacturer = tokens[2];
 	else return;
 
-	query2(aircraft_manager, flight_manager, atoi(tokens[1]), manufacturer, result_filename);
+	query2(aircraft_manager, flight_manager, atoi(tokens[1]), manufacturer, len, result_aircrafts, result_flight_counts);
+	char* result = format_output_query2(len, result_aircrafts, result_flight_counts, separator);
+	write_to_result_file(result, result_path);
+
+	free(len);
+	free(result);
+	free(result_aircrafts);
+	free(result_flight_counts);
 }
 
 void execute_query3(Database* db, char** tokens, char* result_path, int count, char separator){

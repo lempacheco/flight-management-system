@@ -43,6 +43,43 @@ char* format_output_query1(Airport** airport, int* arrivals, int* departures, ch
     return result;
 }
 
+char* format_output_query2(int* len, Aircraft*** result_aircrafts, int** result_flight_counts, char separator){
+    int i, n_chars_written_last = 0, n_chars_written_total = 0, all_newlines=1;
+
+    char* result = malloc(sizeof(char)*5000);
+    if (!len || !result_aircrafts || !result_flight_counts){
+        snprintf(result, 5000, "%s", "\n");
+        return result;
+    }
+
+    for (i=0;i<(*len);i++){
+        if (!((*result_aircrafts)[i])){
+            n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "%s", "\n");
+            n_chars_written_total += n_chars_written_last;
+        }else{
+            all_newlines = 0;
+            const char* identifier = get_aircraft_identifier((*result_aircrafts)[i]);
+            const char* manufacturer = get_aircraft_manufacturer((*result_aircrafts)[i]);
+            const char* model = get_aircraft_model((*result_aircrafts)[i]);
+            const int flight_count = (*result_flight_counts)[i];
+
+            n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "%s%c%s%c%s%c%d\n", identifier,
+                                                      separator,
+                                                      manufacturer,
+                                                      separator,
+                                                      model,
+                                                      separator,
+                                                      flight_count);
+            n_chars_written_total += n_chars_written_last;
+        }
+    }
+
+    if (all_newlines){
+        snprintf(result, 5000, "%s", "\n");
+    }
+    return result;
+}
+
 char* format_output_query3(Airport** airport, int* count, char separator){
     char* result = malloc(sizeof(char)*300);
     if (!airport || !(*airport) || !count){

@@ -6,8 +6,10 @@ typedef struct aircraft_list {
     int flight_count;
 } Aircraft_list;
 
-void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, int n, char* manufacturer, const char* result_path){
-    int count = 0;
+void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, int n, char* manufacturer, int* len, Aircraft*** result_aircrafts, int** result_flight_counts){
+    if (!len || !result_aircrafts || !result_flight_counts) return;
+
+    int count = 0, i;
     GHashTable* aircraft_ht = get_all_aircrafts_by_id(aircraft_manager);
     GHashTable* flight_ht = get_all_flights_by_id(flight_manager);
 
@@ -18,7 +20,9 @@ void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, in
 
     count = make_aircraft_list_hash_table(values, q2_data, aircraft_ht, manufacturer);
     if (count==0 || count < n) {
-        write_query2(NULL,result_path,0);
+        *result_aircrafts = NULL;
+        result_flight_counts = NULL;
+        *len = 0;
         g_list_free(values);
         g_hash_table_destroy(q2_data);
         return; }
@@ -28,10 +32,16 @@ void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, in
 
     g_array_sort(results,compare_flight_count_and_identifier);
 
-    write_query2(results, result_path, n);
+    *len = n;
+    *result_aircrafts = malloc(n*sizeof(Aircraft*));
+    *result_flight_counts = malloc(n*sizeof(int));
+    for (i=0;i<n;i++){
+        Aircraft_list* index = g_array_index(results, Aircraft_list*, i);
+        (*result_aircrafts)[i] = index->aircraft;
+        (*result_flight_counts)[i] = index->flight_count;
+    }
 
     g_list_free(values);
-    g_array_free(results,TRUE);
     g_hash_table_destroy(q2_data);
 }
 
@@ -96,28 +106,4 @@ gint compare_flight_count_and_identifier(gconstpointer a, gconstpointer b) {
 
     return g_strcmp0(get_aircraft_identifier(results1->aircraft),
                      get_aircraft_identifier(results2->aircraft));
-}
-
-void write_query2(GArray* results, const char* result_path, int n){
-    FILE* file = fopen(result_path, "w");
-    int i;
-
-    if (!results){
-        fprintf(file, "\n");
-        fclose(file);
-        return;
-    }
-
-    for (i=0;i<n;i++){
-        Aircraft_list* index = g_array_index(results, Aircraft_list*, i);
-
-        const char* identifier = get_aircraft_identifier(index->aircraft);
-        const char* manufacturer = get_aircraft_manufacturer(index->aircraft);
-        const char* model = get_aircraft_model(index->aircraft);
-        const int flight_count = index->flight_count;
-
-        fprintf(file, "%s,%s,%s,%d\n", identifier, manufacturer, model, flight_count);
-    }
-
-    fclose(file);
 }
