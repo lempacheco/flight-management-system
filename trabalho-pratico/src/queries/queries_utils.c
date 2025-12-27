@@ -18,7 +18,7 @@ void execute_command(Database* db, const char* input_path){
         result_filename = create_results_file_path("resultados/", i);
         FILE* result_file = open_file(result_filename, "w");
 
-        if ((len = strlen(tokens[0]) >= 1)){
+        if (((len = strlen(tokens[0])) >= 1)){
             n_query = tokens[0][0];
 
             if (len == 1) separator = ';';

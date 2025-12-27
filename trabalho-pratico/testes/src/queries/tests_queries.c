@@ -21,5 +21,8 @@ void test_queries(int number_of_cmds, char* actual_directory_path, char* expecte
             count_failed = 0;
             count_passed = 0;
         }
+
+        free(actual_file_path);
+        free(expected_file_path);
     }
 }

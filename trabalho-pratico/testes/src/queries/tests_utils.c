@@ -16,7 +16,7 @@ void run_commands(char** argv){
     args_batch[2] = malloc(len_input+1);
     snprintf(args_batch[2], len_input+1, "%s", argv[3]);
 
-    batch(args_batch);
+    //batch(args_batch);
 
     free(args_batch[0]);
     free(args_batch[1]);

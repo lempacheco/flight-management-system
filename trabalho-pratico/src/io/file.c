@@ -34,7 +34,7 @@ char* create_file_path(const char* directory_path, const char* filename){
 
 char* create_results_file_path(const char* directory_path, int n_command){
 	 char* result = malloc(255);
-	 snprintf(result, 255, "%scommand%d_output.txt", directory_path, n_command);
+	 snprintf(result, 255, "%s/command%d_output.txt", directory_path, n_command);
 	 return result;
 }
 
@@ -51,6 +51,9 @@ int compare_files(char filename1[], char filename2[]){
         result2 = fgets(line2, 16000, f2);
         if ((!result1 || !result2) || strcmp(line1, line2)) r=0;
     }
+
+    fclose(f1);
+    fclose(f2);
 
     if (result1 == NULL)
         if (result2 != NULL) return 0;

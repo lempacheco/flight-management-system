@@ -16,8 +16,6 @@ void count_reservation_flights(__attribute__ ((unused)) gpointer key, gpointer v
     char **flight_ids = get_reservation_flight_ids(reservation);
     if (flight_ids == NULL) return;
 
-    const char *doc = get_reservation_document_number(reservation);
-
     for (int i=0; i<2; i++) {
         char *flight_id = flight_ids[i];
         if (flight_id != NULL) {

@@ -7,13 +7,34 @@ char* format_output_query1(Airport** airport, int* arrivals, int* departures, ch
         return result;
     }
 
-    snprintf(result, 300, "%s%c%s%c%s%c%s%c%d%c%d\n", get_airport_code(*airport),
+    char type[15];
+    switch (get_airport_type(*airport)){
+        case 0:
+            snprintf(type, 15, "%s", "small_airport");
+            break;
+        case 1:
+            snprintf(type, 15, "%s", "medium_airport");
+            break;
+        case 2:
+            snprintf(type, 15, "%s", "large_airport");
+            break;
+        case 3:
+            snprintf(type, 15, "%s", "heliport");
+            break;
+        case 4:
+            snprintf(type, 15, "%s", "seaplane_base");
+            break;
+    }
+
+    snprintf(result, 300, "%s%c%s%c%s%c%s%c%s%c%d%c%d\n", get_airport_code(*airport),
                                                   separator,
                                                   get_airport_name(*airport),
                                                   separator,
                                                   get_airport_city(*airport),
                                                   separator,
                                                   get_airport_country(*airport),
+                                                  separator,
+                                                  type,
                                                   separator,
                                                   *arrivals,
                                                   separator,
