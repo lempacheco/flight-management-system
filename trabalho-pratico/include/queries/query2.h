@@ -14,7 +14,7 @@
 void query2(AircraftManager*, FlightManager*, int, char*, int*, Aircraft***, int**);
 int make_aircraft_list_hash_table(GList*, GHashTable*, GHashTable*, char*);
 int aircraft_list_insert(GHashTable*, Aircraft*);
-void create_array(gpointer, gpointer, gpointer);
+void create_array_aircraft_list(gpointer, gpointer, gpointer);
 gint compare_flight_count_and_identifier(gconstpointer, gconstpointer);
 
 #endif

@@ -28,7 +28,7 @@ void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, in
         return; }
 
     GArray* results = g_array_new(FALSE, FALSE, sizeof(Aircraft_list*));
-    g_hash_table_foreach(q2_data,create_array, results);
+    g_hash_table_foreach(q2_data,create_array_aircraft_list, results);
 
     g_array_sort(results,compare_flight_count_and_identifier);
 
@@ -41,6 +41,7 @@ void query2(AircraftManager* aircraft_manager, FlightManager* flight_manager, in
         (*result_flight_counts)[i] = index->flight_count;
     }
 
+    g_array_free(results,TRUE); 
     g_list_free(values);
     g_hash_table_destroy(q2_data);
 }
@@ -88,7 +89,7 @@ int aircraft_list_insert(GHashTable* aircraft_list, Aircraft* aircraft){
     }
 }
 
-void create_array(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
+void create_array_aircraft_list(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
     GArray* array = (GArray*) user_data;
     Aircraft_list* f = (Aircraft_list*) value;
     g_array_append_val(array, f);

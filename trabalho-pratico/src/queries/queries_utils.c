@@ -36,6 +36,9 @@ void execute_command(Database* db, const char* input_path){
                     case '3':
                         execute_query3(db, tokens, result_filename, count, separator);
                         break;
+                    case '6':
+                        execute_query6(db, tokens, result_filename, count, separator);
+                        break;
                 }
             }
         }
@@ -111,4 +114,33 @@ void execute_query3(Database* db, char** tokens, char* result_path, int count, c
 		destroy_datetime(d1);
 		destroy_datetime(d2);
 	}
+}
+
+void execute_query6(Database* db, char** tokens, char* result_path, int count, char separator){
+    ReservationManager* reservation_manager = get_reservation_manager(db);
+    FlightManager* flight_manager = get_flight_manager(db);
+    PassengerManager* passenger_manager = get_passenger_manager(db);
+
+    int pos = 0;
+    char* nationality = malloc(sizeof(char)*100);
+    nationality[0] = '\0';
+    for(int i=1;i<count;i++){
+        pos += snprintf(nationality + pos, 100 - pos, "%s ", tokens[i]);
+    }
+    if (pos > 0) {
+    nationality[pos - 1] = '\0';
+    }
+
+    char* result_code = NULL;
+    int result_arrival_count = 0;
+
+	query6(flight_manager, passenger_manager, reservation_manager, nationality, &result_code, &result_arrival_count);
+    if (result_code != NULL){
+        char* result = format_output_query6(result_code, &result_arrival_count, separator);
+	    write_to_result_file(result, result_path);
+        free(result);
+    }
+
+    free(nationality);
+	free(result_code);
 }

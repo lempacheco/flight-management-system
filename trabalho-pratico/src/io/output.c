@@ -24,6 +24,7 @@ char* format_output_query1(Airport** airport, int* arrivals, int* departures, ch
         case 4:
             snprintf(type, 15, "%s", "seaplane_base");
             break;
+            
     }
 
     snprintf(result, 300, "%s%c%s%c%s%c%s%c%s%c%d%c%d\n", get_airport_code(*airport),
@@ -111,4 +112,18 @@ void write_to_result_file(char* result, const char* result_path){
 
     fprintf(result_file, "%s", result);
     fclose(result_file);
+}
+
+char* format_output_query6(char* code, int* arrival_count, char separator){
+    char* result = malloc(sizeof(char)*300);
+    if (!code || !arrival_count){
+        snprintf(result, 300, "%s", "\n");
+        return result;
+    }
+
+    snprintf(result, 300, "%s%c%d\n",   code,
+                                        separator,
+                                        *arrival_count
+                                                );
+    return result;
 }
