@@ -13,10 +13,12 @@
 #include "../database/passenger_manager.h"
 #include "../database/reservation_manager.h"
 
+typedef struct q6 Q6;
+typedef struct airport_list AirportList;
+
 void query6(FlightManager*, PassengerManager*, ReservationManager*, char*, char**, int*);
+void accumulate_arrival_for_q6(gpointer, gpointer, gpointer);
 int airport_list_insert(GHashTable*, char*);
-int aircraft_list_insert(GHashTable*, Aircraft*);
-void create_array_airport_list(gpointer, gpointer, gpointer);
-gint compare_arrival_count_and_code(gconstpointer, gconstpointer);
+int airport_cmp(AirportList* a, AirportList* b);
 
 #endif
