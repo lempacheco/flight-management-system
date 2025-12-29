@@ -7,6 +7,7 @@ typedef struct aircraft {
 	Datetime* year;
 	int capacity;
 	int range;
+    int q2_flight_count; // nº de voos não cancelados
 } Aircraft;
 
 Aircraft* initialize_aircraft(){
@@ -27,6 +28,8 @@ Aircraft* create_aircraft(char** attributes){
     if (!new_aircraft){
         return NULL;
     }
+
+    new_aircraft->q2_flight_count = 0;
 
     set_aircraft_identifier(new_aircraft, attributes[0]);
     set_aircraft_manufacturer(new_aircraft, attributes[1]);
@@ -64,6 +67,9 @@ int get_aircraft_range(Aircraft* aircraft){
     return aircraft->range;
 }
 
+int get_aircraft_q2_flight_count(Aircraft* aircraft){
+    return aircraft->q2_flight_count;
+}
 /* SETTERS */
 
 void set_aircraft_identifier(Aircraft* aircraft, const char* identifier){
@@ -91,6 +97,14 @@ void set_aircraft_capacity(Aircraft* aircraft, int capacity){
 
 void set_aircraft_range(Aircraft* aircraft, int range){
     aircraft->range=range;
+}
+
+void set_aircraft_q2_flight_count(Aircraft* aircraft, int q2_flight_count){
+    aircraft->q2_flight_count=q2_flight_count;
+}
+
+void inc_q2_flight_count(Aircraft* aircraft){
+    aircraft->q2_flight_count++;
 }
 
 /* DESTROY */

@@ -26,7 +26,7 @@ GHashTable* get_all_aircrafts_by_id(AircraftManager* aircraft_manager){
     return aircraft_manager->aircraft_by_id;
 }
 
-Aircraft* get_aircraft_by_id(AircraftManager* aircraft_manager, char* id){
+Aircraft* get_aircraft_by_id(AircraftManager* aircraft_manager, const char* id){
    return (Aircraft*)g_hash_table_lookup(aircraft_manager->aircraft_by_id, id);
 }
 
