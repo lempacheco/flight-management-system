@@ -17,6 +17,7 @@ const char* get_aircraft_model(Aircraft*);
 int get_aircraft_year(Aircraft*);
 int get_aircraft_capacity(Aircraft*);
 int get_aircraft_range(Aircraft*);
+int get_aircraft_q2_flight_count(Aircraft*);
 
 /* SETTERS */
 void set_aircraft_identifier(Aircraft*, const char*);
@@ -25,6 +26,9 @@ void set_aircraft_model(Aircraft*, const char*);
 void set_aircraft_year (Aircraft*, Datetime*);
 void set_aircraft_capacity(Aircraft*, int);
 void set_aircraft_range(Aircraft*, int);
+void set_aircraft_q2_flight_count(Aircraft*, int);
+
+void inc_q2_flight_count(Aircraft*);
 
 /* DESTROY */
 void destroy_aircraft(Aircraft*);

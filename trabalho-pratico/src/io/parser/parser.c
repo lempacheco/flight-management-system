@@ -71,14 +71,14 @@ void parse_model(const char* datasets_directory,
     FILE* errors_file = open_file(errors_path, "w");
 
     char line[max_line_size];
-	char* tokens[n_tokens];
+	  char* tokens[n_tokens];
 
-	//skip headers of the file
-	char* result = fgets(line, max_line_size, dataset_file);
-	fprintf(errors_file, "%s", result);
+	  //skip headers of the file
+	  char* result = fgets(line, max_line_size, dataset_file);
+	  fprintf(errors_file, "%s", result);
 
 	//parse file
-	while ((result = fgets(line, max_line_size, dataset_file))) {
+	  while ((result = fgets(line, max_line_size, dataset_file))) {
 	    len = strlen(result);
 		if (len > 0 && (result[len - 1] == '\n' || result[len - 1] == '\r')) result[--len] = '\0';
 		parse_line(line, tokens, n_tokens);
@@ -107,6 +107,18 @@ void parse_model(const char* datasets_directory,
                 if (valid){
                     Flight* new_flight = create_flight(tokens);
                     add_flight(get_flight_manager(db), new_flight);
+
+                    // construct q2_flight_count
+
+                    if (get_flight_status(new_flight) != CANCELLED) {
+                      const char* flight_aircraft = get_flight_aircraft(new_flight);
+                      if(flight_aircraft){
+                        Aircraft* a = get_aircraft_by_id(get_aircraft_manager(db), flight_aircraft);
+                        if (a){
+                          inc_q2_flight_count(a);
+                        }
+                      }
+                    }
 				}
 				break;
 			case PASSENGER:
