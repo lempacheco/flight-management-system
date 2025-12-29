@@ -47,14 +47,14 @@ char* format_output_query2(int* len, Aircraft*** result_aircrafts, int** result_
     int i, n_chars_written_last = 0, n_chars_written_total = 0, all_newlines=1;
 
     char* result = malloc(sizeof(char)*5000);
-    if (!len || !result_aircrafts || !result_flight_counts){
+    if (!len || !result_aircrafts || !result_flight_counts ||  *len <= 0 || !(*result_aircrafts) || !(*result_flight_counts)){
         snprintf(result, 5000, "%s", "\n");
         return result;
     }
 
     for (i=0;i<(*len);i++){
         if (!((*result_aircrafts)[i])){
-            n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "%s", "\n");
+            n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "\n");
             n_chars_written_total += n_chars_written_last;
         }else{
             all_newlines = 0;
@@ -75,7 +75,7 @@ char* format_output_query2(int* len, Aircraft*** result_aircrafts, int** result_
     }
 
     if (all_newlines){
-        snprintf(result, 5000, "%s", "\n");
+        snprintf(result, 5000, "\n");
     }
     return result;
 }
