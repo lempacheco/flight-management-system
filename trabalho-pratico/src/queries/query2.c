@@ -144,7 +144,7 @@ void insert_topN(TopN* topn, Aircraft* a){
         return; }
 
     GArray* results = g_array_new(FALSE, FALSE, sizeof(Aircraft_list*));
-    g_hash_table_foreach(q2_data,create_array, results);
+    g_hash_table_foreach(q2_data,create_array_aircraft_list, results);
 
     g_array_sort(results,compare_flight_count_and_identifier);
 
@@ -157,6 +157,7 @@ void insert_topN(TopN* topn, Aircraft* a){
         (*result_flight_counts)[i] = index->flight_count;
     }
 
+    g_array_free(results,TRUE); 
     g_list_free(values);
     g_hash_table_destroy(q2_data);
 } */
