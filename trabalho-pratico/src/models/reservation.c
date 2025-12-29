@@ -138,14 +138,19 @@ void set_reservation_qr_code(Reservation* reservation, const char* qr_code){
 /* DESTROY */
 
 void destroy_reservation(Reservation* reservation){
-    int i;
+    if (!reservation) return;
 
-    for(i=0;i<2;i++){
-        if(reservation->flight_ids[i]!=NULL){
-            free((void*)reservation->flight_ids[i]);
+    if (reservation->flight_ids) {
+        for (int i = 0; i < 2; i++) {
+            if (reservation->flight_ids[i] != NULL) {
+                free(reservation->flight_ids[i]);
+            }
         }
+        free(reservation->flight_ids);
     }
+
     free((void*)reservation->qr_code);
+
     free(reservation);
 
 }
