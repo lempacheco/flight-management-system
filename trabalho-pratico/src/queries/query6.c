@@ -17,7 +17,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
     if (!result_code || !result_arrival_count) return;
     GHashTable* reservation_ht = get_all_reservations_by_id(reservation_manager);
     GHashTable* q6_data = NULL;
-    q6_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
+    q6_data = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, free_airport_list);
 
     Q6  q6;
     q6.flight_ht = get_all_flights_by_id(flight_manager);
@@ -37,8 +37,8 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
 
     while (g_hash_table_iter_next(&iter, &key, &value)) {
         AirportList* airport_list = value;
-        if(airport_cmp(&best, airport_list) == 1){
-            best.code = airport_list->code;
+        if(best.code == NULL || airport_cmp(airport_list, &best) < 0){
+            best.code = strdup(airport_list->code);
             best.arrival_count = airport_list->arrival_count;
         }
     }
@@ -48,7 +48,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
         return;
     }
 
-    (*result_code)  = strdup(best.code);
+    (*result_code)  = best.code;
     (*result_arrival_count) = best.arrival_count;
 
     g_hash_table_destroy(q6_data);
@@ -107,5 +107,12 @@ int airport_cmp(AirportList* a, AirportList* b){
     if (a->arrival_count > b->arrival_count) return -1;
     if (a->arrival_count < b->arrival_count) return 1;
 
-    return g_strcmp0(a->code, b->code);
+    return strcmp(a->code, b->code);
+}
+
+void free_airport_list(gpointer data){
+    AirportList* a = data;
+    if (!a) return;
+    free(a->code);
+    g_free(a);
 }

@@ -19,6 +19,7 @@ typedef struct airport_list AirportList;
 void query6(FlightManager*, PassengerManager*, ReservationManager*, char*, char**, int*);
 void accumulate_arrival_for_q6(gpointer, gpointer, gpointer);
 int airport_list_insert(GHashTable*, char*);
-int airport_cmp(AirportList* a, AirportList* b);
+int airport_cmp(AirportList*, AirportList*);
+void free_airport_list(gpointer);
 
 #endif
