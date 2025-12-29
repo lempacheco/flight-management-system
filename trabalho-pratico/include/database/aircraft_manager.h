@@ -12,7 +12,7 @@ typedef struct aircraftManager AircraftManager;
 AircraftManager* create_aircraft_manager();
 void add_aircraft(AircraftManager*, Aircraft*);
 GHashTable* get_all_aircrafts_by_id(AircraftManager*);
-Aircraft* get_aircraft_by_id(AircraftManager*, char*);
+Aircraft* get_aircraft_by_id(AircraftManager*, const char*);
 void destroy_aircraft_manager(AircraftManager*);
 
 #endif
