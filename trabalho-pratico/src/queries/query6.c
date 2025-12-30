@@ -69,8 +69,7 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
     Flight* flight_1 =g_hash_table_lookup(q6->flight_ht, flights[0]);
 
     if (flight_1 == NULL || get_flight_status(flight_1)==CANCELLED) return;
-    
-    airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
+    else airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
             
     if(flights[1]==NULL) return;
     
