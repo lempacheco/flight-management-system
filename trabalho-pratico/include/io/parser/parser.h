@@ -24,6 +24,7 @@ void parse_model(const char*,
                  int,
                  ModelType,
                  Database*);
+char* trim_field_inplace(char *start, char *end);
 int parse_line(char* line, char* tokens[], int num_tokens);
 char* string_separator(char** line, const char* separator);
 char* trim_quotes_and_newlines(char* line);

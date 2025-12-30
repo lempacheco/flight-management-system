@@ -39,56 +39,61 @@ void insert_top10(Top10* top, char* doc, float total){
 }
 
 
+/* helper: converte Datetime (tipo DATE) em inteiro AAAAMMDD */
+int date_to_key(Datetime *d) {
+    if (!d || !get_datetime_value(d)) return 0;
+    int y = get_year(d);
+    int m = get_month(d);
+    int day = get_day(d);
+    return y * 10000 + m * 100 + day;
+}
+
+/* helper: converte string "YYYY-MM-DD" em inteiro AAAAMMDD */
+int week_string_to_key(const char *week) {
+    int y, m, d;
+    if (!week) return 0;
+    if (sscanf(week, "%d-%d-%d", &y, &m, &d) != 3) return 0;
+    return y * 10000 + m * 100 + d;
+}
+
 int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
-    // Sem filtros: aceita todas as semanas
+    // Sem filtros -> aceita todas as semanas
     if (!filter_d1 || !filter_d2) return 1;
 
-    // week_start
-    Datetime* week_start = create_datetime(week, DATE);
-    if (!week_start) return 0;
+    if (!week || !*week) return 0;
 
-    // calcular week_end = domingo + 6 dias (sábado)
-    int year  = get_year(week_start);
-    int month = get_month(week_start);
-    int day   = get_day(week_start);
+    // week_start é o próprio "week" (domingo dessa semana)
+    int week_start_key = week_string_to_key(week);
+    if (!week_start_key) return 0;
+
+    // calcular week_end = domingo + 6 dias (sábado), via struct tm
+    int y, m, d;
+    if (sscanf(week, "%d-%d-%d", &y, &m, &d) != 3) return 0;
 
     struct tm TM;
-    memset(&TM, 0, sizeof(struct tm));
-    TM.tm_year = year - 1900;
-    TM.tm_mon  = month - 1;
-    TM.tm_mday = day + 6;   // domingo + 6 = sábado
+    memset(&TM, 0, sizeof(TM));
+    TM.tm_year = y - 1900;
+    TM.tm_mon  = m - 1;
+    TM.tm_mday = d + 6;     // domingo + 6 = sábado
     TM.tm_hour = 12;
 
-    if (mktime(&TM) == (time_t)-1) {
-        destroy_datetime(week_start);
-        return 0;
-    }
+    if (mktime(&TM) == (time_t)-1) return 0;
 
-    char buf[20];
-    strftime(buf, sizeof(buf), "%Y-%m-%d", &TM);
+    int week_end_key =
+        (TM.tm_year + 1900) * 10000 +
+        (TM.tm_mon + 1)      * 100 +
+        TM.tm_mday;
 
-    Datetime* week_end = create_datetime(buf, DATE);
+    int fd1_key = date_to_key(filter_d1);
+    int fd2_key = date_to_key(filter_d2);
 
-    if (!week_end) {
-        destroy_datetime(week_start);
-        return 0;
-    }
+    if (!fd1_key || !fd2_key) return 0;
 
-    // week_start > filter_d2  - semana totalmente depois do intervalo
-    int cmp_start_fd2 = datetime_cmp(week_start, filter_d2);
-    // week_end   < filter_d1  - semana totalmente antes do intervalo
-    int cmp_end_fd1   = datetime_cmp(week_end,   filter_d1);
+    // [week_start, week_end] ∩ [fd1, fd2] ≠ ∅  <=>  !(week_start > fd2 || week_end < fd1)
+    if (week_start_key > fd2_key) return 0; // semana começa depois do fim -> descarta
+    if (week_end_key   < fd1_key) return 0; // semana acaba antes do início -> descarta
 
-    destroy_datetime(week_start);
-    destroy_datetime(week_end);
-
-    if (cmp_start_fd2 > 0 ||  // week_start > fd2
-        cmp_end_fd1   < 0) {  // week_end   < fd1
-        return 0; // descarta - não há interseção
-    }
-
-    // existe interseção entre [week_start, week_end] e [fd1, fd2]
-    return 1;
+    return 1; // há interseção -> considera a semana inteira
 }
 
 void query4 (ReservationManager* reservation_manager, PassengerManager* passenger_manager, Datetime* fd1, Datetime* fd2, Passenger** passenger_result, int* count_top_10) {
