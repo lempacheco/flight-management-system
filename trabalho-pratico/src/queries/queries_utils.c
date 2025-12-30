@@ -36,7 +36,7 @@ void execute_command(Database* db, const char* input_path){
                         execute_query2(db, tokens, result_filename, count, separator);
                         break;
                     case '3':
-                        //execute_query3(db, tokens, result_filename, count, separator);
+                        execute_query3(db, tokens, result_filename, count, separator);
                         break;
                     case '4':
                         execute_query4(db, tokens, result_filename, count, separator);
@@ -87,7 +87,17 @@ void execute_query2(Database* db, char** tokens, char* result_path, int count, c
     int* result_flight_counts = NULL;
 
     char* manufacturer = NULL;
-	if (count == 3) manufacturer = tokens[2];
+
+    if (count >= 3) {
+        int total_len = 0;
+        for (int i = 2; i < count; i++) total_len += strlen(tokens[i]) + 1;
+        manufacturer = malloc(total_len + 1);
+        manufacturer[0] = '\0';
+        for (int i = 2; i < count; i++) {
+            strcat(manufacturer, tokens[i]);
+            if (i < count - 1) strcat(manufacturer, " ");
+        }
+    }
 
 	query2(aircraft_manager, atoi(tokens[1]), manufacturer, &len, &result_aircrafts, &result_flight_counts);
 	char* result = format_output_query2(&len, &result_aircrafts, &result_flight_counts, separator);
@@ -96,6 +106,7 @@ void execute_query2(Database* db, char** tokens, char* result_path, int count, c
 	free(result_aircrafts);
 	free(result_flight_counts);
     free(result);
+    free(manufacturer); 
 }
 
 void execute_query3(Database* db, char** tokens, char* result_path, int count, char separator){
@@ -169,7 +180,7 @@ void execute_query6(Database* db, char** tokens, char* result_path, int count, c
 
     query6(flight_manager, passenger_manager, reservation_manager,
            nationality, &result_code, &result_arrival_count);
-           
+
     char* result = NULL;
     if (result_code != NULL) {
         // output com dados, format_output_query6 já termina com '\n'
