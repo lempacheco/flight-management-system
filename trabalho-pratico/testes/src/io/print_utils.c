@@ -4,6 +4,7 @@ void print_test_queries(int i, int passed, int count_passed, int count_failed, i
     if (i==1) printf("\nBEGIN QUERY 1 TESTS\n");
     if (i==number_of_cmds_per_query + 1) printf("\nBEGIN QUERY 2 TESTS\n");
     if (i==number_of_cmds_per_query*2 + 1) printf("\nBEGIN QUERY 3 TESTS\n");
+    if (i==number_of_cmds_per_query*3+1) printf("\nBEGIN QUERY 4 TESTS\n");
 
     if(passed == -1){
         printf("\tCommand %d: ERROR\n", i);
@@ -13,7 +14,7 @@ void print_test_queries(int i, int passed, int count_passed, int count_failed, i
         printf("\tCommand %d: FAIL\n", i);
     }
 
-    if (i==number_of_cmds_per_query || i == number_of_cmds_per_query*2 || i==number_of_cmds_per_query*3){
+    if (i==number_of_cmds_per_query || i == number_of_cmds_per_query*2 || i==number_of_cmds_per_query*3 || i==number_of_cmds_per_query*4){
         printf("\n\tSUMMARY:\n");
         printf("\t\tPassed: %d\n", count_passed);
         printf("\t\tFailed: %d\n", count_failed);
@@ -23,8 +24,10 @@ void print_test_queries(int i, int passed, int count_passed, int count_failed, i
             printf("1");
         }else if(i==number_of_cmds_per_query*2){
             printf("2");
-        }else{
+        }else if(i==number_of_cmds_per_query*3){
             printf("3");
+        } else {
+            printf("4");
         }
         printf(" TESTS\n");
     }

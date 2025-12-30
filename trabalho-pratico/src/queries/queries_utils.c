@@ -14,8 +14,10 @@ void execute_command(Database* db, const char* input_path){
     char* result;
 	for(i=1; (result = fgets(line, 300, input_file)) != NULL; i++){
     	if (result[strlen(result) - 1] == '\n') result[strlen(result) - 1] = '\0';
+
     	int count = parse_command(line, tokens, 300);
         result_filename = create_results_file_path("resultados/", i);
+
         FILE* result_file = open_file(result_filename, "w");
 
         if (((len = strlen(tokens[0])) >= 1)){
@@ -34,14 +36,20 @@ void execute_command(Database* db, const char* input_path){
                         execute_query2(db, tokens, result_filename, count, separator);
                         break;
                     case '3':
-                        execute_query3(db, tokens, result_filename, count, separator);
+                        //execute_query3(db, tokens, result_filename, count, separator);
+                        break;
+                    case '4':
+                        execute_query4(db, tokens, result_filename, count, separator);
                         break;
                     case '6':
                         execute_query6(db, tokens, result_filename, count, separator);
                         break;
                 }
             }
+        } else {
+            write_to_result_file("\n", result_filename);
         }
+
         free(result_filename);
         fclose(result_file);
 	}
@@ -72,7 +80,6 @@ void execute_query1(Database* db, char** tokens, char* result_path, int count, c
 }
 
 void execute_query2(Database* db, char** tokens, char* result_path, int count, char separator){
-    if (count != 2 && count != 3) return;
 
     AircraftManager* aircraft_manager = get_aircraft_manager(db);
     int len = 0;
@@ -114,6 +121,34 @@ void execute_query3(Database* db, char** tokens, char* result_path, int count, c
 	}
 }
 
+void execute_query4(Database* db, char** tokens, char* result_path, int count, char separator){
+    ReservationManager* reservation_manager = get_reservation_manager(db);
+    PassengerManager* passenger_manager = get_passenger_manager(db);
+
+    Passenger** result_passenger = malloc(sizeof(Passenger*));
+    *result_passenger = NULL;
+    int* count_top_10 = malloc(sizeof(int));
+
+    if (count == 1){
+        query4(reservation_manager, passenger_manager, NULL, NULL, result_passenger, count_top_10);
+    } else if (count == 3) {
+            Datetime* fd1 = create_datetime(tokens[1], DATE);
+            Datetime* fd2 = create_datetime(tokens[2], DATE);
+            query4(reservation_manager, passenger_manager, fd1, fd2, result_passenger, count_top_10);
+
+            destroy_datetime(fd1);
+		    destroy_datetime(fd2);
+    }
+
+    char* result = format_output_query4(result_passenger, count_top_10, separator);
+		write_to_result_file(result, result_path);
+
+		free(result);
+		free(count_top_10);
+		free(result_passenger);
+
+}
+
 void execute_query6(Database* db, char** tokens, char* result_path, int count, char separator){
     ReservationManager* reservation_manager = get_reservation_manager(db);
     FlightManager* flight_manager = get_flight_manager(db);
@@ -132,13 +167,18 @@ void execute_query6(Database* db, char** tokens, char* result_path, int count, c
     char* result_code = NULL;
     int result_arrival_count = 0;
 
-	query6(flight_manager, passenger_manager, reservation_manager, nationality, &result_code, &result_arrival_count);
-    if (result_code != NULL){
-        char* result = format_output_query6(result_code, &result_arrival_count, separator);
-	    write_to_result_file(result, result_path);
-        free(result);
+    query6(flight_manager, passenger_manager, reservation_manager,
+           nationality, &result_code, &result_arrival_count);
+           
+    char* result = NULL;
+    if (result_code != NULL) {
+        // output com dados, format_output_query6 já termina com '\n'
+        result = format_output_query6(result_code, &result_arrival_count, separator);
     }
+    // mesmo que result seja NULL, write_to_result_file tem de escrever "\n"
+    write_to_result_file(result, result_path);
 
+    free(result);
     free(nationality);
-	free(result_code);
+    free(result_code);
 }
