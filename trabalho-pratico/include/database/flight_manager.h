@@ -20,8 +20,8 @@ Flight* get_flight_by_id(FlightManager* fm, char* id);
 AVLFlightsByAirport* get_all_flights_by_airport(FlightManager* fm);
 AVLTree* get_flights_by_airport(FlightManager* fm, char* code);
 
-AVLTree* avl_createTree();
-void avl_destroyTree(AVLTree* tree);
+AVLTree* avl_create_tree();
+void avl_destroy_tree(AVLTree* tree);
 void avl_insert(AVLTree* tree, Flight* flight, int (*cmp)(Datetime*, Datetime*));
 int avl_get_size(AVLTree* tree);
 int count_between_nodes(AVLNode* node, Datetime* from, Datetime* to, int (*cmp)(Datetime*, Datetime*));

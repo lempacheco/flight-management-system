@@ -285,7 +285,7 @@ void add_flight(FlightManager* flight_manager, Flight* flight){
 
         //insere
         flights_by_airport->size++;
-        AVLTree* tree = avl_createTree();
+        AVLTree* tree = avl_create_tree();
         snprintf(tree->code, 4, "%s", code);
         avl_insert(tree, flight, datetime_cmp);
         flights_by_airport->flights[flights_by_airport->size-1] = tree;
@@ -324,7 +324,7 @@ void destroy_flight_manager(FlightManager* flight_manager){
 
     int i;
     for (i=0; i < flight_manager->flights_by_airport->size; i++) {
-        avl_destroyTree(flight_manager->flights_by_airport->flights[i]);
+        avl_destroy_tree(flight_manager->flights_by_airport->flights[i]);
     }
     free(flight_manager->flights_by_airport->flights);
     free(flight_manager->flights_by_airport);
