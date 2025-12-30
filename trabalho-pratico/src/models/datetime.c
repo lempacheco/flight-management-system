@@ -102,8 +102,10 @@ int get_minute(Datetime* datetime){
     return get_minute_from_string(datetime->value);
 }
 
-int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //returns 1 if d1 is more recent, 2 if d2 is more recent and 0 if they're the same and -1 if an error ocurred
-    if (d1 == NULL || d2 == NULL) return -1;
+int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //returns 1 if d1 is more recent, -1 if d2 is more recent and 0 if they're the same
+    if (!d1 && d2) return -1;
+    else if (d1 && !d2) return 1;
+    else if (!d1 && !d2) return 0;
 
     int year1=0, year2=0,
         month1=0, month2=0,
@@ -115,7 +117,7 @@ int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //
     year2 = get_year_from_string(d2);
 
     if (year1 > year2) return 1;
-    else if (year1 < year2) return 2;
+    else if (year1 < year2) return -1;
 
     if (t1==2 || t2==2) return 0;
 
@@ -125,10 +127,10 @@ int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //
     day2 = get_day_from_string(d2);
 
     if (month1 > month2) return 1;
-    else if (month1 < month2) return 2;
+    else if (month1 < month2) return -1;
 
     if (day1 > day2) return 1;
-    else if (day1 < day2) return 2;
+    else if (day1 < day2) return -1;
 
     if (t1==0 || t2==0) return 0;
 
@@ -138,17 +140,19 @@ int datetime_cmp_from_string(const char* d1, const char* d2, int t1, int t2){ //
     minute2 = get_minute_from_string(d2);
 
     if (hour1 > hour2) return 1;
-    else if (hour1 < hour2) return 2;
+    else if (hour1 < hour2) return -1;
 
     if (minute1 > minute2) return 1;
-    else if (minute1 < minute2) return 2;
+    else if (minute1 < minute2) return -1;
 
     return 0;
 }
 
 int datetime_cmp(Datetime* d1, Datetime* d2){
-    if (!d1 || !d2) return -1;
-    return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
+    if (!d1 && d2) return -1;
+    else if (d1 && !d2) return 1;
+    else if (!d1 && !d2) return 0;
+    else return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
 }
 
 void print_datetime_value(Datetime* datetime){
