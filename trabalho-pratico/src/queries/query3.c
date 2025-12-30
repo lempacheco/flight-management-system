@@ -1,7 +1,8 @@
 #include "../../include/queries/query3.h"
+#include "glib.h"
 
 void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
-    AVLFlightsByAirport* flights_by_airport = get_all_flights_by_airport(flight_manager);
+    GHashTable* flights_by_airport = get_all_flights_by_airport(flight_manager);
     GHashTable* airport_ht = get_all_airports_by_id(airport_manager);
 
     char max_code[4];

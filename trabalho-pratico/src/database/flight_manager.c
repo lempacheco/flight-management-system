@@ -1,4 +1,5 @@
 #include "../../include/database/flight_manager.h"
+#include "glib.h"
 
 typedef struct avlNode {
     Flight* data;
@@ -21,7 +22,7 @@ typedef struct avlFlightsByAirport{
 
 typedef struct flightManager{
     GHashTable* flight_by_id;
-    AVLFlightsByAirport* flights_by_airport;
+    GHashTable* flights_by_airport; // key: airport code, value: AVLTree*
 }FlightManager;
 
 int max(int a, int b) {
@@ -214,30 +215,34 @@ int avl_count_between(AVLTree* tree, Datetime* from, Datetime* to) {
     return count_between_nodes(tree->root, from, to, datetime_cmp);
 }
 
-int max_count_between(AVLFlightsByAirport* flights_by_airport, Datetime* from, Datetime* to, char* max_code) {
+int max_count_between(GHashTable* flights_by_airport, Datetime* from, Datetime* to, char* max_code) {
     if (!flights_by_airport || !max_code) return 0;
 
     int max_count = 0;
-    max_code[0] = '\0'; // ensure empty string if no flights
+    max_code[0] = '\0';
 
-    for (int i = 0; i < flights_by_airport->size; i++) {
-        AVLTree* tree = flights_by_airport->flights[i];
+    GHashTableIter iter;
+    gpointer key, value;
+    g_hash_table_iter_init(&iter, flights_by_airport);
+
+    while (g_hash_table_iter_next(&iter, &key, &value)) {
+        char* code = (char*)key;
+        AVLTree* tree = (AVLTree*)value;
         int count = avl_count_between(tree, from, to);
 
         if (count > max_count) {
             max_count = count;
-            snprintf(max_code, 4, "%s", tree->code);
-        }
-        else if (count == max_count && count > 0) {
-            // In case of tie, choose lexicographically smaller code
-            if (strcmp(tree->code, max_code) < 0) {
-                snprintf(max_code, 4, "%s", tree->code);
+            snprintf(max_code, 4, "%s", code);
+        } else if (count == max_count && count > 0) {
+            if (strcmp(code, max_code) < 0) {
+                snprintf(max_code, 4, "%s", code);
             }
         }
     }
 
     return max_count;
 }
+
 
 
 FlightManager* create_flight_manager(){
@@ -250,50 +255,35 @@ FlightManager* create_flight_manager(){
     );
     flight_manager->flight_by_id = flight_by_id;
 
-    AVLFlightsByAirport* flights_by_airport = malloc(sizeof(struct avlFlightsByAirport));
-    flights_by_airport->size = 0;
-    flights_by_airport->capacity = 1;
-    flights_by_airport->flights = malloc(flights_by_airport->capacity * sizeof(AVLTree*));
+    flight_manager->flights_by_airport = g_hash_table_new_full(
+        g_str_hash,
+        g_str_equal,
+        g_free,      // free airport code string
+        (GDestroyNotify)avl_destroy_tree // free AVLTree* when removing
+    );
 
-    flight_manager->flights_by_airport = flights_by_airport;
 
     return flight_manager;
 }
 
 void add_flight(FlightManager* flight_manager, Flight* flight){
-    int i, r=-1;
-
     char* id = g_strdup(get_flight_id(flight));
     g_hash_table_insert(flight_manager->flight_by_id, id, flight);
 
+    char* code = get_flight_origin(flight); // airport code
+    AVLTree* tree = g_hash_table_lookup(flight_manager->flights_by_airport, code);
 
-    char* code = get_flight_origin(flight);
-    AVLFlightsByAirport* flights_by_airport = flight_manager->flights_by_airport;
-    //procura se ja tem o aeroporto
-    for (i=0; r==-1 && i<flight_manager->flights_by_airport->size; i++) {
-        if (strcmp(flight_manager->flights_by_airport->flights[i]->code, code) == 0) {
-            r=i;
-        }
-    }
-
-    if (r == -1){ //arvore do aeroporto ainda nao existe
-        //realloc, se for preciso
-        if (flights_by_airport->capacity <= flights_by_airport->size){
-            flights_by_airport->capacity *= 2;
-            flights_by_airport->flights = realloc(flight_manager->flights_by_airport->flights, flight_manager->flights_by_airport->capacity * sizeof(AVLTree*));
-        }
-
-        //insere
-        flights_by_airport->size++;
-        AVLTree* tree = avl_create_tree();
+    if (!tree) {
+        // Tree does not exist for this airport, create it
+        tree = avl_create_tree();
         snprintf(tree->code, 4, "%s", code);
-        avl_insert(tree, flight, datetime_cmp);
-        flights_by_airport->flights[flights_by_airport->size-1] = tree;
-    }else{ //arvore do aeroporte já existe
-        AVLTree* tree = flights_by_airport->flights[r];
-        avl_insert(tree, flight, datetime_cmp);
+        g_hash_table_insert(flight_manager->flights_by_airport, g_strdup(code), tree);
     }
+
+    // Insert the flight into the AVL tree
+    avl_insert(tree, flight, datetime_cmp);
 }
+
 
 GHashTable* get_all_flights_by_id(FlightManager* flight_manager){
     return flight_manager->flight_by_id;
@@ -303,31 +293,18 @@ Flight* get_flight_by_id(FlightManager* flight_manager, char* id){
    return (Flight*)g_hash_table_lookup(flight_manager->flight_by_id, id);
 }
 
-AVLFlightsByAirport* get_all_flights_by_airport(FlightManager* flight_manager){
+GHashTable* get_all_flights_by_airport(FlightManager* flight_manager){
     return flight_manager->flights_by_airport;
 }
 
 AVLTree* get_flights_by_airport(FlightManager* flight_manager, char* code){
-    int i, r=-1;
-    for (i=0; r==-1 && i<flight_manager->flights_by_airport->size; i++) {
-        if (strcmp(flight_manager->flights_by_airport->flights[i]->code, code) == 0) {
-            r=i;
-        }
-    }
-
-    if (r==-1) return NULL;
-    else return flight_manager->flights_by_airport->flights[r];
+    return g_hash_table_lookup(flight_manager->flights_by_airport, code);
 }
+
 
 void destroy_flight_manager(FlightManager* flight_manager){
     g_hash_table_destroy(flight_manager->flight_by_id);
-
-    int i;
-    for (i=0; i < flight_manager->flights_by_airport->size; i++) {
-        avl_destroy_tree(flight_manager->flights_by_airport->flights[i]);
-    }
-    free(flight_manager->flights_by_airport->flights);
-    free(flight_manager->flights_by_airport);
+    g_hash_table_destroy(flight_manager->flights_by_airport);
 
     free(flight_manager);
 }

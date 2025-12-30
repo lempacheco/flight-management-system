@@ -84,7 +84,7 @@ int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
     destroy_datetime(week_end);
 
     if (cmp_start_fd2 > 0 || // week_start > fd2
-        cmp_end_fd1   < 2   // week_end   < fd1
+        cmp_end_fd1   < 0   // week_end   < fd1
         ) {
         return 0; // descarta
     }
