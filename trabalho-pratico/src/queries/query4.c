@@ -40,13 +40,14 @@ void insert_top10(Top10* top, char* doc, float total){
 
 
 int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
-    if (!filter_d1 || !filter_d2) return 1; // sem filtros - aceita tudo
+    // Sem filtros: aceita todas as semanas
+    if (!filter_d1 || !filter_d2) return 1;
 
-    // week_start = domingo
+    // week_start
     Datetime* week_start = create_datetime(week, DATE);
     if (!week_start) return 0;
 
-    // calcular week_end = domingo + 6 dias
+    // calcular week_end = domingo + 6 dias (sábado)
     int year  = get_year(week_start);
     int month = get_month(week_start);
     int day   = get_day(week_start);
@@ -64,32 +65,30 @@ int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
     }
 
     char buf[20];
-    snprintf(buf, sizeof(buf), "%04d-%02d-%02d",
-             TM.tm_year + 1900,
-             TM.tm_mon + 1,
-             TM.tm_mday);
+    strftime(buf, sizeof(buf), "%Y-%m-%d", &TM);
 
     Datetime* week_end = create_datetime(buf, DATE);
+
     if (!week_end) {
         destroy_datetime(week_start);
         return 0;
     }
 
-    // se week_start > fd2   semana depois do intervalo - descarta
+    // week_start > filter_d2  - semana totalmente depois do intervalo
     int cmp_start_fd2 = datetime_cmp(week_start, filter_d2);
-    // se week_end < fd1     semana antes do intervalo - descarta
+    // week_end   < filter_d1  - semana totalmente antes do intervalo
     int cmp_end_fd1   = datetime_cmp(week_end,   filter_d1);
 
     destroy_datetime(week_start);
     destroy_datetime(week_end);
 
-    if (cmp_start_fd2 > 0 || // week_start > fd2
-        cmp_end_fd1   < 2   // week_end   < fd1
-        ) {
-        return 0; // descarta
+    if (cmp_start_fd2 > 0 ||  // week_start > fd2
+        cmp_end_fd1   < 0) {  // week_end   < fd1
+        return 0; // descarta - não há interseção
     }
 
-    return 1; // há interseção → não descarta
+    // existe interseção entre [week_start, week_end] e [fd1, fd2]
+    return 1;
 }
 
 void query4 (ReservationManager* reservation_manager, PassengerManager* passenger_manager, Datetime* fd1, Datetime* fd2, Passenger** passenger_result, int* count_top_10) {
