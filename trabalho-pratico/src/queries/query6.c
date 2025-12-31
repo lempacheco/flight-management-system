@@ -80,7 +80,7 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
 
     airport_list_insert(q6->q6_data, get_flight_destination(flight_2));
 
-    return;
+    return; 
 }
 
 int airport_list_insert(GHashTable* q6_data, char* airport){

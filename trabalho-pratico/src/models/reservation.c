@@ -9,6 +9,7 @@ typedef struct reservation{
     int extra_luggage; // 1 or 0
     int priority_boarding; //1 ou 0;
     const char* qr_code;
+    const char* q6_nationality;
 }Reservation;
 
 Reservation* initialize_reservation(){
@@ -91,6 +92,10 @@ const char* get_reservation_qr_code(Reservation* reservation){
     return reservation->qr_code;
 }
 
+const char* get_q6_reservation_nationality(Reservation* reservation){
+    return reservation->q6_nationality;
+}
+
 /* SETTERS */
 
 void set_reservation_id(Reservation* reservation, char* reservation_id){
@@ -133,6 +138,10 @@ void set_reservation_priority_boarding(Reservation* reservation, int priority_bo
 void set_reservation_qr_code(Reservation* reservation, const char* qr_code){
     free((void*)reservation->qr_code);
 	reservation->qr_code = strdup(qr_code);
+}
+
+void set_q6_reservation_nationality(Reservation* reservation, const char* nationality){
+    reservation->q6_nationality = strdup(nationality);
 }
 
 /* DESTROY */
