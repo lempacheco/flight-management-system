@@ -131,6 +131,21 @@ void parse_model(const char* datasets_directory,
                 if ((valid = validate_reservation(tokens, n_tokens, get_passenger_manager(db), get_flight_manager(db)))){
                     Reservation* new_reservation = create_reservation(tokens);
                     add_reservation(get_reservation_manager(db), new_reservation);
+
+                    char** fids = get_reservation_flight_ids(new_reservation);
+                    if(fids && fids[0]) {
+                      Flight* flight = get_flight_by_id(get_flight_manager(db), fids[0]);
+
+                      if(flight && get_flight_status(flight) != CANCELLED){
+                        Datetime* departure = get_flight_departure(flight);
+                        char* week_key = get_week_by_datetime(departure);
+                        char* doc = get_reservation_document_number(new_reservation);
+                        float price = get_reservation_price(new_reservation);
+
+                        update_week(get_reservation_manager(db), doc, price, week_key);
+
+                      }
+                    }
      			}
                 break;
 		}
@@ -158,4 +173,67 @@ int parse_command(char* line, char* tokens[], int num_tokens){
 	}
 
 	return token_count;
+}
+
+char* get_week_by_datetime(Datetime* departure){
+  if (!departure || !get_datetime_value(departure)) return NULL;
+
+  int year  = get_year(departure);
+  int month = get_month(departure);
+  int day   = get_day(departure);
+
+  struct tm TM;
+  memset(&TM, 0, sizeof(struct tm));
+
+  TM.tm_year = year - 1900;
+	TM.tm_mon  = month - 1;
+  TM.tm_mday = day;
+  TM.tm_hour = 12;
+
+  if (mktime(&TM) == (time_t)-1) {
+      return NULL;
+  }
+
+  int wday = TM.tm_wday; // 0 = domingo
+
+  TM.tm_mday -= wday;
+
+  if (mktime(&TM) == (time_t)-1) {
+    return NULL;
+  }
+
+  char *domingo = malloc(20);
+  if (!domingo) return NULL;
+
+  snprintf(domingo, 20, "%04d-%02d-%02d",
+           TM.tm_year + 1900,
+           TM.tm_mon + 1,
+           TM.tm_mday);
+
+  return domingo;
+
+}
+
+void update_week(ReservationManager* reservation_manager, const char* doc, float price, char* week_key){
+  if (!reservation_manager || !doc || !week_key) return;
+
+  GHashTable* totalPerWeek = get_total_per_week(reservation_manager);
+  GHashTable* weekTable = get_week_table(reservation_manager, week_key);
+
+  if(!weekTable){
+    weekTable = g_hash_table_new_full(g_str_hash,
+                g_str_equal,
+                g_free,
+                free);
+    g_hash_table_insert(totalPerWeek, week_key, weekTable);
+  } else free(week_key);
+
+  float* total = g_hash_table_lookup(weekTable, doc);
+  if(!total){
+    total = malloc(sizeof(float));
+    *total = price;
+    g_hash_table_insert(weekTable, g_strdup(doc), total);
+  } else {
+    *total += price;
+  }
 }

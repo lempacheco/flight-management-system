@@ -38,7 +38,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
     while (g_hash_table_iter_next(&iter, &key, &value)) {
         AirportList* airport_list = value;
         if(best.code == NULL || airport_cmp(airport_list, &best) < 0){
-            best.code = strdup(airport_list->code);
+            best.code = airport_list->code;
             best.arrival_count = airport_list->arrival_count;
         }
     }
@@ -48,7 +48,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
         return;
     }
 
-    (*result_code)  = best.code;
+    (*result_code)  = strdup(best.code);
     (*result_arrival_count) = best.arrival_count;
 
     g_hash_table_destroy(q6_data);
@@ -64,19 +64,20 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
     const char* document_number = get_reservation_document_number(r);
     Passenger* p = (Passenger*)g_hash_table_lookup(q6->passenger_ht, document_number);
 
-    if (p==NULL || strcmp(get_passenger_nationality(p),q6->nationality)!=0) return;    
-    
+    if (p==NULL || strcmp(get_passenger_nationality(p),q6->nationality)!=0) return;
+
     Flight* flight_1 =g_hash_table_lookup(q6->flight_ht, flights[0]);
 
     if (flight_1 == NULL || get_flight_status(flight_1)==CANCELLED) return;
-    else airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
-            
+
+    airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
+
     if(flights[1]==NULL) return;
-    
+
     Flight* flight_2 =g_hash_table_lookup(q6->flight_ht, flights[1]);
-    
+
     if (flight_2 == NULL || get_flight_status(flight_2)==CANCELLED) return;
-    
+
     airport_list_insert(q6->q6_data, get_flight_destination(flight_2));
 
     return;

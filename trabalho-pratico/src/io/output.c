@@ -24,7 +24,7 @@ char* format_output_query1(Airport** airport, int* arrivals, int* departures, ch
         case 4:
             snprintf(type, 15, "%s", "seaplane_base");
             break;
-            
+
     }
 
     snprintf(result, 300, "%s%c%s%c%s%c%s%c%s%c%d%c%d\n", get_airport_code(*airport),
@@ -100,18 +100,26 @@ char* format_output_query3(Airport** airport, int* count, char separator){
     return result;
 }
 
-
-void write_to_result_file(char* result, const char* result_path){
-    FILE* result_file = fopen(result_path, "w");
-
-    if (!result_file || !result){
-        fprintf(result_file, "\n");
-        fclose(result_file);
-        return;
+char* format_output_query4 (Passenger** passenger, int* count_top_10, char separator){
+    char* result = malloc(sizeof(char)*300);
+    if(!passenger || !(*passenger) || !count_top_10){
+        snprintf(result, 300, "%s", "\n");
+        return result;
     }
 
-    fprintf(result_file, "%s", result);
-    fclose(result_file);
+    snprintf(result, 300, "%s%c%s%c%s%c%s%c%s%c%d\n", get_passenger_doc_number(*passenger),
+                                                        separator,
+                                                        get_passenger_first_name(*passenger),
+                                                        separator,
+                                                        get_passenger_last_name(*passenger),
+                                                        separator,
+                                                        get_datetime_value(get_passenger_dob(*passenger)),
+                                                        separator,
+                                                        get_passenger_nationality(*passenger),
+                                                        separator,
+                                                        *count_top_10);
+
+    return result;
 }
 
 char* format_output_query6(char* code, int* arrival_count, char separator){
@@ -126,4 +134,17 @@ char* format_output_query6(char* code, int* arrival_count, char separator){
                                         *arrival_count
                                                 );
     return result;
+}
+
+void write_to_result_file(char* result, const char* result_path){
+    FILE* result_file = fopen(result_path, "w");
+
+    if (!result_file || !result){
+        fprintf(result_file, "\n");
+        fclose(result_file);
+        return;
+    }
+
+    fprintf(result_file, "%s", result);
+    fclose(result_file);
 }

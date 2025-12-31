@@ -13,7 +13,7 @@ int main(int argc, char** argv){
 
     run_commands(argv);
 
-    test_queries(NUMBER_OF_CMDS_PER_QUERY*3, "resultados", argv[2]);
+    test_queries(NUMBER_OF_CMDS_PER_QUERY*4, "resultados", argv[2]);
 
     return 0;
 }

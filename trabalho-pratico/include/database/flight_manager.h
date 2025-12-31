@@ -5,11 +5,26 @@
 #include "../models/flight.h"
 
 typedef struct flightManager FlightManager;
+typedef struct avlNode AVLNode;
+typedef struct avlTree AVLTree;
 
 FlightManager* create_flight_manager();
-void add_flight(FlightManager*, Flight*);
-GHashTable* get_all_flights_by_id(FlightManager*);
-Flight* get_flight_by_id(FlightManager*, char*);
-void destroy_flight_manager(FlightManager*);
+void destroy_flight_manager(FlightManager* fm);
+
+void add_flight(FlightManager* fm, Flight* flight);
+
+GHashTable* get_all_flights_by_id(FlightManager* fm);
+Flight* get_flight_by_id(FlightManager* fm, char* id);
+
+GHashTable* get_all_flights_by_airport(FlightManager* fm);
+AVLTree* get_flights_by_airport(FlightManager* fm, char* code);
+
+AVLTree* avl_createTree();
+void avl_destroyTree(AVLTree* tree);
+void avl_insert(AVLTree* tree, Flight* flight, int (*cmp)(Datetime*, Datetime*));
+int avl_get_size(AVLTree* tree);
+int count_between_nodes(AVLNode* node, Datetime* from, Datetime* to, int (*cmp)(Datetime*, Datetime*));
+int avl_count_between(AVLTree* tree, Datetime* from, Datetime* to);
+int max_count_between(GHashTable* flights_by_airport, Datetime* from, Datetime* to, char* max_code);
 
 #endif
