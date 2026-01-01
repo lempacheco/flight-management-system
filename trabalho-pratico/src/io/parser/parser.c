@@ -132,9 +132,9 @@ void parse_model(const char* datasets_directory,
                     Reservation* new_reservation = create_reservation(tokens);
                     add_reservation(get_reservation_manager(db), new_reservation);
 
-                    char* fid1 = get_reservation_flight_id1(new_reservation);
-                    if(fid1[0]) {
-                      Flight* flight = get_flight_by_id(get_flight_manager(db), fid1);
+                    char** fids = get_reservation_flight_ids(new_reservation);
+                    if(fids[0]) {
+                      Flight* flight = get_flight_by_id(get_flight_manager(db), fids[0]);
 
                       if(flight && get_flight_status(flight) != CANCELLED){
                         Datetime* departure = get_flight_departure(flight);

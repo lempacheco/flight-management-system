@@ -134,11 +134,6 @@ void set_reservation_priority_boarding(Reservation* reservation, int priority_bo
     reservation->priority_boarding=priority_boarding;
 }
 
-void set_reservation_qr_code(Reservation* reservation, const char* qr_code){
-    free((void*)reservation->qr_code);
-	reservation->qr_code = strdup(qr_code);
-}
-
 void set_q6_reservation_nationality(Reservation* reservation, const char* nationality){
     reservation->q6_nationality = strdup(nationality);
 }
