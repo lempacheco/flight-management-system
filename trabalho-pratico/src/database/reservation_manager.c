@@ -2,7 +2,9 @@
 
 typedef struct reservationManager{
 	GHashTable* reservation_by_reservation_id;
+
     GHashTable*  total_per_week;  // key:char* week, value: GHashTable (doc->float*)
+    
 } ReservationManager;
 
 ReservationManager* create_reservation_manager(){
@@ -40,7 +42,7 @@ GHashTable* get_total_per_week (ReservationManager* reservation_manager){
     return reservation_manager->total_per_week;
 }
 
-GHashTable* get_week_table (ReservationManager* reservation_manager, char* week_key){
+GHashTable* get_week_table (ReservationManager* reservation_manager, const char* week_key){
     return (GHashTable*)g_hash_table_lookup(reservation_manager->total_per_week, week_key);
 }
 
