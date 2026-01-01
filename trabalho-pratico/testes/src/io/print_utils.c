@@ -5,6 +5,8 @@ void print_test_queries(int i, int passed, int count_passed, int count_failed, i
     if (i==number_of_cmds_per_query + 1) printf("\nBEGIN QUERY 2 TESTS\n");
     if (i==number_of_cmds_per_query*2 + 1) printf("\nBEGIN QUERY 3 TESTS\n");
     if (i==number_of_cmds_per_query*3+1) printf("\nBEGIN QUERY 4 TESTS\n");
+    if (i==number_of_cmds_per_query*4+1) printf("\nBEGIN QUERY 5 TESTS\n");
+    if (i==number_of_cmds_per_query*5+1) printf("\nBEGIN QUERY 6 TESTS\n");
 
     if(passed == -1){
         printf("\tCommand %d: ERROR\n", i);

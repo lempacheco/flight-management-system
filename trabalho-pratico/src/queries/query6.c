@@ -60,21 +60,22 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
     Reservation* r = value;
     Q6* q6 = user_data;
 
-    char** flights = get_reservation_flight_ids(r);
+    char* flight1 = get_reservation_flight_id1(r);
+    char* flight2 = get_reservation_flight_id2(r);
     const char* document_number = get_reservation_document_number(r);
     Passenger* p = (Passenger*)g_hash_table_lookup(q6->passenger_ht, document_number);
 
     if (p==NULL || strcmp(get_passenger_nationality(p),q6->nationality)!=0) return;
 
-    Flight* flight_1 =g_hash_table_lookup(q6->flight_ht, flights[0]);
+    Flight* flight_1 =g_hash_table_lookup(q6->flight_ht, flight1);
 
     if (flight_1 == NULL || get_flight_status(flight_1)==CANCELLED) return;
 
     airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
 
-    if(flights[1]==NULL) return;
+    if(flight2==NULL) return;
 
-    Flight* flight_2 =g_hash_table_lookup(q6->flight_ht, flights[1]);
+    Flight* flight_2 =g_hash_table_lookup(q6->flight_ht, flight2);
 
     if (flight_2 == NULL || get_flight_status(flight_2)==CANCELLED) return;
 

@@ -17,7 +17,7 @@ void test_queries(int number_of_cmds, char* actual_directory_path, char* expecte
 
         print_test_queries(i, passed, count_passed, count_failed, NUMBER_OF_CMDS_PER_QUERY);
 
-        if (i==NUMBER_OF_CMDS_PER_QUERY || i == NUMBER_OF_CMDS_PER_QUERY*2 || i==NUMBER_OF_CMDS_PER_QUERY*3 || i== NUMBER_OF_CMDS_PER_QUERY*4){
+        if (i==NUMBER_OF_CMDS_PER_QUERY || i == NUMBER_OF_CMDS_PER_QUERY*2 || i==NUMBER_OF_CMDS_PER_QUERY*3 || i== NUMBER_OF_CMDS_PER_QUERY*4 || i== NUMBER_OF_CMDS_PER_QUERY*5 || i== NUMBER_OF_CMDS_PER_QUERY*6){
             count_failed = 0;
             count_passed = 0;
         }
