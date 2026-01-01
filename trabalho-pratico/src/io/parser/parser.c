@@ -136,7 +136,7 @@ void parse_model(const char* datasets_directory,
                     if(fid1[0]) {
                       Flight* flight = get_flight_by_id(get_flight_manager(db), fid1);
 
-                      if(flight && get_flight_status(flight) != CANCELLED){
+                      if(flight){
                         Datetime* departure = get_flight_departure(flight);
                         char* week_key = get_week_by_datetime(departure);
                         char* doc = get_reservation_document_number(new_reservation);
