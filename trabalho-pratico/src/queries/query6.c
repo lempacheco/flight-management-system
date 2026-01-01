@@ -41,11 +41,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
             best.code = airport_list->code;
             best.arrival_count = airport_list->arrival_count;
         }
-    } 
-
-    AirportList* a = g_hash_table_lookup(q6_data, "MDG");
-    int b = a->arrival_count;
-    printf("%d", b);
+    }
 
     if (best.code  == NULL) {
         g_hash_table_destroy(q6_data);
