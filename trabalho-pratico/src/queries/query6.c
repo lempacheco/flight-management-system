@@ -29,7 +29,7 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
 
     AirportList best;
     best.code = NULL;
-    best.arrival_count = 0;
+    best.arrival_count = -1;
 
     GHashTableIter iter;
     gpointer key, value;
@@ -41,12 +41,17 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
             best.code = airport_list->code;
             best.arrival_count = airport_list->arrival_count;
         }
-    }
+    } 
 
-    if (best.code == NULL) {
+    AirportList* a = g_hash_table_lookup(q6_data, "MDG");
+    int b = a->arrival_count;
+    printf("%d", b);
+
+    if (best.code  == NULL) {
         g_hash_table_destroy(q6_data);
         return;
     }
+
 
     (*result_code)  = strdup(best.code);
     (*result_arrival_count) = best.arrival_count;
@@ -62,12 +67,10 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
 
     char* flight1 = get_reservation_flight_id1(r);
     char* flight2 = get_reservation_flight_id2(r);
-    const char* document_number = get_reservation_document_number(r);
-    Passenger* p = (Passenger*)g_hash_table_lookup(q6->passenger_ht, document_number);
+    const char* nationality = get_q6_reservation_nationality(r);
 
-    if (p==NULL || strcmp(get_passenger_nationality(p),q6->nationality)!=0) return;
-
-    Flight* flight_1 =g_hash_table_lookup(q6->flight_ht, flight1);
+    if (strcmp(nationality,q6->nationality)!=0) return;
+    /* Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flights[0]);
 
     if (flight_1 == NULL || get_flight_status(flight_1)==CANCELLED) return;
 
@@ -77,11 +80,24 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
 
     Flight* flight_2 =g_hash_table_lookup(q6->flight_ht, flight2);
 
+
     if (flight_2 == NULL || get_flight_status(flight_2)==CANCELLED) return;
 
     airport_list_insert(q6->q6_data, get_flight_destination(flight_2));
 
-    return; 
+    return;   */
+
+    Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flight1);
+        if (flight_1 != NULL && get_flight_status(flight_1) != CANCELLED) {
+        airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
+    }
+
+    if (flight2 != NULL) {
+        Flight* flight_2 = g_hash_table_lookup(q6->flight_ht, flight2);
+        if (flight_2 != NULL && get_flight_status(flight_2) != CANCELLED) {
+            airport_list_insert(q6->q6_data, get_flight_destination(flight_2));
+        }
+    }
 }
 
 int airport_list_insert(GHashTable* q6_data, char* airport){
