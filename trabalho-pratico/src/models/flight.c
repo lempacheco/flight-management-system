@@ -12,7 +12,6 @@ typedef struct flight{
     char destination[4];
     char aircraft[9];
     const char* airline;
-    const char* tracking_url;
 }Flight;
 
 Flight* initialize_flight() {
@@ -51,8 +50,7 @@ Flight* create_flight(char **attributes){
 	set_flight_origin(new_flight, attributes[7]);
 	set_flight_destination(new_flight, attributes[8]);
 	set_flight_aircraft(new_flight, attributes[9]);
-	// set_flight_airline(new_flight, attributes[10]);
-	// set_flight_tracking_url(new_flight, attributes[11]); -- eliminar
+	set_flight_airline(new_flight, attributes[10]);
 
 	return new_flight;
 }
@@ -179,7 +177,7 @@ void destroy_flight(Flight* flight){
 }
 
 void print_flight(Flight* flight){
-    printf("%s; %d; %d; %s; %s; %s; %s; %s", flight->flight_id, flight->gate, flight->status, flight->origin, flight->destination, flight->aircraft, flight->airline, flight->tracking_url);
+    printf("%s; %d; %d; %s; %s; %s; %s", flight->flight_id, flight->gate, flight->status, flight->origin, flight->destination, flight->aircraft, flight->airline);
     print_datetime_value(flight->departure);
     print_datetime_value(flight->actual_departure);
     print_datetime_value(flight->arrival);

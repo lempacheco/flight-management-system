@@ -40,33 +40,51 @@ void q1_accumulate_reservation(__attribute__ ((unused)) gpointer key, gpointer v
 
     if (!reservation || !q1data->airport_manager || !q1data->flight_manager) return;
 
-    char** fids = get_reservation_flight_ids(reservation);
-    if (!fids) return;
+    char* fid1 = get_reservation_flight_id1(reservation);
+    char* fid2 = get_reservation_flight_id2(reservation);
+    if (!fid1) return;
 
-    int i;
-    for(i=0; i<2; i++){
-        char* fid = fids[i];
+    if (fid1 != NULL){
+        Flight *flight = get_flight_by_id(q1data->flight_manager, fid1);
+        if (flight != NULL){
+            FlightStatus status = get_flight_status(flight);
+            if (status != CANCELLED) {
+                char *origin = get_flight_origin(flight);
+                char *destination = get_flight_destination(flight);
 
-        if (fid != NULL){
-            Flight *flight = get_flight_by_id(q1data->flight_manager, fid);
-            if (flight != NULL){
-                FlightStatus status = get_flight_status(flight);
-                if (status != CANCELLED) {
-                    char *origin = get_flight_origin(flight);
-                    char *destination = get_flight_destination(flight);
-
-                    if (origin) {
-                        Q1 *s_origin = get_or_create_q1_stats(q1data->airport_manager, origin);
-                        if (s_origin) s_origin->departures++;
-                    }
-
-                    if (destination) {
-                        Q1 *s_dest = get_or_create_q1_stats(q1data->airport_manager, destination);
-                        if (s_dest) s_dest->arrivals++;
-                    }
+                if (origin) {
+                    Q1 *s_origin = get_or_create_q1_stats(q1data->airport_manager, origin);
+                    if (s_origin) s_origin->departures++;
                 }
 
+                if (destination) {
+                    Q1 *s_dest = get_or_create_q1_stats(q1data->airport_manager, destination);
+                    if (s_dest) s_dest->arrivals++;
+                }
             }
+
+        }
+    }
+
+    if (fid2 != NULL){
+        Flight *flight = get_flight_by_id(q1data->flight_manager, fid2);
+        if (flight != NULL){
+            FlightStatus status = get_flight_status(flight);
+            if (status != CANCELLED) {
+                char *origin = get_flight_origin(flight);
+                char *destination = get_flight_destination(flight);
+
+                if (origin) {
+                    Q1 *s_origin = get_or_create_q1_stats(q1data->airport_manager, origin);
+                    if (s_origin) s_origin->departures++;
+                }
+
+                if (destination) {
+                    Q1 *s_dest = get_or_create_q1_stats(q1data->airport_manager, destination);
+                    if (s_dest) s_dest->arrivals++;
+                }
+            }
+
         }
     }
 }

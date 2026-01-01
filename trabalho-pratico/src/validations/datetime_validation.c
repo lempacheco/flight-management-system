@@ -40,7 +40,7 @@ int validate_datetime_value(char* value, char* type){
 
 	if (year > t->tm_year + 1900) r=0;
 
-	if ((strcmp(type, "year")!=0)){
+	if (len!=4){
     	month = get_month_from_string(value);
     	day = get_day_from_string(value);
 
@@ -50,7 +50,7 @@ int validate_datetime_value(char* value, char* type){
 		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) r=0;
 		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) r=0;
 	}
-	if ((strcmp(type, "datetime")==0)){
+	if (len==16){
     	hour = get_hour_from_string(value);
     	minute = get_minute_from_string(value);
 
