@@ -42,6 +42,7 @@ programa-*
 *.su
 *.idb
 *.pdb
+perf.*
 
 # Kernel Module Compile Results
 *.mod*

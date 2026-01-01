@@ -6,6 +6,9 @@ void execute_command(Database *db, const char *input_path)
     int i, len;
     char *result_filename;
     char n_query, separator;
+    int current_query = 0;
+    struct timespec start1, end1, start2, end2, start3, end3, start4, end4, start5, end5, start6, end6;
+    double elapsed1, elapsed2, elapsed3, elapsed4, elapsed5, elapsed6;
 
     FILE *input_file = open_file(input_path, "r");
 
@@ -39,18 +42,56 @@ void execute_command(Database *db, const char *input_path)
                 switch (n_query)
                 {
                 case '1':
+                    if (current_query == 0){ clock_gettime(CLOCK_REALTIME, &start1); current_query++;}
                     execute_query1(db, tokens, result_filename, count, separator);
                     break;
                 case '2':
+                    if (current_query == 1){
+                        clock_gettime(CLOCK_REALTIME, &end1);
+                        elapsed1 = (end1.tv_sec - start1.tv_sec) + (float)(end1.tv_nsec - start1.tv_nsec) / 1000000000;
+                        printf("Q1 elapsed time: %.6f seconds\n", elapsed1);
+                        clock_gettime(CLOCK_REALTIME, &start2);
+                        current_query++;
+                    }
                     execute_query2(db, tokens, result_filename, count, separator);
                     break;
                 case '3':
+                    if (current_query == 2){
+                        clock_gettime(CLOCK_REALTIME, &end2);
+                        elapsed2 = (end2.tv_sec - start2.tv_sec) + (float)(end2.tv_nsec - start2.tv_nsec) / 1000000000;
+                        printf("Q2 elapsed time: %.6f seconds\n", elapsed2);
+                        clock_gettime(CLOCK_REALTIME, &start3);
+                        current_query++;
+                    }
                     execute_query3(db, tokens, result_filename, count, separator);
                     break;
                 case '4':
+                    if (current_query == 3){
+                        clock_gettime(CLOCK_REALTIME, &end3);
+                        elapsed3 = (end3.tv_sec - start3.tv_sec) + (float)(end3.tv_nsec - start3.tv_nsec) / 1000000000;
+                        printf("Q3 elapsed time: %.6f seconds\n", elapsed3);
+                        clock_gettime(CLOCK_REALTIME, &start4);
+                        current_query++;
+                    }
                     execute_query4(db, tokens, result_filename, count, separator);
                     break;
+                case '5':
+                    if (current_query == 4){
+                        clock_gettime(CLOCK_REALTIME, &end4);
+                        elapsed4 = (end4.tv_sec - start4.tv_sec) + (float)(end4.tv_nsec - start4.tv_nsec) / 1000000000;
+                        printf("Q4 elapsed time: %.6f seconds\n", elapsed4);
+                        clock_gettime(CLOCK_REALTIME, &start5);
+                        current_query++;
+                    }
+                    break;
                 case '6':
+                    if (current_query == 5){
+                        clock_gettime(CLOCK_REALTIME, &end5);
+                        elapsed5 = (end5.tv_sec - start5.tv_sec) + (float)(end5.tv_nsec - start5.tv_nsec) / 1000000000;
+                        printf("Q5 elapsed time: %.6f seconds\n", elapsed5);
+                        clock_gettime(CLOCK_REALTIME, &start6);
+                        current_query++;
+                    }
                     execute_query6(db, tokens, result_filename, count, separator);
                     break;
                 }
@@ -65,6 +106,13 @@ void execute_command(Database *db, const char *input_path)
         free(result_filename);
         fclose(result_file);
     }
+    if (current_query == 6){
+        clock_gettime(CLOCK_REALTIME, &end6);
+        elapsed6 = (end6.tv_sec - start6.tv_sec) + (float)(end6.tv_nsec - start6.tv_nsec) / 1000000000;
+        printf("Q6 elapsed time: %.6f seconds\n", elapsed6);
+    }
+
+
     fclose(input_file);
 }
 
