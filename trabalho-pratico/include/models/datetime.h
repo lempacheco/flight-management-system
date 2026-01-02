@@ -14,4 +14,6 @@ int get_hour(char []);
 int get_minute(char []);
 
 
+int datetime_diff(char d1[], char d2[]);
+
 #endif

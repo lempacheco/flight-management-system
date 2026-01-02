@@ -2,11 +2,9 @@
 
 CC = gcc
 
-# Optimization / release flags
-OPT_FLAGS = -O2 -march=native -flto -pipe
-
+OPT_FLAGS = -O3 -march=native -mtune=native -flto -DNDEBUG -fno-plt -pipe
 CFLAGS = -Wall -Wextra -pedantic $(OPT_FLAGS)
-CFLAGS_DEBUG = -Wall -Wextra -pedantic -O0 -fsanitize=address,undefined -fno-omit-frame-pointer -g
+CFLAGS_DEBUG = -Wall -Wextra -pedantic -O2 -fsanitize=address,undefined -fno-omit-frame-pointer -g
 
 # Profile flags (gprof)
 CFLAGS_PROFILE = -pg -O2

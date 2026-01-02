@@ -10,7 +10,7 @@ int get_year(char value[]){
 }
 
 int get_month(char value[]){
-    if (strlen(value) == 4) return -1;
+    if (strlen(value) == 4) return 0;
 
     char temp[3];
     strncpy(temp, value+5, 2);
@@ -19,7 +19,7 @@ int get_month(char value[]){
 }
 
 int get_day(char value[]){
-    if (strlen(value) == 4) return -1;
+    if (strlen(value) == 4) return 0;
 
     char temp[3];
     snprintf(temp, 3, "%s", value+8);
@@ -27,7 +27,7 @@ int get_day(char value[]){
 }
 
 int get_hour(char value[]){
-    if (strlen(value) != 16) return -1;
+    if (strlen(value) != 16) return 0;
 
     char temp[3];
     snprintf(temp, 3, "%s", value+11);
@@ -35,7 +35,7 @@ int get_hour(char value[]){
 }
 
 int get_minute(char value[]){
-    if (strlen(value) != 16) return -1;
+    if (strlen(value) != 16) return 0;
 
     char temp[3];
     snprintf(temp, 3, "%s", value+14);
@@ -87,3 +87,18 @@ int datetime_cmp(char d1 [], char d2[]){ //returns 1 if d1 is more recent, -1 if
     return 0;
 }
 
+long long int datetime_to_minutes(char d[]){
+    if (!d) return -1;
+
+    long long int total = (long long int)get_year(d)*365*12*30*60 +
+                            (long long int)get_month(d)*12*30*60 +
+                            (long long int)get_day(d)*30*60 +
+                            (long long int)get_hour(d)*60 +
+                            (long long int)get_minute(d);
+
+    return total;
+}
+
+int datetime_diff(char d1[], char d2[]){
+    return llabs(datetime_to_minutes(d1)-datetime_to_minutes(d2));
+}
