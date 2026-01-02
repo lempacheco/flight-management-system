@@ -16,5 +16,5 @@ int validate_aircraft_id(char* id){
 int validate_aircraft(char **attributes, int size_attributes) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
-    return (validate_datetime_value(attributes[3], "year"));
+    return (validate_datetime_value(attributes[3]));
 }

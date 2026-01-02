@@ -18,7 +18,7 @@ gboolean count_in_range(gpointer key, gpointer value, gpointer user_data){
     return FALSE; // continue iteration
 }
 
-void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
+void query3(char initial_date[], char final_date[], FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
     GHashTable* flights_by_airport = get_all_flights_by_airport(flight_manager);
     GHashTable* airport_ht = get_all_airports_by_id(airport_manager);
 
@@ -33,8 +33,6 @@ void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_
 
     char* best_airport = NULL;
     int max_count = 0;
-    const char* start = get_datetime_value(initial_date);
-    const char* end = get_datetime_value(final_date);
 
     g_hash_table_iter_init(&iter, flights_by_airport);
     while (g_hash_table_iter_next(&iter, &key, &value)) {
@@ -42,8 +40,8 @@ void query3(Datetime* initial_date, Datetime* final_date, FlightManager* flight_
         GTree* tree = (GTree*)value;
 
         DateRangeCounter drc = {
-            .start = start,
-            .end = end,
+            .start = initial_date,
+            .end = final_date,
             .total = 0
         };
         g_tree_foreach(tree, count_in_range, &drc);

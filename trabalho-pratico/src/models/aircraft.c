@@ -4,7 +4,7 @@ typedef struct aircraft {
 	const char* identifier;
 	const char* manufacturer;
 	const char* model;
-	Datetime* year;
+	char year[5];
 	int capacity;
 	int range;
     int q2_flight_count; // nº de voos não cancelados
@@ -17,12 +17,12 @@ Aircraft* initialize_aircraft(){
     aircraft->identifier = NULL;
     aircraft->manufacturer = NULL;
     aircraft->model = NULL;
+    aircraft->year[0] = '\0';
 
     return aircraft;
 }
 
 Aircraft* create_aircraft(char** attributes){
-    Datetime* year = create_datetime(attributes[3], YEAR);
 
     Aircraft* new_aircraft = initialize_aircraft();
     if (!new_aircraft){
@@ -34,7 +34,7 @@ Aircraft* create_aircraft(char** attributes){
     set_aircraft_identifier(new_aircraft, attributes[0]);
     set_aircraft_manufacturer(new_aircraft, attributes[1]);
     set_aircraft_model(new_aircraft, attributes[2]);
-    set_aircraft_year(new_aircraft,year);
+    set_aircraft_year(new_aircraft, attributes[3]);
     set_aircraft_capacity(new_aircraft,atoi(attributes[4]));
     set_aircraft_range(new_aircraft,atoi(attributes[5]));
 
@@ -55,8 +55,8 @@ const char* get_aircraft_model(Aircraft* aircraft){
     return aircraft->model;
 }
 
-int get_aircraft_year(Aircraft* aircraft){
-    return atoi(get_datetime_value(aircraft->year));
+char* get_aircraft_year(Aircraft* aircraft){
+    return aircraft->year;
 }
 
 int get_aircraft_capacity(Aircraft* aircraft){
@@ -87,8 +87,8 @@ void set_aircraft_model(Aircraft* aircraft, const char* model){
 	aircraft->model = strdup(model);
 }
 
-void set_aircraft_year(Aircraft* aircraft, Datetime* year){
-    aircraft->year = year;
+void set_aircraft_year(Aircraft* aircraft, char year[]){
+    snprintf(aircraft->year, 5, "%s", year);
 }
 
 void set_aircraft_capacity(Aircraft* aircraft, int capacity){
@@ -113,7 +113,6 @@ void destroy_aircraft(Aircraft* aircraft){
     free((void*)aircraft->identifier);
     free((void*)aircraft->manufacturer);
     free((void*)aircraft->model);
-    destroy_datetime(aircraft->year);
 
     free(aircraft);
 }

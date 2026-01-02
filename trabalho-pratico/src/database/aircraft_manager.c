@@ -21,7 +21,6 @@ void add_aircraft(AircraftManager* aircraft_manager, Aircraft* aircraft){
     g_hash_table_insert(aircraft_manager->aircraft_by_id, id, aircraft);
 }
 
-
 GHashTable* get_all_aircrafts_by_id(AircraftManager* aircraft_manager){
     return aircraft_manager->aircraft_by_id;
 }

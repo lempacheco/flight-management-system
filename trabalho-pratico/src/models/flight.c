@@ -2,10 +2,10 @@
 
 typedef struct flight{
     char flight_id[9];
-    Datetime* departure;
-    Datetime* actual_departure;
-    Datetime* arrival;
-    Datetime* actual_arrival;
+    char departure[17];
+    char actual_departure[17];
+    char arrival[17];
+    char actual_arrival[17];
     int gate;
     FlightStatus status;
     char origin[4];
@@ -30,21 +30,18 @@ Flight* create_flight(char **attributes){
     else status=CANCELLED;
 
     int gate = atoi(attributes[5]);
-    Datetime* departure = create_datetime(attributes[1], DATETIME);
-    Datetime* arrival = create_datetime(attributes[3], DATETIME);
 
-    Datetime* actual_departure = NULL;
-    Datetime* actual_arrival = NULL;
     if (status != CANCELLED){
-        actual_departure = create_datetime(attributes[2], DATETIME);
-        actual_arrival   = create_datetime(attributes[4], DATETIME);
+        set_flight_actual_departure(new_flight, attributes[2]);
+        set_flight_actual_arrival(new_flight, attributes[4]);
+    } else {
+        set_flight_actual_departure(new_flight, "\0");
+        set_flight_actual_arrival(new_flight, "\0");
     }
 
     set_flight_id(new_flight, attributes[0]);
-	set_flight_departure(new_flight, departure);
-	set_flight_actual_departure(new_flight, actual_departure);
-	set_flight_arrival(new_flight, arrival);
-	set_flight_actual_arrival(new_flight, actual_arrival);
+	set_flight_departure(new_flight,  attributes[1]);
+	set_flight_arrival(new_flight, attributes[3]);
 	set_flight_gate(new_flight, gate);
 	set_flight_status(new_flight, status);
 	set_flight_origin(new_flight, attributes[7]);
@@ -61,20 +58,20 @@ void set_flight_id(Flight* flight, char id[]){
     snprintf(flight->flight_id, 9, "%s", id);
 }
 
-void set_flight_departure(Flight* flight, Datetime* departure){
-    flight->departure = departure;
+void set_flight_departure(Flight* flight, char departure[]){
+    snprintf(flight->departure, 17, "%s", departure);
 }
 
-void set_flight_actual_departure(Flight* flight, Datetime* actual_departure){
-    flight->actual_departure = actual_departure;
+void set_flight_actual_departure(Flight* flight, char actual_departure[]){
+    snprintf(flight->actual_departure, 17, "%s", actual_departure);
 }
 
-void set_flight_arrival(Flight* flight, Datetime* arrival){
-    flight->arrival = arrival;
+void set_flight_arrival(Flight* flight, char arrival[]){
+    snprintf(flight->arrival, 17, "%s", arrival);
 }
 
-void set_flight_actual_arrival(Flight* flight, Datetime* actual_arrival){
-    flight->actual_arrival = actual_arrival;
+void set_flight_actual_arrival(Flight* flight, char actual_arrival[]){
+    snprintf(flight->actual_arrival, 17, "%s", actual_arrival);
 }
 
 void set_flight_gate(Flight* flight, int gate){
@@ -120,19 +117,19 @@ char* get_flight_id(Flight* flight){
     return flight->flight_id;
 }
 
-Datetime* get_flight_departure(Flight* flight){
+char* get_flight_departure(Flight* flight){
     return flight->departure;
 }
 
-Datetime* get_flight_actual_departure(Flight* flight){
+char* get_flight_actual_departure(Flight* flight){
     return flight->actual_departure;
 }
 
-Datetime* get_flight_arrival(Flight* flight){
+char* get_flight_arrival(Flight* flight){
     return flight->arrival;
 }
 
-Datetime* get_flight_actual_arrival(Flight* flight){
+char* get_flight_actual_arrival(Flight* flight){
     return flight->actual_arrival;
 }
 
@@ -166,21 +163,9 @@ const char* get_flight_airline(Flight* flight){
  */
 /* DESTROY */
 void destroy_flight(Flight* flight){
-    destroy_datetime(flight->departure);
-    if (flight->actual_departure) destroy_datetime(flight->actual_departure);
-    destroy_datetime(flight->arrival);
-    if (flight->actual_arrival) destroy_datetime(flight->actual_arrival);
+
 	free((void*)flight->airline);
-	//free((void*)flight->tracking_url);
+
 
 	free(flight);
-}
-
-void print_flight(Flight* flight){
-    printf("%s; %d; %d; %s; %s; %s; %s", flight->flight_id, flight->gate, flight->status, flight->origin, flight->destination, flight->aircraft, flight->airline);
-    print_datetime_value(flight->departure);
-    print_datetime_value(flight->actual_departure);
-    print_datetime_value(flight->arrival);
-    print_datetime_value(flight->actual_arrival);
-    printf("\n");
 }

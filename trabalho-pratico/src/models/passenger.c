@@ -5,7 +5,7 @@ typedef struct passenger {
 	char document_number[10]; // 9 digits + '\0'
 	const char* first_name;
 	const char* last_name;
-	Datetime* dob;
+	char dob[11];
 	const char* nationality;
 	Gender gender;
 	const char* email;
@@ -19,13 +19,12 @@ Passenger* create_passenger (char** attributes) {
 	Passenger* passenger = initialize_passenger();
 
 	Gender gender = string_to_gender(attributes[5]);
-	Datetime* date = create_datetime(attributes[3], DATE);
 
 	set_passenger_doc_number(passenger, attributes[0]);
 	set_passenger_first_name(passenger, attributes[1]);
 	set_passenger_last_name(passenger, attributes[2]);
-	set_passenger_dob(passenger, date);
-	set_passenger_nationality(passenger, attributes[4]); 
+	set_passenger_dob(passenger, attributes[3]);
+	set_passenger_nationality(passenger, attributes[4]);
 	set_passenger_gender(passenger, gender);
 	// set_passenger_email(passenger, attributes[6]); -- eliminar
 	// set_passenger_phone(passenger, attributes[7]); -- eliminar
@@ -42,7 +41,7 @@ Passenger* initialize_passenger(){
 	passenger->document_number[0] = '\0';
 	passenger->first_name = NULL;
 	passenger->last_name = NULL;
-	passenger->dob = NULL;
+	passenger->dob[0] = '\0';
 	passenger->nationality = NULL;
 	passenger->email = NULL;
 	passenger->phone = NULL;
@@ -66,7 +65,7 @@ const char* get_passenger_last_name (Passenger* passenger){
 	return passenger->last_name;
 }
 
-Datetime* get_passenger_dob (Passenger* passenger){
+char* get_passenger_dob (Passenger* passenger){
 	return passenger->dob;
 }
 
@@ -113,8 +112,8 @@ void set_passenger_last_name (Passenger* passenger, const char* new_value){
 	passenger->last_name = strdup(new_value);
 }
 
-void set_passenger_dob (Passenger* passenger, Datetime* new_value){
-	passenger->dob = new_value;
+void set_passenger_dob (Passenger* passenger, char new_value[]){
+    snprintf(passenger->dob, 11, "%s", new_value);
 }
 
 void set_passenger_nationality (Passenger* passenger, const char* new_value){
@@ -162,8 +161,6 @@ void destroy_passenger(Passenger* passenger){
 	free((void*)passenger->phone);
 	free((void*)passenger->address);
 	free((void*)passenger->photo);
-	if (passenger->dob)
-        destroy_datetime(passenger->dob);
 
 	free(passenger);
 }

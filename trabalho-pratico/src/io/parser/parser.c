@@ -70,12 +70,22 @@ void parse_model(const char* datasets_directory,
     FILE* dataset_file = open_file(dataset_path, "r");
     FILE* errors_file = open_file(errors_path, "w");
 
+    // I/O mais rápido (importante em datasets grandes)
+    setvbuf(dataset_file, NULL, _IOFBF, 16<<20);
+    setvbuf(errors_file,  NULL, _IOFBF, 8<<20);
+
     char line[max_line_size];
 	  char* tokens[n_tokens];
 
 	  //skip headers of the file
 	  char* result = fgets(line, max_line_size, dataset_file);
 	  fprintf(errors_file, "%s", result);
+
+    AircraftManager* aircraft_manager = get_aircraft_manager(db);
+    AirportManager* airport_manager = get_airport_manager(db);
+    PassengerManager* passenger_manager = get_passenger_manager(db);
+    ReservationManager* reservation_manager = get_reservation_manager(db);
+    FlightManager* flight_manager = get_flight_manager(db);
 
 	//parse file
 	  while ((result = fgets(line, max_line_size, dataset_file))) {
@@ -88,13 +98,13 @@ void parse_model(const char* datasets_directory,
 		    case AIRCRAFT:
 				if ((valid = validate_aircraft(tokens, n_tokens))){
                     Aircraft* new_aircraft = create_aircraft(tokens);
-                    add_aircraft(get_aircraft_manager(db), new_aircraft);
+                    add_aircraft(aircraft_manager, new_aircraft);
 				}
 				break;
 			case AIRPORT:
     			if ((valid = validate_airport(tokens, n_tokens))){
                         Airport* new_airport = create_airport(tokens);
-                        add_airport(get_airport_manager(db), new_airport);
+                        add_airport(airport_manager, new_airport);
     			}
           		break;
             case FLIGHT:
@@ -106,14 +116,14 @@ void parse_model(const char* datasets_directory,
                 }
                 if (valid){
                     Flight* new_flight = create_flight(tokens);
-                    add_flight(get_flight_manager(db), new_flight);
+                    add_flight(flight_manager, new_flight);
 
                     // construct q2_flight_count
 
                     if (get_flight_status(new_flight) != CANCELLED) {
                       const char* flight_aircraft = get_flight_aircraft(new_flight);
                       if(flight_aircraft){
-                        Aircraft* a = get_aircraft_by_id(get_aircraft_manager(db), flight_aircraft);
+                        Aircraft* a = get_aircraft_by_id(aircraft_manager, flight_aircraft);
                         if (a){
                           inc_q2_flight_count(a);
                         }
@@ -124,27 +134,27 @@ void parse_model(const char* datasets_directory,
 			case PASSENGER:
     			if ((valid = validate_passenger(tokens, n_tokens))){
                         Passenger* new_passenger = create_passenger(tokens);
-                        add_passenger(get_passenger_manager(db), new_passenger);
+                        add_passenger(passenger_manager, new_passenger);
     			}
                 break;
             case RESERVATION:
-                if ((valid = validate_reservation(tokens, n_tokens, get_passenger_manager(db), get_flight_manager(db)))){
+                if ((valid = validate_reservation(tokens, n_tokens, passenger_manager, flight_manager))){
                     Reservation* new_reservation = create_reservation(tokens);
-                    Passenger* p = get_passenger_by_id(get_passenger_manager(db), get_reservation_document_number(new_reservation));
+                    Passenger* p = get_passenger_by_id(passenger_manager, get_reservation_document_number(new_reservation));
                     set_q6_reservation_nationality(new_reservation, get_passenger_nationality(p));
-                    add_reservation(get_reservation_manager(db), new_reservation);
+                    add_reservation(reservation_manager, new_reservation);
 
                     char* fid1 = get_reservation_flight_id1(new_reservation);
                     if(fid1[0]) {
-                      Flight* flight = get_flight_by_id(get_flight_manager(db), fid1);
+                      Flight* flight = get_flight_by_id(flight_manager, fid1);
 
                       if(flight){
-                        Datetime* departure = get_flight_departure(flight);
+                        char* departure = get_flight_departure(flight);
                         char* week_key = get_week_by_datetime(departure);
                         char* doc = get_reservation_document_number(new_reservation);
                         float price = get_reservation_price(new_reservation);
 
-                        update_week(get_reservation_manager(db), doc, price, week_key);
+                        update_week(reservation_manager, doc, price, week_key);
 
                       }
                     }
@@ -177,8 +187,8 @@ int parse_command(char* line, char* tokens[], int num_tokens){
 	return token_count;
 }
 
-char* get_week_by_datetime(Datetime* departure){
-  if (!departure || !get_datetime_value(departure)) return NULL;
+char* get_week_by_datetime(char departure[]){
+  if (departure[0] == '\0') return NULL;
 
   int year  = get_year(departure);
   int month = get_month(departure);
@@ -196,7 +206,7 @@ char* get_week_by_datetime(Datetime* departure){
       return NULL;
   }
 
-  int wday = TM.tm_wday; // 0 = domingo
+  int wday = TM.tm_wday; // 0 = sunday
 
   TM.tm_mday -= wday;
 
@@ -204,15 +214,15 @@ char* get_week_by_datetime(Datetime* departure){
     return NULL;
   }
 
-  char *domingo = malloc(20);
-  if (!domingo) return NULL;
+  char *sunday = malloc(20);
+  if (!sunday) return NULL;
 
-  snprintf(domingo, 20, "%04d-%02d-%02d",
+  snprintf(sunday, 20, "%04d-%02d-%02d",
            TM.tm_year + 1900,
            TM.tm_mon + 1,
            TM.tm_mday);
 
-  return domingo;
+  return sunday;
 
 }
 

@@ -31,7 +31,7 @@ char* trim_quotes_and_newlines(char* line);
 int parse_command(char* line, char* tokens[], int num_tokens);
 
 // AUX
-char* get_week_by_datetime(Datetime*);
+char* get_week_by_datetime(char []);
 void update_week(ReservationManager*, const char*, float, char*);
 
 

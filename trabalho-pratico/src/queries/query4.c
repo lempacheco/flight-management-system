@@ -39,9 +39,10 @@ void insert_top10(Top10* top, char* doc, float total){
 }
 
 
-/* helper: converte Datetime (tipo DATE) em inteiro AAAAMMDD */
-int date_to_key(Datetime *d) {
-    if (!d || !get_datetime_value(d)) return 0;
+/* helper: converte char em inteiro AAAAMMDD */
+int date_to_key(char d[]) {
+    if (d[0] == '\0') return 0;
+
     int y = get_year(d);
     int m = get_month(d);
     int day = get_day(d);
@@ -56,9 +57,10 @@ int week_string_to_key(const char *week) {
     return y * 10000 + m * 100 + d;
 }
 
-int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
+int cmp_week_with_filters(char* week, char filter_d1[], char filter_d2[]){
     // Sem filtros -> aceita todas as semanas
-    if (!filter_d1 || !filter_d2) return 1;
+    if (!filter_d1 || filter_d1[0] == '\0') return 1;
+    if (!filter_d2 || filter_d2[0] == '\0') return 1;
 
     if (!week || !*week) return 0;
 
@@ -96,7 +98,7 @@ int cmp_week_with_filters(char* week, Datetime* filter_d1, Datetime* filter_d2){
     return 1; // há interseção -> considera a semana inteira
 }
 
-void query4 (ReservationManager* reservation_manager, PassengerManager* passenger_manager, Datetime* fd1, Datetime* fd2, Passenger** passenger_result, int* count_top_10) {
+void query4 (ReservationManager* reservation_manager, PassengerManager* passenger_manager, char fd1[], char fd2[], Passenger** passenger_result, int* count_top_10) {
     if (!reservation_manager || !passenger_manager) return;
 
     GHashTable* count_passengers = g_hash_table_new_full(g_str_hash,

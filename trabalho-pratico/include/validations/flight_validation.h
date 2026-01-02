@@ -12,7 +12,7 @@
 int validate_flight(char**, int, AircraftManager*);
 int validate_flight_syntactic(char **, int);
 int validate_flight_id(char*);
-int validate_flight_datetime_value(char*,char*, int);
+int validate_flight_datetime_value(char [],char*, int);
 int validate_flight_gate(char*);
 int validate_flight_status(char*);
 int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager);

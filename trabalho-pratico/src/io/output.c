@@ -113,7 +113,7 @@ char* format_output_query4 (Passenger** passenger, int* count_top_10, char separ
                                                         separator,
                                                         get_passenger_last_name(*passenger),
                                                         separator,
-                                                        get_datetime_value(get_passenger_dob(*passenger)),
+                                                        get_passenger_dob(*passenger),
                                                         separator,
                                                         get_passenger_nationality(*passenger),
                                                         separator,

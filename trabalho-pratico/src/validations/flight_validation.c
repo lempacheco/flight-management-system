@@ -34,13 +34,13 @@ int validate_flight_id(char* id){
     return r;
 }
 
-int validate_flight_datetime_value(char* value, char* status, int isActual){
+int validate_flight_datetime_value(char value [], char* status, int isActual){
     if (!strcmp(value, "N/A")){
         if (!strcmp(status, "Cancelled") && isActual) return 1;
         else return 0;
     }
 
-    return validate_datetime_value(value, "datetime");
+    return validate_datetime_value(value);
 }
 
 int validate_flight_gate(char* gate){
@@ -76,9 +76,9 @@ int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
     }
 
     //arrival and actual arrival can't be older than departure and actual departure, respectively
-    if (datetime_cmp_from_string(departure, arrival, 1, 1) >= 0) return 0; //PROBLEMA AQUI
+    if (datetime_cmp(departure, arrival) >= 0) return 0; //PROBLEMA AQUI
     if ((strcmp(actual_departure, "N/A") != 0) && (strcmp(actual_arrival, "N/A") != 0))
-        if (datetime_cmp_from_string(actual_departure, actual_arrival, 1, 1) >= 0) return 0;
+        if (datetime_cmp(actual_departure, actual_arrival) >= 0) return 0;
 
     //aircraft should be an existing aircraft
     Aircraft* aircraft_exists = g_hash_table_lookup(get_all_aircrafts_by_id(aircraft_manager), attributes[9]);
@@ -87,8 +87,8 @@ int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
     //if status is delayed actual departure and actual arrival have to be more recent than departure and arrival, respectively
     if (strcmp(status, "Delayed")==0){
         if (actual_departure && actual_arrival){
-            if (datetime_cmp_from_string(actual_departure, departure, 1, 1) <= 0) return 0;
-            if (datetime_cmp_from_string(actual_arrival, arrival, 1, 1) <= 0) return 0;
+            if (datetime_cmp(actual_departure, departure) <= 0) return 0;
+            if (datetime_cmp(actual_arrival, arrival) <= 0) return 0;
         }else return 0;//actual_departure and actual_arrival shouldnt be NULL with DELAYED status
     }
 

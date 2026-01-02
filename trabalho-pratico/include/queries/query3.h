@@ -9,9 +9,7 @@
 
 typedef struct q3Data Q3Data;
 
-void query3(Datetime*, Datetime*, FlightManager*, AirportManager*, Airport**, int*);
+void query3(char [], char [], FlightManager*, AirportManager*, Airport**, int*);
 void count_origins(gpointer, gpointer, gpointer);
-void max_count(gpointer key, gpointer value, gpointer user_data);
-void print_query3(Airport*, int, const char*);
 
 #endif

@@ -180,8 +180,6 @@ void execute_query3(Database *db, char **tokens, char *result_path, int count, c
 {
     if (count == 3)
     {
-        Datetime *d1 = create_datetime(tokens[1], DATE);
-        Datetime *d2 = create_datetime(tokens[2], DATE);
         AirportManager *airport_manager = get_airport_manager(db);
         FlightManager *flight_manager = get_flight_manager(db);
 
@@ -189,15 +187,13 @@ void execute_query3(Database *db, char **tokens, char *result_path, int count, c
         *result_airport = NULL;
         int *result_count = malloc(sizeof(int));
 
-        query3(d1, d2, flight_manager, airport_manager, result_airport, result_count);
+        query3(tokens[1], tokens[2], flight_manager, airport_manager, result_airport, result_count);
         char *result = format_output_query3(result_airport, result_count, separator);
         write_to_result_file(result, result_path);
 
         free(result);
         free(result_count);
         free(result_airport);
-        destroy_datetime(d1);
-        destroy_datetime(d2);
     }
 }
 
@@ -216,12 +212,8 @@ void execute_query4(Database *db, char **tokens, char *result_path, int count, c
     }
     else if (count == 3)
     {
-        Datetime *fd1 = create_datetime(tokens[1], DATE);
-        Datetime *fd2 = create_datetime(tokens[2], DATE);
-        query4(reservation_manager, passenger_manager, fd1, fd2, result_passenger, count_top_10);
+        query4(reservation_manager, passenger_manager, tokens[1], tokens[2], result_passenger, count_top_10);
 
-        destroy_datetime(fd1);
-        destroy_datetime(fd2);
     }
 
     char *result = format_output_query4(result_passenger, count_top_10, separator);

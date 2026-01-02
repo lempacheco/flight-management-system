@@ -501,16 +501,13 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                 ask_and_read_input("Data inicial (YYYY-MM-DD):", d1_buf, sizeof(d1_buf));
                 ask_and_read_input("Data final   (YYYY-MM-DD):", d2_buf, sizeof(d2_buf));
 
-                Datetime *d1 = create_datetime(d1_buf, DATE);
-                Datetime *d2 = create_datetime(d2_buf, DATE);
-
                 AirportManager *airport_manager = get_airport_manager(db);
                 FlightManager  *flight_manager  = get_flight_manager(db);
 
                 Airport *result_airport = NULL;
                 int result_count = 0;
 
-                query3(d1, d2, flight_manager, airport_manager,
+                query3(d1_buf, d2_buf, flight_manager, airport_manager,
                        &result_airport, &result_count);
 
                 char *out = format_output_query3(&result_airport,
@@ -524,27 +521,20 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                     free(out);
                 }
 
-                destroy_datetime(d1);
-                destroy_datetime(d2);
                 break;
             }
 
             case 4: {
                 char filter_buf[8];
-                Datetime *fd1 = NULL;
-                Datetime *fd2 = NULL;
 
                 ask_and_read_input("Filtrar por intervalo de datas? (s/n)", filter_buf, sizeof(filter_buf));
 
+                char d1_buf[32];
+                char d2_buf[32];
                 if (filter_buf[0] == 's' || filter_buf[0] == 'S') {
-                    char d1_buf[32];
-                    char d2_buf[32];
 
                     ask_and_read_input("Data inicial (YYYY-MM-DD):", d1_buf, sizeof(d1_buf));
                     ask_and_read_input("Data final   (YYYY-MM-DD):", d2_buf, sizeof(d2_buf));
-
-                    fd1 = create_datetime(d1_buf, DATE);
-                    fd2 = create_datetime(d2_buf, DATE);
                 }
 
                 ReservationManager *reservation_manager = get_reservation_manager(db);
@@ -555,8 +545,8 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
                 query4(reservation_manager,
                        passenger_manager,
-                       fd1,
-                       fd2,
+                       d1_buf,
+                       d2_buf,
                        &result_passenger,
                        &count_top_10);
 
@@ -571,8 +561,6 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                     free(out);
                 }
 
-                if (fd1) destroy_datetime(fd1);
-                if (fd2) destroy_datetime(fd2);
                 break;
             }
 

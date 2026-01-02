@@ -6,6 +6,6 @@
 #include <stdlib.h>
 #include "../../include/models/datetime.h"
 
-int validate_datetime_value(char* value, char* type);
+int validate_datetime_value(char []);
 
 #endif

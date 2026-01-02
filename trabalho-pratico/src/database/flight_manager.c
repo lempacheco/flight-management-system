@@ -36,25 +36,23 @@ void add_flight(FlightManager* flight_manager, Flight* flight){
     char* id = g_strdup(get_flight_id(flight));
     g_hash_table_insert(flight_manager->flight_by_id, id, flight);
 
-    Datetime* ad = get_flight_actual_departure(flight);
-    if (ad){
+    char* ad = get_flight_actual_departure(flight);
+    if (ad[0]){
         char* code = get_flight_origin(flight); // airport code
-        const char* adv = get_datetime_value(ad);
         GTree* tree = g_hash_table_lookup(flight_manager->flights_by_airport, code);
         if (!tree){
             tree = g_tree_new_full(compare_strings_with_data, NULL, g_free, NULL);
             g_hash_table_insert(flight_manager->flights_by_airport, g_strdup(code), tree);
         }
 
-        gpointer count = g_tree_lookup(tree, adv);
+        gpointer count = g_tree_lookup(tree, ad);
         if (!count){
-            g_tree_insert(tree, g_strdup(adv), GINT_TO_POINTER(1));
+            g_tree_insert(tree, g_strdup(ad), GINT_TO_POINTER(1));
         }else{
-            g_tree_insert(tree, g_strdup(adv), GINT_TO_POINTER(GPOINTER_TO_INT(count)+1));
+            g_tree_insert(tree, g_strdup(ad), GINT_TO_POINTER(GPOINTER_TO_INT(count)+1));
         }
     }
 }
-
 
 GHashTable* get_all_flights_by_id(FlightManager* flight_manager){
     return flight_manager->flight_by_id;

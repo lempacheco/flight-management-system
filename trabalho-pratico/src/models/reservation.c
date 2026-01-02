@@ -22,6 +22,8 @@ Reservation* initialize_reservation(){
     reservation->document_number[0]='\0';
     reservation->seat[0]='\0';
 
+    reservation->q6_nationality = NULL;
+
     return reservation;
 }
 
@@ -96,7 +98,7 @@ const char* get_q6_reservation_nationality(Reservation* reservation){
 
 /* SETTERS */
 
-void set_reservation_id(Reservation* reservation, char* reservation_id){
+void set_reservation_id(Reservation* reservation, char reservation_id[]){
     snprintf(reservation->reservation_id, 11, "%s", reservation_id);
 }
 
@@ -118,7 +120,7 @@ void set_reservation_document_number(Reservation* reservation, char* document_nu
     snprintf(reservation->document_number, 10, "%s", document_number);
 }
 
-void set_reservation_seat(Reservation* reservation, char* seat){
+void set_reservation_seat(Reservation* reservation, char seat[]){
     snprintf(reservation->seat, 4, "%s", seat);
 }
 
@@ -135,6 +137,7 @@ void set_reservation_priority_boarding(Reservation* reservation, int priority_bo
 }
 
 void set_q6_reservation_nationality(Reservation* reservation, const char* nationality){
+    free((void*)reservation->q6_nationality);
     reservation->q6_nationality = strdup(nationality);
 }
 
@@ -142,6 +145,8 @@ void set_q6_reservation_nationality(Reservation* reservation, const char* nation
 
 void destroy_reservation(Reservation* reservation){
     if (!reservation) return;
+    free((void*)reservation->q6_nationality);
+
     free(reservation);
 }
 

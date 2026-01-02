@@ -1,11 +1,9 @@
 #include "../../include/validations/datetime_validation.h"
 
-int validate_datetime_value(char* value, char* type){
+int validate_datetime_value(char value[]){
     //validate length
 	int len = strlen(value);
-	if (len != 4 && (strcmp(type, "year")==0)) return 0;
-	else if (len != 10 && (strcmp(type, "date")==0)) return 0;
-	else if (len != 16 && (strcmp(type, "datetime")==0)) return 0;
+	if (len != 4 && len!= 10 && len !=16) return 0;
 
 	//characters
 	int i, r=1;
@@ -36,13 +34,13 @@ int validate_datetime_value(char* value, char* type){
 
 	int year, month=0, day=0, hour=0, minute=0;
 
-	year = get_year_from_string(value);
+	year = get_year(value);
 
 	if (year > t->tm_year + 1900) r=0;
 
 	if (len!=4){
-    	month = get_month_from_string(value);
-    	day = get_day_from_string(value);
+    	month = get_month(value);
+    	day = get_day(value);
 
 		if (month < 1 || month > 12) r=0;
 		if (day < 1 || day > 31) r=0;
@@ -51,8 +49,8 @@ int validate_datetime_value(char* value, char* type){
 		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) r=0;
 	}
 	if (len==16){
-    	hour = get_hour_from_string(value);
-    	minute = get_minute_from_string(value);
+    	hour = get_hour(value);
+    	minute = get_minute(value);
 
 		if (hour < 0 || hour > 23) r=0;
 		if (minute < 0 || minute > 59) r=0;
