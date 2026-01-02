@@ -41,4 +41,6 @@ int get_hour(Datetime*);
 int get_minute_from_string(const char* value);
 int get_minute(Datetime*);
 
+int datetime_diff(Datetime* d1, Datetime* d2);
+
 #endif

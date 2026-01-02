@@ -1,0 +1,287 @@
+diff --git a/trabalho-pratico/include/database/flight_manager.h b/trabalho-pratico/include/database/flight_manager.h
+index 738582c..ff41868 100644
+--- a/trabalho-pratico/include/database/flight_manager.h
++++ b/trabalho-pratico/include/database/flight_manager.h
+@@ -4,6 +4,7 @@
+ #include <glib.h>
+ #include "../models/flight.h"
+ 
++typedef struct delayedFlightsByAirline DelayedFlightsByAirline;
+ typedef struct flightManager FlightManager;
+ 
+ FlightManager* create_flight_manager();
+@@ -17,4 +18,12 @@ Flight* get_flight_by_id(FlightManager* fm, char* id);
+ GHashTable* get_all_flights_by_airport(FlightManager* fm);
+ GTree* get_flights_by_airport(FlightManager* fm, char*);
+ 
++GHashTable* get_all_delayed_flights_by_airline(FlightManager* flight_manager);
++DelayedFlightsByAirline* get_delayed_flight_by_airline(FlightManager* flight_manager, char* airline);
++int get_delayed_flight_by_airline_total_delay(DelayedFlightsByAirline* flight_manager);
++int get_delayed_flight_by_airline_delayed_flights(DelayedFlightsByAirline* flight_manager);
++GArray* get_all_airlines_avg_delay(FlightManager* flight_manager);
++int get_is_airlines_avg_delay_sorted(FlightManager* flight_manager);
++void set_is_airlines_avg_delay_sorted(FlightManager* flight_manager, int n);
++
+ #endif
+diff --git a/trabalho-pratico/include/io/output.h b/trabalho-pratico/include/io/output.h
+index 6470ddb..33a28f8 100644
+--- a/trabalho-pratico/include/io/output.h
++++ b/trabalho-pratico/include/io/output.h
+@@ -10,7 +10,8 @@
+ char* format_output_query1(Airport**, int*, int*, char);
+ char* format_output_query2(int*, Aircraft***, int**, char);
+ char* format_output_query3(Airport**, int*, char);
+-char* format_output_query4 (Passenger**, int*, char); 
++char* format_output_query4 (Passenger**, int*, char);
++char* format_output_query5(char**, int*, float*, int, char);
+ char* format_output_query6(char*, int*, char);
+ void write_to_result_file(char*, const char*);
+ 
+diff --git a/trabalho-pratico/include/models/datetime.h b/trabalho-pratico/include/models/datetime.h
+index e3d2272..661e4b0 100644
+--- a/trabalho-pratico/include/models/datetime.h
++++ b/trabalho-pratico/include/models/datetime.h
+@@ -41,4 +41,6 @@ int get_hour(Datetime*);
+ int get_minute_from_string(const char* value);
+ int get_minute(Datetime*);
+ 
++int datetime_diff(Datetime* d1, Datetime* d2);
++
+ #endif
+diff --git a/trabalho-pratico/include/queries/queries_utils.h b/trabalho-pratico/include/queries/queries_utils.h
+index c9fafa1..7f4a092 100644
+--- a/trabalho-pratico/include/queries/queries_utils.h
++++ b/trabalho-pratico/include/queries/queries_utils.h
+@@ -13,6 +13,7 @@
+ #include "query2.h"
+ #include "query3.h"
+ #include "query4.h"
++#include "query5.h"
+ #include "query6.h"
+ 
+ void execute_command(Database*, const char*);
+@@ -20,6 +21,7 @@ void execute_query1(Database*, char**, char*, int, char);
+ void execute_query2(Database*, char**, char*, int, char);
+ void execute_query3(Database*, char**, char*, int, char);
+ void execute_query4(Database*, char**, char*, int, char);
++void execute_query5(Database*, char**, char*, int, char);
+ void execute_query6(Database*, char**, char*, int, char);
+ 
+ 
+diff --git a/trabalho-pratico/src/database/flight_manager.c b/trabalho-pratico/src/database/flight_manager.c
+index 87a627a..4f9768e 100644
+--- a/trabalho-pratico/src/database/flight_manager.c
++++ b/trabalho-pratico/src/database/flight_manager.c
+@@ -1,10 +1,17 @@
+ #include "../../include/database/flight_manager.h"
+ #include "glib.h"
+-#include "glibconfig.h"
++
++typedef struct delayedFlightsByAirline{
++    int total_delay;
++    int delayed_flights;
++}DelayedFlightsByAirline;
+ 
+ typedef struct flightManager{
+     GHashTable* flight_by_id;
+-    GHashTable* flights_by_airport; // key: airport code, value: AVLTree*
++    GHashTable* flights_by_airport;
++    GHashTable* airlines_by_total_delayed_time;
++    GArray* airlines_avg_delay;
++    int is_airlines_avg_delay_sorted;
+ }FlightManager;
+ 
+ FlightManager* create_flight_manager(){
+@@ -24,6 +31,14 @@ FlightManager* create_flight_manager(){
+         (GDestroyNotify)g_tree_destroy
+     );
+ 
++    GHashTable* airline_by_total_delayed_time =
++        g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
++    flight_manager->airlines_by_total_delayed_time = airline_by_total_delayed_time;
++
++    GArray* airline_avg_delay = g_array_new(FALSE, FALSE, sizeof(DelayedFlightsByAirline));
++    flight_manager->airlines_avg_delay = airline_avg_delay;
++
++    flight_manager->is_airlines_avg_delay_sorted = 0;
+ 
+     return flight_manager;
+ }
+@@ -53,6 +68,29 @@ void add_flight(FlightManager* flight_manager, Flight* flight){
+             g_tree_insert(tree, g_strdup(adv), GINT_TO_POINTER(GPOINTER_TO_INT(count)+1));
+         }
+     }
++
++    if (get_flight_status(flight) == DELAYED) {
++        const char* airline = get_flight_airline(flight);
++        Datetime* actual_departure = get_flight_actual_departure(flight);
++        Datetime* departure = get_flight_departure(flight);
++
++        int delay = datetime_diff(actual_departure, departure);
++
++        DelayedFlightsByAirline* stats = g_hash_table_lookup(flight_manager->airlines_by_total_delayed_time, airline);
++        if (!stats) {
++            stats = malloc(sizeof(DelayedFlightsByAirline));
++            stats->delayed_flights = 1;
++            stats->total_delay = delay;
++            g_hash_table_insert(
++                flight_manager->airlines_by_total_delayed_time,
++                g_strdup(airline),
++                stats
++            );
++        }else{
++            stats->total_delay += delay;
++            stats->delayed_flights++;
++        }
++    }
+ }
+ 
+ 
+@@ -72,10 +110,38 @@ GTree* get_flights_by_airport(FlightManager* flight_manager, char* code){
+     return g_hash_table_lookup(flight_manager->flights_by_airport, code);
+ }
+ 
++GHashTable* get_all_delayed_flights_by_airline(FlightManager* flight_manager){
++    return flight_manager->airlines_by_total_delayed_time;
++}
++
++DelayedFlightsByAirline* get_delayed_flight_by_airline(FlightManager* flight_manager, char* airline){
++   return (DelayedFlightsByAirline*)g_hash_table_lookup(flight_manager->airlines_by_total_delayed_time, airline);
++}
++
++int get_delayed_flight_by_airline_total_delay(DelayedFlightsByAirline* r){
++    return r->total_delay;
++}
++
++int get_delayed_flight_by_airline_delayed_flights(DelayedFlightsByAirline* r){
++    return r->delayed_flights;
++}
++
++GArray* get_all_airlines_avg_delay(FlightManager* flight_manager){
++    return flight_manager->airlines_avg_delay;
++}
++
++int get_is_airlines_avg_delay_sorted(FlightManager* flight_manager){
++    return flight_manager->is_airlines_avg_delay_sorted;
++}
++
++void set_is_airlines_avg_delay_sorted(FlightManager* flight_manager, int n){
++    flight_manager->is_airlines_avg_delay_sorted = n;
++}
+ 
+ void destroy_flight_manager(FlightManager* flight_manager){
+     g_hash_table_destroy(flight_manager->flight_by_id);
+     g_hash_table_destroy(flight_manager->flights_by_airport);
++    g_hash_table_destroy(flight_manager->airlines_by_total_delayed_time);
+ 
+     free(flight_manager);
+ }
+diff --git a/trabalho-pratico/src/io/output.c b/trabalho-pratico/src/io/output.c
+index 6727b69..c414314 100644
+--- a/trabalho-pratico/src/io/output.c
++++ b/trabalho-pratico/src/io/output.c
+@@ -122,6 +122,33 @@ char* format_output_query4 (Passenger** passenger, int* count_top_10, char separ
+     return result;
+ }
+ 
++char* format_output_query5(char** result_airlines, int* result_delays_count, float* result_avg_delays, int n, char separator){
++    int i, n_chars_written_last = 0, n_chars_written_total = 0, all_newlines=1;
++
++    char* result = malloc(sizeof(char)*5000);
++    if (!result_airlines || !result_avg_delays){
++        snprintf(result, 5000, "%s", "\n");
++        return result;
++    }
++
++    for (i=0;i<n;i++){
++        all_newlines = 0;
++        n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "%s%c%d%c%.3f\n",
++                                                    result_airlines[i],
++                                                    separator,
++                                                    result_delays_count[i],
++                                                    separator,
++                                                    result_avg_delays[i]
++                                                    );
++        n_chars_written_total += n_chars_written_last;
++    }
++
++    if (all_newlines){
++        snprintf(result, 5000, "\n");
++    }
++    return result;
++}
++
+ char* format_output_query6(char* code, int* arrival_count, char separator){
+     char* result = malloc(sizeof(char)*300);
+     if (!code || !arrival_count){
+@@ -147,4 +174,4 @@ void write_to_result_file(char* result, const char* result_path){
+ 
+     fprintf(result_file, "%s", result);
+     fclose(result_file);
+-}
+\ No newline at end of file
++}
+diff --git a/trabalho-pratico/src/models/datetime.c b/trabalho-pratico/src/models/datetime.c
+index 298b84b..fb1ae6b 100644
+--- a/trabalho-pratico/src/models/datetime.c
++++ b/trabalho-pratico/src/models/datetime.c
+@@ -155,6 +155,20 @@ int datetime_cmp(Datetime* d1, Datetime* d2){
+     else return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
+ }
+ 
++int datetime_to_minutes(Datetime* d){
++    if (!d) return -1;
++
++    return (get_year(d) +
++            get_month(d) +
++            get_day(d) +
++            get_hour(d) +
++            get_minute(d));
++}
++
++int datetime_diff(Datetime* d1, Datetime* d2){
++    return abs(datetime_to_minutes(d1)-datetime_to_minutes(d2));
++}
++
+ void print_datetime_value(Datetime* datetime){
+     if (datetime){
+         if (datetime->value)
+diff --git a/trabalho-pratico/src/queries/queries_utils.c b/trabalho-pratico/src/queries/queries_utils.c
+index 9a22000..83d59df 100644
+--- a/trabalho-pratico/src/queries/queries_utils.c
++++ b/trabalho-pratico/src/queries/queries_utils.c
+@@ -83,6 +83,7 @@ void execute_command(Database *db, const char *input_path)
+                         clock_gettime(CLOCK_REALTIME, &start5);
+                         current_query++;
+                     }
++                    execute_query5(db, tokens, result_filename, count, separator);
+                     break;
+                 case '6':
+                     if (current_query == 5){
+@@ -232,6 +233,26 @@ void execute_query4(Database *db, char **tokens, char *result_path, int count, c
+     free(result_passenger);
+ }
+ 
++void execute_query5(Database* db, char** tokens, char* result_path, int count, char separator){
++    int i;
++    FlightManager *flight_manager = get_flight_manager(db);
++    char** result_airlines;
++    int* result_delay_count;
++    float* result_avg_delays;
++    int n = atoi(tokens[1]);
++
++    query5(flight_manager, n, &result_airlines, &result_delay_count, &result_avg_delays);
++
++    char* result = format_output_query5(result_airlines, result_delay_count, result_avg_delays, n, separator);
++    write_to_result_file(result, result_path);
++
++    free(result_avg_delays);
++    for (i=0; i<n; i++){
++        free(result_airlines[i]);
++    }
++    free(result_airlines);
++}
++
+ void execute_query6(Database *db, char **tokens, char *result_path, int count, char separator)
+ {
+     ReservationManager *reservation_manager = get_reservation_manager(db);

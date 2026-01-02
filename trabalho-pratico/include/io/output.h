@@ -10,7 +10,8 @@
 char* format_output_query1(Airport**, int*, int*, char);
 char* format_output_query2(int*, Aircraft***, int**, char);
 char* format_output_query3(Airport**, int*, char);
-char* format_output_query4 (Passenger**, int*, char); 
+char* format_output_query4 (Passenger**, int*, char);
+char* format_output_query5(char**, int*, float*, int, int, char);
 char* format_output_query6(char*, int*, char);
 void write_to_result_file(char*, const char*);
 

@@ -83,6 +83,7 @@ void execute_command(Database *db, const char *input_path)
                         clock_gettime(CLOCK_REALTIME, &start5);
                         current_query++;
                     }
+                    execute_query5(db, tokens, result_filename, count, separator);
                     break;
                 case '6':
                     if (current_query == 5){
@@ -230,6 +231,30 @@ void execute_query4(Database *db, char **tokens, char *result_path, int count, c
     free(result);
     free(count_top_10);
     free(result_passenger);
+}
+
+void execute_query5(Database* db, char** tokens, char* result_path, int count, char separator){
+    int i;
+    FlightManager *flight_manager = get_flight_manager(db);
+    char** result_airlines;
+    int* result_delay_count;
+    float* result_avg_delays;
+    int n = atoi(tokens[1]);
+    int len;
+
+    query5(flight_manager, n, &result_airlines, &result_delay_count, &result_avg_delays, &len);
+
+    char* result = format_output_query5(result_airlines, result_delay_count, result_avg_delays, n, len, separator);
+    write_to_result_file(result, result_path);
+
+    free(result_avg_delays);
+    free(result_delay_count);
+    for (i=0; i<n && i<len; i++){
+        free(result_airlines[i]);
+    }
+
+    free(result_airlines);
+    free(result);
 }
 
 void execute_query6(Database *db, char **tokens, char *result_path, int count, char separator)

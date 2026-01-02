@@ -155,6 +155,22 @@ int datetime_cmp(Datetime* d1, Datetime* d2){
     else return datetime_cmp_from_string(d1->value, d2->value, d1->type, d2->type);
 }
 
+long long int datetime_to_minutes(Datetime* d){
+    if (!d) return -1;
+
+    long long int total = (long long int)get_year(d)*365*12*30*60 +
+                            (long long int)get_month(d)*12*30*60 +
+                            (long long int)get_day(d)*30*60 +
+                            (long long int)get_hour(d)*60 +
+                            (long long int)get_minute(d);
+
+    return total;
+}
+
+int datetime_diff(Datetime* d1, Datetime* d2){
+    return llabs(datetime_to_minutes(d1)-datetime_to_minutes(d2));
+}
+
 void print_datetime_value(Datetime* datetime){
     if (datetime){
         if (datetime->value)

@@ -122,6 +122,33 @@ char* format_output_query4 (Passenger** passenger, int* count_top_10, char separ
     return result;
 }
 
+char* format_output_query5(char** result_airlines, int* result_delays_count, float* result_avg_delays, int n, int len, char separator){
+    int i, n_chars_written_last = 0, n_chars_written_total = 0, all_newlines=1;
+
+    char* result = malloc(sizeof(char)*5000);
+    if (!result_airlines || !result_avg_delays){
+        snprintf(result, 5000, "%s", "\n");
+        return result;
+    }
+
+    for (i=0;i<n && i<len;i++){
+        all_newlines = 0;
+        n_chars_written_last = snprintf(result+n_chars_written_total, 5000-n_chars_written_total, "%s%c%d%c%.3f\n",
+                                                    result_airlines[i],
+                                                    separator,
+                                                    result_delays_count[i],
+                                                    separator,
+                                                    result_avg_delays[i]
+                                                    );
+        n_chars_written_total += n_chars_written_last;
+    }
+
+    if (all_newlines){
+        snprintf(result, 5000, "\n");
+    }
+    return result;
+}
+
 char* format_output_query6(char* code, int* arrival_count, char separator){
     char* result = malloc(sizeof(char)*300);
     if (!code || !arrival_count){
