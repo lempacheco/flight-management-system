@@ -22,11 +22,6 @@ const char* get_passenger_first_name(Passenger*);
 const char* get_passenger_last_name(Passenger*);
 char* get_passenger_dob(Passenger*);
 const char* get_passenger_nationality(Passenger*);
-Gender get_passenger_gender(Passenger*);
-const char* get_passenger_email(Passenger*);
-const char* get_passenger_phone(Passenger*);
-const char* get_passenger_address(Passenger*);
-const char* get_passenger_photo(Passenger*);
 
 /* SETTERS */
 
@@ -35,18 +30,9 @@ void set_passenger_first_name(Passenger*, const char*);
 void set_passenger_last_name(Passenger*, const char*);
 void set_passenger_dob(Passenger*, char[]);
 void set_passenger_nationality(Passenger*, const char*);
-void set_passenger_gender(Passenger*, Gender);
-void set_passenger_email(Passenger*, const char*);
-void set_passenger_phone(Passenger*, const char*);
-void set_passenger_address(Passenger*, const char*);
-void set_passenger_photo(Passenger*, const char*);
 
 /* DESTROY */
 
 void destroy_passenger(Passenger*);
-
-/* HELPERS */
-
-Gender string_to_gender(char*);
 
 #endif

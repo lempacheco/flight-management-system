@@ -22,7 +22,7 @@ void calc_avg_delay_by_airline(gpointer key, gpointer value, gpointer user_data)
         .airline = key,
         .delay_count = delay_count,
         .avg_delay = avg_delay,
-        .avg_delay_rounded = (int) roundf(avg_delay*1000)
+        .avg_delay_rounded = (int)(avg_delay * 1000.0f + 0.5f)
     };
 
     g_array_append_val(airlines_avg_delay, entry);

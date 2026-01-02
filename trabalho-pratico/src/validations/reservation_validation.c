@@ -215,9 +215,6 @@ int validate_reservation(char **attributes, int size_attributes, PassengerManage
     return (validate_reservation_id(attributes[0]) &&
             validate_reservation_flight_ids(attributes[1]) &&
             validate_passenger_document_number(attributes[2]) &&
-            validate_reservation_seat(attributes[3]) &&
-            validate_reservation_extra_luggage(attributes[5]) &&
-            validate_reservation_priority_boarding(attributes[6])&&
             validate_reservation_valid_flights(attributes[1], flight_manager)&&
             validate_reservation_valid_passengers( attributes[2], passenger_manager)
           );

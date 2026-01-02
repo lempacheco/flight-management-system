@@ -5,9 +5,6 @@ typedef struct airport {
 	const char* name;
 	const char* city;
 	const char* country;
-	float latitude;
-	float longitude;
-	char icao[5]; // ICAO: 4 letter code + '\0'
 	AirportTypes type;
 } Airport;
 
@@ -19,7 +16,6 @@ Airport* initialize_airport(){
 	airport->name = NULL;
 	airport->city = NULL;
 	airport->country = NULL;
-	airport->icao[0] = '\0';
 
 	return airport;
 }
@@ -34,9 +30,6 @@ Airport* create_airport(char** attributes){
 	set_airport_name(new_airport, attributes[1]);
 	set_airport_city(new_airport, attributes[2]);
 	set_airport_country(new_airport, attributes[3]);
-	// set_airport_latitude(new_airport, atof(attributes[4])); -- eliminar
-	// set_airport_longitude(new_airport, atof(attributes[5])); -- eliminar
-	set_airport_icao(new_airport, attributes[6]);
 	set_airport_type(new_airport, type);
 
 	return new_airport;
@@ -62,21 +55,6 @@ const char* get_airport_city(Airport* airport){
 const char* get_airport_country(Airport* airport){
 
 	return airport->country;
-}
-
-float get_airport_latitude(Airport* airport){
-
-	return airport->latitude;
-}
-
-float get_airport_longitude(Airport* airport){
-
-	return airport->longitude;
-}
-
-char* get_airport_icao(Airport* airport){
-
-	return airport->icao;
 }
 
 AirportTypes get_airport_type(Airport* airport){
@@ -107,21 +85,6 @@ void set_airport_country (Airport* airport, const char* new_value){
 
 	free((void*)airport->country);
 	airport->country = strdup(new_value);
-}
-
-void set_airport_latitude (Airport* airport, float new_value){
-
-	airport->latitude = new_value;
-}
-
-void set_airport_longitude (Airport* airport, float new_value){
-
-	airport->longitude = new_value;
-}
-
-void set_airport_icao (Airport* airport, char new_value[]){
-
-    snprintf(airport->icao, 5, "%s", new_value);
 }
 
 void set_airport_type (Airport* airport, AirportTypes new_value){

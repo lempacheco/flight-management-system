@@ -54,8 +54,8 @@ void add_flight(FlightManager* flight_manager, Flight* flight){
     char* id = g_strdup(get_flight_id(flight));
     g_hash_table_insert(flight_manager->flight_by_id, id, flight);
 
-    char* ad = get_flight_actual_departure(flight);
-    if (ad[0]){
+    char* actual_departure = get_flight_actual_departure(flight);
+    if (actual_departure[0]){
         char* code = get_flight_origin(flight); // airport code
         GTree* tree = g_hash_table_lookup(flight_manager->flights_by_airport, code);
         if (!tree){
@@ -63,19 +63,18 @@ void add_flight(FlightManager* flight_manager, Flight* flight){
             g_hash_table_insert(flight_manager->flights_by_airport, g_strdup(code), tree);
         }
 
-        gpointer count = g_tree_lookup(tree, ad);
+        gpointer count = g_tree_lookup(tree, actual_departure);
         if (!count){
-            g_tree_insert(tree, g_strdup(ad), GINT_TO_POINTER(1));
+            g_tree_insert(tree, g_strdup(actual_departure), GINT_TO_POINTER(1));
         }else{
-            g_tree_insert(tree, g_strdup(ad), GINT_TO_POINTER(GPOINTER_TO_INT(count)+1));
+            g_tree_insert(tree, g_strdup(actual_departure), GINT_TO_POINTER(GPOINTER_TO_INT(count)+1));
         }
     }
 
     if (get_flight_status(flight) == DELAYED) {
         const char* airline = get_flight_airline(flight);
-        char* actual_departure = get_flight_actual_departure(flight);
-        char* departure = get_flight_departure(flight);
 
+        char* departure = get_flight_departure(flight);
         int delay = datetime_diff(actual_departure, departure);
 
         DelayedFlightsByAirline* stats = g_hash_table_lookup(flight_manager->airlines_by_total_delayed_time, airline);

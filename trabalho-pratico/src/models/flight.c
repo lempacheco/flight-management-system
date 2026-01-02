@@ -1,15 +1,12 @@
 #include "../../include/models/flight.h"
 
 typedef struct flight{
-    char flight_id[9];
-    char departure[17];
-    char actual_departure[17];
-    char arrival[17];
-    char actual_arrival[17];
-    int gate;
     FlightStatus status;
+    char flight_id[9];
     char origin[4];
     char destination[4];
+    char departure[17];
+    char actual_departure[17];
     char aircraft[9];
     const char* airline;
 }Flight;
@@ -29,20 +26,14 @@ Flight* create_flight(char **attributes){
     else if (!strcmp(attributes[6], "Delayed")) status=DELAYED;
     else status=CANCELLED;
 
-    int gate = atoi(attributes[5]);
-
     if (status != CANCELLED){
         set_flight_actual_departure(new_flight, attributes[2]);
-        set_flight_actual_arrival(new_flight, attributes[4]);
     } else {
         set_flight_actual_departure(new_flight, "\0");
-        set_flight_actual_arrival(new_flight, "\0");
     }
 
     set_flight_id(new_flight, attributes[0]);
 	set_flight_departure(new_flight,  attributes[1]);
-	set_flight_arrival(new_flight, attributes[3]);
-	set_flight_gate(new_flight, gate);
 	set_flight_status(new_flight, status);
 	set_flight_origin(new_flight, attributes[7]);
 	set_flight_destination(new_flight, attributes[8]);
@@ -64,18 +55,6 @@ void set_flight_departure(Flight* flight, char departure[]){
 
 void set_flight_actual_departure(Flight* flight, char actual_departure[]){
     snprintf(flight->actual_departure, 17, "%s", actual_departure);
-}
-
-void set_flight_arrival(Flight* flight, char arrival[]){
-    snprintf(flight->arrival, 17, "%s", arrival);
-}
-
-void set_flight_actual_arrival(Flight* flight, char actual_arrival[]){
-    snprintf(flight->actual_arrival, 17, "%s", actual_arrival);
-}
-
-void set_flight_gate(Flight* flight, int gate){
-    flight->gate = gate;
 }
 
 void set_flight_status(Flight* flight, FlightStatus status){
@@ -123,18 +102,6 @@ char* get_flight_departure(Flight* flight){
 
 char* get_flight_actual_departure(Flight* flight){
     return flight->actual_departure;
-}
-
-char* get_flight_arrival(Flight* flight){
-    return flight->arrival;
-}
-
-char* get_flight_actual_arrival(Flight* flight){
-    return flight->actual_arrival;
-}
-
-int get_flight_gate(Flight* flight){
-    return flight->gate;
 }
 
 FlightStatus get_flight_status(Flight* flight){
