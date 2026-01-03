@@ -1,6 +1,5 @@
 #include "../../include/models/datetime.h"
 
-
 /* HELPERS */
 
 int get_year(char value[]){

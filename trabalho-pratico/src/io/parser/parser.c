@@ -1,5 +1,19 @@
 #include "../../../include/io/parser/parser.h"
 
+int* get_today() {
+    time_t t = time(NULL);
+    struct tm tm;
+    localtime_r(&t, &tm);
+
+    int* today = malloc(sizeof(int)*3);
+
+    today[0] = tm.tm_year + 1900;
+    today[1] = tm.tm_mon + 1;
+    today[2] =    tm.tm_mday;
+
+    return today;
+}
+
 char* trim_quotes_and_newlines(char* line) {
     if (!line) return NULL;
 
@@ -62,6 +76,7 @@ void parse_model(const char* datasets_directory,
                  ModelType model_type,
                  Database* db){
     int len;
+    int* today = get_today();
 
     //create filenames and open files
     char* dataset_path = create_file_path(datasets_directory, dataset_filename);
@@ -96,7 +111,7 @@ void parse_model(const char* datasets_directory,
 		int valid = 0;
 		switch (model_type){
 		    case AIRCRAFT:
-				if ((valid = validate_aircraft(tokens, n_tokens))){
+				if ((valid = validate_aircraft(tokens, n_tokens, today))){
                     Aircraft* new_aircraft = create_aircraft(tokens);
                     add_aircraft(aircraft_manager, new_aircraft);
 				}
@@ -108,7 +123,7 @@ void parse_model(const char* datasets_directory,
     			}
           		break;
             case FLIGHT:
-				valid = validate_flight(tokens, n_tokens, get_aircraft_manager(db));
+				valid = validate_flight(tokens, n_tokens, get_aircraft_manager(db), today);
                 if (strcmp(tokens[6], "Cancelled") != 0) {
                     if (strcmp(tokens[2], "N/A") == 0 || strcmp(tokens[4], "N/A") == 0) {
                         valid = 0;
@@ -132,7 +147,7 @@ void parse_model(const char* datasets_directory,
 				}
 				break;
 			case PASSENGER:
-    			if ((valid = validate_passenger(tokens, n_tokens))){
+    			if ((valid = validate_passenger(tokens, n_tokens, today))){
                         Passenger* new_passenger = create_passenger(tokens);
                         add_passenger(passenger_manager, new_passenger);
     			}

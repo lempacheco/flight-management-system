@@ -8,6 +8,6 @@
 int validate_passenger_email (const char* email);
 int validate_passenger_document_number(char* document_number);
 int validate_passenger_gender (const char* gender);
-int validate_passenger(char **attributes, int size_attributes);
+int validate_passenger(char **attributes, int size_attributes, int*);
 
 #endif

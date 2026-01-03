@@ -61,11 +61,11 @@ int validate_passenger_gender (const char* gender){
 	char* photo; // path
 */
 
-int validate_passenger(char **attributes, int size_attributes) {
+int validate_passenger(char **attributes, int size_attributes, int* today) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
     return (validate_passenger_document_number(attributes[0]) &&
-            validate_datetime_value(attributes[3]) &&
+            validate_datetime(attributes[3], today) &&
             validate_passenger_email(attributes[6]) &&
             validate_passenger_gender(attributes[5])
            );

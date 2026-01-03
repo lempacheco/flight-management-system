@@ -1,17 +1,17 @@
 #include "../../include/validations/flight_validation.h"
 
-int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager){
-    return (validate_flight_syntactic(attributes, size_attributes) && validate_flight_logic(attributes, aircraft_manager));
+int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager, int* today){
+    return (validate_flight_syntactic(attributes, size_attributes, today) && validate_flight_logic(attributes, aircraft_manager));
 }
 
-int validate_flight_syntactic(char **attributes, int size_attributes) {
+int validate_flight_syntactic(char **attributes, int size_attributes, int* today) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;
 
     return(validate_flight_id(attributes[0]) &&
-            validate_flight_datetime_value(attributes[1], attributes[6], 0) &&
-            validate_flight_datetime_value(attributes[2], attributes[6], 1) &&
-            validate_flight_datetime_value(attributes[3], attributes[6], 0) &&
-            validate_flight_datetime_value(attributes[4], attributes[6], 1) &&
+            validate_flight_datetime_value(attributes[1], attributes[6], 0, today) &&
+            validate_flight_datetime_value(attributes[2], attributes[6], 1, today) &&
+            validate_flight_datetime_value(attributes[3], attributes[6], 0, today) &&
+            validate_flight_datetime_value(attributes[4], attributes[6], 1, today) &&
             validate_flight_status(attributes[6]) &&
             validate_airport_code(attributes[7]) &&
             validate_airport_code(attributes[8]) &&
@@ -33,13 +33,13 @@ int validate_flight_id(char* id){
     return r;
 }
 
-int validate_flight_datetime_value(char value [], char* status, int isActual){
+int validate_flight_datetime_value(char value [], char* status, int isActual, int* today){
     if (!strcmp(value, "N/A")){
         if (!strcmp(status, "Cancelled") && isActual) return 1;
         else return 0;
     }
 
-    return validate_datetime_value(value);
+    return validate_datetime(value, today);
 }
 
 int validate_flight_status(char* status){

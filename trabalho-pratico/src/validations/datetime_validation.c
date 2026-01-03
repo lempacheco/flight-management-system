@@ -1,63 +1,64 @@
 #include "../../include/validations/datetime_validation.h"
+#define IS_DIGIT(c) ((c) >= '0' && (c) <= '9')
+#define DIGIT(c)    ((c) - '0')
 
-int validate_datetime_value(char value[]){
-    //validate length
-	int len = strlen(value);
-	if (len != 4 && len!= 10 && len !=16) return 0;
+int validate_datetime(const char *s, int* today) {
+    int y, m, d, h, min;
 
-	//characters
-	int i, r=1;
-	for (i=0; i<len && r; i++){
-		if ((i>=0 && i<=3) || (i>=5 && i<=6) || (i>=8 && i<=9) || (i>=11 && i<=12) || (i>=14 && i<=15)){
-			if (value[i] < '0' || value[i] > '9') r=0;
-		}
-		else if (i==10){
-			if (value[i] != ' ') r=0;
-		}
-		else if (i==4 || i==7){
-			if (value[i] != '-') r=0;
-		}
-		else if (i==13){
-			if (value[i] != ':') r=0;
-		}
-	}
-	if (!r) return 0;
+    /* ---- YEAR ONLY: aaaa ---- */
+    if (s[4] == '\0') {
+        if (!(IS_DIGIT(s[0]) && IS_DIGIT(s[1]) &&
+              IS_DIGIT(s[2]) && IS_DIGIT(s[3])))
+            return 0;
 
-	//null character
-	if (value[len] != '\0') return 0;
+        y = DIGIT(s[0])*1000 + DIGIT(s[1])*100 +
+            DIGIT(s[2])*10   + DIGIT(s[3]);
 
-	//get values as integers; verify if the values are in the right intervals and if the date is inferior to the current date
-	/* Datetime* d = create_datetime(value, type); */
+        return y <= today[0];
+    }
 
-	time_t current_time = time(NULL);
-	struct tm *t = localtime(&current_time);
+    /* ---- DATE / DATETIME: aaaa-mm-dd ---- */
+    if (!(IS_DIGIT(s[0]) && IS_DIGIT(s[1]) &&
+          IS_DIGIT(s[2]) && IS_DIGIT(s[3]) &&
+          s[4] == '-' &&
+          IS_DIGIT(s[5]) && IS_DIGIT(s[6]) &&
+          s[7] == '-' &&
+          IS_DIGIT(s[8]) && IS_DIGIT(s[9])))
+        return 0;
 
-	int year, month=0, day=0, hour=0, minute=0;
+    y = DIGIT(s[0])*1000 + DIGIT(s[1])*100 +
+        DIGIT(s[2])*10   + DIGIT(s[3]);
+    m = DIGIT(s[5])*10 + DIGIT(s[6]);
+    d = DIGIT(s[8])*10 + DIGIT(s[9]);
 
-	year = get_year(value);
+    if (m < 1 || m > 12) return 0;
+    if (d < 1 || d > 31) return 0;
 
-	if (year > t->tm_year + 1900) r=0;
+    /* ---- DATE ONLY ---- */
+    if (s[10] == '\0') {
+        if (y > today[0]) return 0;
+        if (y == today[0] && m > today[1]) return 0;
+        if (y == today[0] && m == today[1] && d > today[2]) return 0;
+        return 1;
+    }
 
-	if (len!=4){
-    	month = get_month(value);
-    	day = get_day(value);
+    /* ---- DATETIME: aaaa-mm-dd hh:mm ---- */
+    if (!(s[10] == ' ' &&
+          IS_DIGIT(s[11]) && IS_DIGIT(s[12]) &&
+          s[13] == ':' &&
+          IS_DIGIT(s[14]) && IS_DIGIT(s[15]) &&
+          s[16] == '\0'))
+        return 0;
 
-		if (month < 1 || month > 12) r=0;
-		if (day < 1 || day > 31) r=0;
+    h   = DIGIT(s[11])*10 + DIGIT(s[12]);
+    min = DIGIT(s[14])*10 + DIGIT(s[15]);
 
-		if (year == t->tm_year + 1900 && month > t->tm_mon + 1) r=0;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day > t->tm_mday) r=0;
-	}
-	if (len==16){
-    	hour = get_hour(value);
-    	minute = get_minute(value);
+    if (h < 0 || h > 23) return 0;
+    if (min < 0 || min > 59) return 0;
 
-		if (hour < 0 || hour > 23) r=0;
-		if (minute < 0 || minute > 59) r=0;
+    if (y > today[0]) return 0;
+    if (y == today[0] && m > today[1]) return 0;
+    if (y == today[0] && m == today[1] && d > today[2]) return 0;
 
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour > t->tm_hour) r=0;
-		if (year == t->tm_year + 1900 && month == t->tm_mon + 1 && day == t->tm_mday && hour == t->tm_hour && minute > t->tm_min) r=0;
-	}
-
-	return r;
+    return 1;
 }
