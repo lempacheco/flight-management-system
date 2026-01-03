@@ -4,10 +4,12 @@ CC = gcc
 
 OPT_FLAGS = -O3 -march=native -mtune=native -flto -DNDEBUG -fno-plt -pipe
 CFLAGS = -Wall -Wextra -pedantic $(OPT_FLAGS)
+WARN_ERROR_FLAGS = -Werror=discarded-qualifiers
+CFLAGS = -Wall -Wextra -pedantic $(OPT_FLAGS) $(WARN_ERROR_FLAGS)
 CFLAGS_DEBUG = -Wall -Wextra -pedantic -O2 -fsanitize=address,undefined -fno-omit-frame-pointer -g
 
 # Profile flags (gprof)
-CFLAGS_PROFILE = -pg -O2
+CFLAGS_PROFILE = -pg -O2 $(WARN_ERROR_FLAGS)
 LDFLAGS_PROFILE = -pg
 
 PKG_CFLAGS := $(shell pkg-config --cflags glib-2.0)
