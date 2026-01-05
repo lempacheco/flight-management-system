@@ -16,7 +16,7 @@
  * @param aircraft_by_id Hash table of aircrafts by identifier
  */
 typedef struct aircraftManager {
-    GHashTable* aircraft_by_id;
+    GHashTable* aircraft_by_id; /**< Hash table of aircrafts keyed by id */
 } AircraftManager;
 
 /**

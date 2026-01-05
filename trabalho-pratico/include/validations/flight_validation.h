@@ -9,105 +9,90 @@
 #include "../validations/utils_validation.h"
 #include "../database/aircraft_manager.h"
 
-int validate_flight(char**, int, AircraftManager*, int*);
-int validate_flight_syntactic(char **, int, int*);
-int validate_flight_id(char*);
-int validate_flight_datetime_value(char [],char*, int, int*);
-int validate_flight_gate(char*);
-int validate_flight_status(char*);
 /**
- * @brief Valida todos os atributos de um voo.
+ * @brief Validates a complete flight record.
  *
- * Esta função contêm a validação sintática e a validação lógica de um voo.
- * Um voo é considerado válido apenas se ambas as validações forem bem-sucedidas.
+ * This function performs both syntactic and logical validation of a flight.
+ * A flight is considered valid only if both are respected.
  *
- * @param attributes Vetor de strings com os atributos do voo.
- * @param size_attributes Número de atributos no vetor.
- * @param aircraft_manager Estrutura que gere as aeronaves.
- * @return 1 se o voo for válido, 0 caso contrário.
+ * @param attributes Array of strings representing flight attributes.
+ * @param size_attributes Number of attributes in the array.
+ * @param aircraft_manager Pointer to the AircraftManager containing the flight hash table.
+ * @param today Pointer to an integer array representing the current date.
+ * @return 1 if the flight is valid, 0 otherwise.
  */
-int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager);
+int validate_flight(char **attributes, int size_attributes,
+                    AircraftManager* aircraft_manager, int* today);
 
 /**
- * @brief Realiza a validação sintática dos atributos de um voo.
+ * @brief Performs syntactic validation of flight attributes.
  *
- * Verifica se cada atributo do voo cumpre as regras de formato, incluindo:
- * - Identificador do voo;
- * - Datas e horas;
- * - Porta de embarque;
- * - Estado do voo;
- * - Códigos de aeroportos;
- * - Identificador da aeronave.
+ * This function checks whether all flight attributes follow the expected
+ * formats, including identifiers, datetime values, airport codes,
+ * flight status, and aircraft identifiers.
  *
- * @param attributes Vetor de strings com os atributos do voo.
- * @param size_attributes Número de atributos no vetor.
- * @return 1 se todos os atributos forem sintaticamente válidos, 0 caso contrário.
+ * @param attributes Array of strings representing flight attributes.
+ * @param size_attributes Number of attributes in the array.
+ * @param today Pointer to an integer array representing the current date.
+ * @return 1 if all syntactic checks pass, 0 otherwise.
  */
-int validate_flight_syntactic(char **attributes, int size_attributes);
+int validate_flight_syntactic(char **attributes, int size_attributes, int* today);
 
 /**
- * @brief Valida o identificador de um voo.
+ * @brief Validates the format of a flight identifier.
  *
- * Valida um identificador de voo sendo este válido se:
- * - Tiver 7 ou 8 caracteres;
- * - Os dois primeiros forem letras maiúsculas;
- * - Os restantes caracteres (exceto o último) forem dígitos.
+ * A valid flight identifier:
+ *  - Has 7 or 8 characters
+ *  - Starts with two uppercase letters (A–Z)
+ *  - Is followed by digits (0–9)
  *
- * @param id String que representa o identificador do voo.
- * @return 1 se o identificador for válido, 0 caso contrário.
+ * @param id String representing the flight identifier.
+ * @return 1 if the identifier is valid, 0 otherwise.
  */
 int validate_flight_id(char* id);
 
 /**
- * @brief Valida uma data/hora associada a um voo.
+ * @brief Validates a flight datetime field.
  *
- * Caso o valor seja "N/A", apenas é aceite se o estado do voo for "Cancelled"
- * e se corresponder ao parametro da data real de partida/chegada.
- * Caso contrário, valida o valor como uma data/hora válida.
+ * This function validates a datetime value according to the flight status.
+ * If the value is "N/A", it is only accepted when the flight status is
+ * "Cancelled" and the field represents an actual datetime of departure/arrival.
+ * Otherwise, the datetime must be valid and not go over the current date.
  *
- * @param value String contendo a data/hora.
- * @param status Estado do voo.
- * @param isActual Indica se a data/hora é real (1) ou prevista (0).
- * @return 1 se o valor for válido, 0 caso contrário.
+ * @param value Datetime string to validate.
+ * @param status Flight status.
+ * @param isActual Flag indicating whether the datetime is an actual value (1) or scheduled (0).
+ * @param today Pointer to an integer array representing the current date.
+ * @return 1 if the datetime value is valid, 0 otherwise.
  */
-int validate_flight_datetime_value(char value[], char* status, int isActual);
+int validate_flight_datetime_value(char value[], char* status, int isActual, int* today);
 
 /**
- * @brief Valida a porta de embarque de um voo.
+ * @brief Validates the flight status.
  *
- * Valida a porta sendo esta considerada válida se contiver apenas dígitos.
+ * A flight status is considered valid if it is one of the following:
+ *  - "Cancelled"
+ *  - "On Time"
+ *  - "Delayed"
  *
- * @param gate String que representa a porta de embarque.
- * @return 1 se a porta for válida, 0 caso contrário.
- */
-int validate_flight_gate(char* gate);
-
-/**
- * @brief Valida o estado de um voo.
- *
- * Valida os estados sendo apenas válido se for:
- * - "Cancelled"
- * - "On Time"
- * - "Delayed"
- *
- * @param status String que representa o estado do voo.
- * @return 1 se o estado for válido, 0 caso contrário.
+ * @param status String representing the flight status.
+ * @return 1 if the status is valid, 0 otherwise.
  */
 int validate_flight_status(char* status);
 
 /**
- * @brief Realiza a validação lógica de um voo.
+ * @brief Performs logical validation of flight attributes.
  *
- * Esta validação verifica regras de coerência entre atributos, incluindo:
- * - Origem e destino distintos;
- * - Consistência entre estado do voo e datas reais;
- * - Ordem temporal correta entre partidas e chegadas;
- * - Existência da aeronave associada;
- * - Regras específicas para voos atrasados.
+ * This function verifies the following:
+ *  - Origin and destination airports must be different
+ *  - Cancelled flights must have "N/A" actual datetimes
+ *  - Arrival times must be after departure times
+ *  - Delayed flights must have actual times later than scheduled times
+ *  - The referenced aircraft must exist in the system
  *
- * @param attributes Vetor de strings com os atributos do voo.
- * @param aircraft_manager Estrutura que contêm a hashtable das aeronaves.
- * @return 1 se o voo for logicamente válido, 0 caso contrário.
+ * @param attributes Array of strings representing flight attributes.
+ * @param aircraft_manager Pointer to the AircraftManager.
+ * @return 1 if all the rules are followed, 0 otherwise.
  */
 int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager);
 

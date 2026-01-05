@@ -5,8 +5,6 @@
 #include "../validations/datetime_validation.h"
 #include "../validations/utils_validation.h"
 
-int validate_aircraft_id(char*);
-int validate_aircraft(char **attributes, int size_attributes, int*);
 /**
  * @brief Validates an aircraft identifier.
  *
@@ -23,16 +21,21 @@ int validate_aircraft(char **attributes, int size_attributes, int*);
 int validate_aircraft_id(char* id);
 
 /**
- * @brief Validates all relevant attributes of an aircraft.
+ * @brief Validates an aircraft attribute record.
  *
- * This function does all the individual validations required to confirm
- * if an aircraft is valid, including:
- * - Date of manufacture.
+ * This function verifies that:
+ * - No required attribute is empty
+ * - The aircraft production or registration date is valid and doesn't
+ *   go over the current date
  *
- * @param attributes Array of strings containing the aircraft attributes.
+ * The date validation is performed using an external datetime validation
+ * function.
+ *
+ * @param attributes Array of strings representing aircraft attributes.
  * @param size_attributes Number of attributes in the array.
- * @return 1 if the aircraft is valid, 0 otherwise.
+ * @param today Pointer to an integer array representing the current date.
+ * @return 1 if the aircraft data is valid, 0 otherwise.
  */
-int validate_aircraft(char **attributes, int size_attributes);
+int validate_aircraft(char **attributes, int size_attributes, int* today);
 
 #endif

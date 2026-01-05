@@ -16,11 +16,11 @@
  * airports, passengers, aircrafts, reservations, and flights.
  */
 typedef struct database {
-    AirportManager* airport_manager;        
-    PassengerManager* passenger_manager;     
-    AircraftManager* aircraft_manager;       
-    ReservationManager* reservation_manager; 
-    FlightManager* flight_manager;            
+    AirportManager* airport_manager;          /**< Manages all airport related entities */
+    PassengerManager* passenger_manager;      /**< Manages all passenger related entities */
+    AircraftManager* aircraft_manager;        /**< Manages all airport related entities */
+    ReservationManager* reservation_manager;  /**< Manages all reservation related entities */
+    FlightManager* flight_manager;            /**< Manages all flight related entities */
 } Database;
 
 /**
@@ -146,23 +146,6 @@ void set_reservation_manager(Database* database, ReservationManager* new_value);
  *
  * @param database Pointer to a Database.
  */
-void destroy_database(Database* database);
-
-typedef struct database Database;
-
-Database* create_database();
-
-AircraftManager* get_aircraft_manager(Database*);
-FlightManager* get_flight_manager(Database*);
-AirportManager* get_airport_manager(Database*);
-PassengerManager* get_passenger_manager(Database*);
-ReservationManager* get_reservation_manager(Database*);
-void set_flight_manager(Database*, FlightManager*);
-void set_aircraft_manager(Database*, AircraftManager*);
-void set_passenger_manager(Database*, PassengerManager*);
-void set_aircraft_manager(Database*, AircraftManager*);
-void set_reservation_manager(Database*, ReservationManager*);
-
 void destroy_database(Database* database);
 
 #endif
