@@ -62,3 +62,7 @@ dkms.conf
 #Ignore IDE related files
 .vscode/
 .clangd
+
+#Ignore documentation related files
+doxygen
+Doxyfile.*
