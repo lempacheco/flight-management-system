@@ -4,7 +4,8 @@
 #include <ncurses.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <sys/stat.h>
+#include <unistd.h>
 
 #include "../../include/database/database.h"
 #include "../../include/database/airport_manager.h"
@@ -16,17 +17,16 @@
 #include "../../include/io/output.h"
 
 int interactive_menu(Database*);
-/* void query_help(int); */
 void tutorial_window(void);
 void ask_and_read_input(const char*, char*, size_t);
-void show_message_window(const char* msg);
-void show_result_window(const char *title, const char *text);
-int is_empty_result(const char *s);
-void execute_window(Database* db,
-                    char* path,
-                    size_t path_size,
-                    int* query,
-                    char* separator);
+void show_message_window(const char*);
+void show_result_window(const char *, const char *);
+int is_empty_result(const char *);
+void execute_window(Database*,
+                    char*,
+                    size_t,
+                    int*,
+                    char*);
 void interactive(void);
 
 #endif

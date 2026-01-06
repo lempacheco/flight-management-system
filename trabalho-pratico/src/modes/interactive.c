@@ -1,6 +1,4 @@
 #include "../../include/modes/interactive.h"
-#include <sys/stat.h>
-#include <unistd.h>
 
 int interactive_menu(Database* db) {
     int result = -1;
@@ -151,7 +149,7 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize) {
 
     wrefresh(win);
 
-    echo();         
+    echo();
     curs_set(1);
 
     mvwgetnstr(win, 4, 4, out, (int)outsize - 1);
