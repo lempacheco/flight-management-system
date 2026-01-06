@@ -481,8 +481,9 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                 break;
             }
 
-            case 5:
+            case 5: {
                 char n_buf[10];
+
                 ask_and_read_input("Top N companhias (ex: 10):", n_buf, sizeof(n_buf));
 
                 int n = atoi(n_buf);
@@ -531,6 +532,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                 free(result_avg_delay);
 
             break;
+            }
             case 6: {
                 char nat_buf[128];
                 ask_and_read_input("Nacionalidade:", nat_buf, sizeof(nat_buf));
