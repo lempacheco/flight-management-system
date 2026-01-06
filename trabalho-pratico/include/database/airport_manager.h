@@ -14,6 +14,6 @@ int get_q1_built(AirportManager*);
 void set_q1_built(AirportManager*, int);
 GHashTable* get_all_airports_by_id(AirportManager*);
 Airport* get_airport_by_id(AirportManager*, char[]);
-void destroy_airport_manager(AirportManager* airport_manager);
+void destroy_airport_manager(AirportManager*);
 
 #endif
