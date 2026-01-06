@@ -29,11 +29,11 @@ programa-principal:
 	    -o programa-principal \
 	    $(PKG_LIBS) $(NCURSES_LIBS)
 
-.PHONY: programa-interativo
-programa-interativo:
+.PHONY: programa-iterativo
+programa-iterativo:
 	$(CC) $(CFLAGS) $(SRC) src/main.c \
 	    $(PKG_CFLAGS) $(NCURSES_CFLAGS) \
-	    -o programa-interativo \
+	    -o programa-iterativo \
 	    $(PKG_LIBS) $(NCURSES_LIBS)
 
 .PHONY: programa-testes

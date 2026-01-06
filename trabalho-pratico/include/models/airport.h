@@ -104,9 +104,6 @@ const char* get_airport_country(Airport* airport);
  */
 AirportTypes get_airport_type(Airport* airport);
 
-int get_q1_arrivals(Airport*);
-int get_q1_departures(Airport*);
-
 /**
  * @brief Sets the airport IATA code.
  *
@@ -157,9 +154,6 @@ void set_airport_country(Airport* airport, const char* new_value);
  * @param new_value New airport type.
  */
 void set_airport_type(Airport* airport, AirportTypes new_value);
-
-void set_q1_arrivals(Airport*, int);
-void set_q1_departures(Airport*, int);
 
 /**
  * @brief Frees all memory associated with an Airport.
