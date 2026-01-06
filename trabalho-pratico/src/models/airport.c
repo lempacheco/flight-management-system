@@ -6,6 +6,8 @@ typedef struct airport {
 	const char* city;
 	const char* country;
 	AirportTypes type;
+	int q1_arrivals;
+    int q1_departures;
 } Airport;
 
 Airport* initialize_airport(){
@@ -16,6 +18,8 @@ Airport* initialize_airport(){
 	airport->name = NULL;
 	airport->city = NULL;
 	airport->country = NULL;
+	airport->q1_arrivals = 0;
+	airport->q1_departures = 0;
 
 	return airport;
 }
@@ -62,6 +66,16 @@ AirportTypes get_airport_type(Airport* airport){
 	return airport->type;
 }
 
+int get_q1_arrivals(Airport* airport){
+
+	return airport->q1_arrivals;
+}
+
+int get_q1_departures(Airport* airport){
+
+	return airport->q1_departures;
+}
+
 /* SETTERS */
 
 void set_airport_code (Airport* airport, char new_value[]){
@@ -92,6 +106,15 @@ void set_airport_type (Airport* airport, AirportTypes new_value){
 	airport->type = new_value;
 }
 
+void set_q1_arrivals(Airport* airport, int new_value){
+
+	airport->q1_arrivals = new_value;
+}
+
+void set_q1_departures(Airport* airport, int new_value){
+
+	airport->q1_departures = new_value;
+}
 /* DESTROY */
 
 void destroy_airport (Airport* airport){

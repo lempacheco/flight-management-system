@@ -95,103 +95,6 @@ int interactive_menu(Database* db) {
     return result;
 }
 
-/* void show_query_help(int q) {
-
-    const char *title = "Detalhes da Query";
-    const char *text  = NULL;
-
-    switch (q) {
-        case 1:
-            text =
-                "Q1 - Resumo de um aeroporto\n"
-                "\n"
-                "Deve ser fornecido o código do aeroporto.\n";
-            break;
-
-        case 2:
-            text =
-                "Q2 - Aeronaves com mais voos\n"
-                "\n"
-                "Filtra aeronaves por número mínimo de voos\n"
-                "e (opcionalmente) por fabricante.\n"
-                "Ordena por número de voos e identificador.\n"
-                "\n"
-                "Deve ser fornecido o número de aeronaves\n"
-                "que devem constar no output, e (opcionalmente)\n"
-                "um filtro de fabricante";
-            break;
-
-        case 3:
-            text =
-                "Q3 - Aeroporto com mais partidas entre 2 datas\n"
-                "\n"
-                "Entre duas datas (inclusive), encontra o\n"
-                "aeroporto com mais partidas (voos não\n"
-                "cancelados) e o número total de partidas.\n"
-                "\n"
-                "Deve ser fornecido as datas inicial e final,\n"
-                "no formato YYYY-MM-DD.";
-            break;
-
-        case 4:
-            text =
-                "Q4 - Passageiro com mais tempo no top10\n"
-                "\n"
-                "Semanalmente calcula o top 10 de passageiros\n"
-                "com maior valor gasto em reservas.\n"
-                "Opcionalmente filtra por intervalo de datas.\n"
-                "Devolve o passageiro que mais semanas esteve\n"
-                "nesse top 10.\n"
-                "\n"
-                "Pode receber opcionalmente um filtro de intervalo\n"
-                "de datas.";
-            break;
-
-        case 5:
-            text =
-                "Q5 - Companhias aéreas com mais tempo de atraso médio por voo\n"
-                "\n"
-                "Explicar o que a query 5 faz,\n"
-                "\n"
-                "Deve ser fornecido o número de companhias\n"
-                "aéreas devem constar no output";
-            break;
-
-        case 6:
-            text =
-                "Q6 - Aeroporto com mais chegadas de certa nacionalidade\n"
-                "\n"
-                "Explicar o que faz\n"
-                "\n"
-                "Deve ser fornecido a nacionalidade dos passageiros.";
-            break;
-
-        default:
-            text = "Query invalida.\n";
-            break;
-    }
-
-    int h = 15;
-    int w = 70;
-    int y = (LINES - h) / 2;
-    int x = (COLS  - w) / 2;
-
-    WINDOW *win = newwin(h, w, y, x);
-    wbkgd(win, COLOR_PAIR(1));
-    box(win, 0, 0);
-
-    mvwprintw(win, 1, 2, "%s %d", title, q);
-    mvwprintw(win, 3, 2, "%s", text);
-    mvwprintw(win, h-2, 2, "Prima qualquer tecla para voltar ao tutorial.");
-
-    wrefresh(win);
-    wgetch(win);
-    delwin(win);
-    touchwin(stdscr);
-    refresh();
-}
- */
-
 void tutorial_window(void) {
     int h = 15;
     int w = 60;
@@ -246,8 +149,8 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize) {
 
     wrefresh(win);
 
-    echo();          /* mostrar input na tela */
-    curs_set(1);     /* mostrar cursor */
+    echo();
+    curs_set(1);
 
     mvwgetnstr(win, 4, 4, out, (int)outsize - 1);
 
@@ -312,10 +215,10 @@ void show_result_window(const char *title, const char *text) {
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
 
-    /* título */
+    // título
     mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
 
-    /* imprimir texto linha a linha */
+    // imprimir texto linha a linha
     int row = 3;
     const char *p = text;
     char linebuf[1024];
@@ -328,7 +231,7 @@ void show_result_window(const char *title, const char *text) {
         memcpy(linebuf, p, len);
         linebuf[len] = '\0';
 
-        /* cortar para caber na janela */
+        // cortar para caber na janela
         if ((int)strlen(linebuf) > w - 4) {
             linebuf[w - 4] = '\0';
         }
@@ -367,7 +270,25 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
     char buf[64];
 
     if (path && path_size > 0) {
-        ask_and_read_input("Introduza o caminho dos ficheiros de dados:", path, path_size);
+        // pedir caminho até o utilizador fornecer um caminho válido ou cancelar com 'q'
+        while (1) {
+            ask_and_read_input("Introduza o caminho dos ficheiros de dados ('m' para menu):", path, path_size);
+            if (path[0] == 'm') {
+                show_message_window("Voltando para o menu...");
+                return;
+            }
+            if (path[0] == '\0') {
+                show_message_window("Caminho vazio. Tente novamente ou prima 'q' para cancelar.");
+                continue;
+            }
+
+            struct stat st;
+            if (stat(path, &st) == 0) {
+                break;
+            } else {
+                show_message_window("Caminho inválido. Verifique e tente novamente.");
+            }
+        }
     }
 
     WINDOW *win = newwin(5, 40, (LINES-5)/2, (COLS-40)/2);
@@ -406,7 +327,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                     *separator = buf[0];
                     v_separator = 1;
                 } else {
-                    show_message_window("Valor invalido. Use ';' ou '='.");
+                    show_message_window("Valor inválido. Use ';' ou '='.");
                 }
             }
 
@@ -414,19 +335,15 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
             case 1: {
                 char code_buf[32];
-                ask_and_read_input("Qual o codigo do aeroporto?", code_buf, sizeof(code_buf));
+                ask_and_read_input("Qual o código do aeroporto?", code_buf, sizeof(code_buf));
 
                 AirportManager     *airport_manager     = get_airport_manager(db);
-                ReservationManager *reservation_manager = get_reservation_manager(db);
-                FlightManager      *flight_manager      = get_flight_manager(db);
 
                 Airport *result_airport = NULL;
                 int arrivals   = 0;
                 int departures = 0;
 
                 query1(airport_manager,
-                       reservation_manager,
-                       flight_manager,
                        code_buf,
                        &result_airport,
                        &arrivals,
@@ -565,9 +482,55 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
             }
 
             case 5:
-                show_message_window("Query 5 ainda nao implementada no modo interativo.");
-                break;
+                char n_buf[10];
+                ask_and_read_input("Top N companhias (ex: 10):", n_buf, sizeof(n_buf));
 
+                int n = atoi(n_buf);
+                if (n <= 0) {
+                    show_message_window("Valor invalido.");
+                    break;
+                }
+
+                FlightManager* flight_manager = get_flight_manager(db);
+
+                char** result_airlines = NULL;
+                int*   result_delay_count = NULL;
+                float* result_avg_delay = NULL;
+                int len_res = 0;
+
+                query5(flight_manager,
+                    n,
+                    &result_airlines,
+                    &result_delay_count,
+                    &result_avg_delay,
+                    &len_res);
+
+                char* out = format_output_query5(result_airlines,
+                                                result_delay_count,
+                                                result_avg_delay,
+                                                n,
+                                                len_res,
+                                                *separator);
+
+                if (is_empty_result(out)) {
+                    show_message_window("Sem resultado.");
+                } else {
+                    show_result_window("Query 5", out);
+                    free(out);
+                }
+
+                // liberar arrays e strings
+                if (result_airlines) {
+                    int i;
+                    for (i = 0; i < n && i < len_res; i++) {
+                        free(result_airlines[i]);  // strdup em query5
+                    }
+                    free(result_airlines);
+                }
+                free(result_delay_count);
+                free(result_avg_delay);
+
+            break;
             case 6: {
                 char nat_buf[128];
                 ask_and_read_input("Nacionalidade:", nat_buf, sizeof(nat_buf));
@@ -615,7 +578,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
             }
 
             default:
-                show_message_window("Numero de query invalido (use 1-6 ou m para menu).");
+                show_message_window("Número de query inválido (use 1-6 ou m para menu).");
                 break;
             }
         }
