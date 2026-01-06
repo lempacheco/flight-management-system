@@ -9,7 +9,6 @@
 #include "../../../include/io/file.h"
 #include "../../../include/validations/passenger_validation.h"
 #include "../../../include/validations/reservation_validation.h"
-#include "../../../include/queries/query1.h"
 
 #define SEPARATOR "\",\""
 

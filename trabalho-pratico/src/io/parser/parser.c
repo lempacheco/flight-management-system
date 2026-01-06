@@ -159,8 +159,6 @@ void parse_model(const char* datasets_directory,
                     set_q6_reservation_nationality(new_reservation, get_passenger_nationality(p));
                     add_reservation(reservation_manager, new_reservation);
 
-                    q1_on_reservation_added(airport_manager, flight_manager, new_reservation);
-
                     char* fid1 = get_reservation_flight_id1(new_reservation);
                     if(fid1[0]) {
                       Flight* flight = get_flight_by_id(flight_manager, fid1);
