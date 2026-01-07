@@ -27,6 +27,8 @@ const char* get_airport_name(Airport*);
 const char* get_airport_city(Airport*);
 const char* get_airport_country(Airport*);
 AirportTypes get_airport_type(Airport*);
+int get_q1_arrivals(Airport*);
+int get_q1_departures(Airport*);
 
 /* SETTERS */
 
@@ -35,6 +37,8 @@ void set_airport_name (Airport*, const char* newValue);
 void set_airport_city (Airport*, const char* newValue);
 void set_airport_country (Airport*, const char* newValue);
 void set_airport_type (Airport*, AirportTypes);
+void set_q1_arrivals(Airport*, int);
+void set_q1_departures(Airport*, int);
 
 /* DESTROY */
 

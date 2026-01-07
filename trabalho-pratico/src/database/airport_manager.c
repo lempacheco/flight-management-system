@@ -2,8 +2,6 @@
 
 typedef struct airportManager{
 	GHashTable* airport_by_code;
-    GHashTable* q1_stats;
-    int q1_built;
 } AirportManager;
 
 AirportManager* create_airport_manager(){
@@ -14,18 +12,7 @@ AirportManager* create_airport_manager(){
         g_free,
         (GDestroyNotify)destroy_airport
     );
-
-    GHashTable* q1_status = g_hash_table_new_full(
-        g_str_hash,
-        g_str_equal,
-        g_free,
-        g_free
-    );
-
-    airport_manager->q1_stats = q1_status;
     airport_manager->airport_by_code = airport_by_code;
-
-    airport_manager->q1_built = 0;
 
     return airport_manager;
 }
@@ -39,24 +26,11 @@ GHashTable* get_all_airports_by_id(AirportManager* airport_manager){
     return airport_manager->airport_by_code;
 }
 
-GHashTable* get_q1_stats(AirportManager* airport_manager){
-    return airport_manager->q1_stats;
-}
-
-int get_q1_built(AirportManager* airport_manager){
-    return airport_manager->q1_built;
-}
-
-void set_q1_built(AirportManager* airport_manager, int new_value){
-    airport_manager->q1_built = new_value;
-}
-
 Airport* get_airport_by_id(AirportManager* airport_manager, char code[]){
    return (Airport*)g_hash_table_lookup(airport_manager->airport_by_code, code);
 }
 
 void destroy_airport_manager(AirportManager* airport_manager){
     g_hash_table_destroy(airport_manager->airport_by_code);
-    if (airport_manager->q1_stats) g_hash_table_destroy(airport_manager->q1_stats);
     free(airport_manager);
 }

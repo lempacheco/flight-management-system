@@ -122,15 +122,13 @@ void execute_query1(Database *db, char **tokens, char *result_path, int count, c
     if (count == 2)
     {
         AirportManager *airport_manager = get_airport_manager(db);
-        ReservationManager *reservation_manager = get_reservation_manager(db);
-        FlightManager *flight_manager = get_flight_manager(db);
 
         Airport **result_airport = malloc(sizeof(Airport *));
         *result_airport = NULL;
         int *arrivals = malloc(sizeof(int));
         int *departures = malloc(sizeof(int));
 
-        query1(airport_manager, reservation_manager, flight_manager, tokens[1], result_airport, arrivals, departures);
+        query1(airport_manager, tokens[1], result_airport, arrivals, departures);
 
         char *result = format_output_query1(result_airport, arrivals, departures, separator);
         write_to_result_file(result, result_path);
