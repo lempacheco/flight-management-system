@@ -11,20 +11,63 @@
 #include "../database/flight_manager.h"
 #include "../database/aircraft_manager.h"
 
-typedef struct aircraft_list Aircraft_list;
-
-typedef struct q2 Q2;
-
+/**
+ * @brief Auxiliary structure used to store the Top-N aircrafts.
+ *
+ *Maintains a sorted list (by descending number of flights and
+ *          ascending aircraft identifier) of at most N aircrafts.
+ */
 typedef struct topn TopN;
 
-
-void query2(AircraftManager*, int, char*, int*, Aircraft***, int**);
-/* void accumulate_flight_for_q2(__attribute__ ((unused)) gpointer, gpointer, gpointer); */
-/* int make_aircraft_list_hash_table(GList*, GHashTable*, GHashTable*, char*); */
-/* int aircraft_list_insert(GHashTable*, Aircraft*); */
-int aircraft_cmp (Aircraft*, Aircraft*);
-void insert_topN(TopN*, Aircraft*);
-/* void create_array(gpointer, gpointer, gpointer);
-gint compare_flight_count_and_identifier(gconstpointer, gconstpointer);
+/**
+ * @brief Executes Query 2.
+ *
+ *Retrieves the top N aircrafts with the highest number of flights.
+ *          Only aircrafts with at least one flight are considered. If a
+ *          manufacturer filter is provided, only aircrafts matching that
+ *          manufacturer are included. The result is ordered by descending
+ *          flight count and ascending aircraft identifier.
+ *
+ * @param aircraft_manager Pointer to the AircraftManager.
+ * @param n Maximum number of aircrafts to return.
+ * @param manufacturer Manufacturer filter (NULL to include all).
+ * @param len Output parameter with the number of results returned.
+ * @param result_aircrafts Output array of pointers to Aircraft structures.
+ * @param result_flight_counts Output array with the corresponding flight counts.
  */
+void query2(AircraftManager* aircraft_manager,
+            int n,
+            char* manufacturer,
+            int* len,
+            Aircraft*** result_aircrafts,
+            int** result_flight_counts);
+
+/**
+ * @brief Compares two aircrafts for Query 2 ordering.
+ *
+ *Aircrafts are ordered primarily by descending number of flights.
+ *          In case of a tie, they are ordered lexicographically by their
+ *          identifier in ascending order.
+ *
+ * @param a Pointer to the first Aircraft.
+ * @param b Pointer to the second Aircraft.
+ *
+ * @return Negative value if a should come before b, positive if b should
+ *         come before a, or zero if they are considered equal.
+ */
+int aircraft_cmp(Aircraft* a, Aircraft* b);
+
+/**
+ * @brief Inserts an aircraft into the Top-N structure.
+ *
+ *Inserts the given aircraft into the TopN structure while
+ *          maintaining the ordering defined by aircraft_cmp(). If the
+ *          structure already contains N elements, the aircraft is only
+ *          inserted if it ranks higher than the current last element.
+ *
+ * @param topn Pointer to the TopN structure.
+ * @param a Pointer to the Aircraft to be inserted.
+ */
+void insert_topN(TopN* topn, Aircraft* a);
+
 #endif
