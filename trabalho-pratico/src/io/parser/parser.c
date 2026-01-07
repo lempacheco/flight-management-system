@@ -183,7 +183,8 @@ void parse_model(const char* datasets_directory,
 		    write_to_errors_file(errors_file, tokens, n_tokens);
 		}
 	}
-
+			
+	free(today);
 	fclose(errors_file);
 	fclose(dataset_file);
 	free(dataset_path);
