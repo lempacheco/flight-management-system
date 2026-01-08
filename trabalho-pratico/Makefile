@@ -29,11 +29,11 @@ programa-principal:
 	    -o programa-principal \
 	    $(PKG_LIBS) $(NCURSES_LIBS)
 
-.PHONY: programa-iterativo
-programa-iterativo:
+.PHONY: programa-interativo
+programa-interativo:
 	$(CC) $(CFLAGS) $(SRC) src/main.c \
 	    $(PKG_CFLAGS) $(NCURSES_CFLAGS) \
-	    -o programa-iterativo \
+	    -o programa-interativo \
 	    $(PKG_LIBS) $(NCURSES_LIBS)
 
 .PHONY: programa-testes
@@ -66,7 +66,7 @@ profile:
 	    $(PKG_LIBS) $(NCURSES_LIBS)
 
 .PHONY: all
-all: programa-principal programa-testes programa-iterativo
+all: programa-principal programa-testes programa-interativo
 
 clean:
 	rm -f programa-* programa-profile

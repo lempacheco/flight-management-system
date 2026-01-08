@@ -45,12 +45,12 @@ int interactive_menu(Database* db) {
         int left_x  = (w/2) - strlen(btn_left) - 3;
         int right_x = (w/2) + 3;
 
-        // botão Tutorial
+        // Tutorial
         if (sel == 0) wattron(win, COLOR_PAIR(2));
         mvwprintw(win, btn_y, left_x, "%s", btn_left);
         if (sel == 0) wattroff(win, COLOR_PAIR(2));
 
-        // botão Executar
+        // Execute
         if (sel == 1) wattron(win, COLOR_PAIR(2));
         mvwprintw(win, btn_y, right_x, "%s", btn_right);
         if (sel == 1) wattroff(win, COLOR_PAIR(2));
@@ -149,8 +149,8 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize) {
 
     wrefresh(win);
 
-    echo();          /* mostrar input na tela */
-    curs_set(1);     /* mostrar cursor */
+    echo();
+    curs_set(1);
 
     mvwgetnstr(win, 4, 4, out, (int)outsize - 1);
 
@@ -200,9 +200,11 @@ void show_result_window(const char *title, const char *text) {
 
     int w = 80;
     if (w > maxw) w = maxw;
+    if (w < 40)  w = 40;
 
     int h = 20;
     if (h > maxh) h = maxh;
+    if (h < 10)  h = 10;
 
     int y = (LINES - h) / 2;
     int x = (COLS  - w) / 2;
@@ -212,45 +214,109 @@ void show_result_window(const char *title, const char *text) {
     WINDOW *win = newwin(h, w, y, x);
     if (!win) return;
 
+    keypad(win, TRUE);
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
 
-    /* título */
-    mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
-
-    /* imprimir texto linha a linha */
-    int row = 3;
-    const char *p = text;
-    char linebuf[1024];
-
-    while (*p && row < h - 2) {
-        const char *nl = strchr(p, '\n');
-        size_t len = nl ? (size_t)(nl - p) : strlen(p);
-        if (len >= sizeof(linebuf)) len = sizeof(linebuf) - 1;
-
-        memcpy(linebuf, p, len);
-        linebuf[len] = '\0';
-
-        /* cortar para caber na janela */
-        if ((int)strlen(linebuf) > w - 4) {
-            linebuf[w - 4] = '\0';
-        }
-
-        mvwprintw(win, row, 2, "%s", linebuf);
-        row++;
-
-        if (!nl) break;
-        p = nl + 1;
+    int line_count = 1;
+    for (const char *p = text; *p; p++) {
+        if (*p == '\n') line_count++;
     }
 
-    mvwprintw(win, h - 2, 2, "Prima qualquer tecla para voltar.");
-    wrefresh(win);
+    char **lines = (char**)malloc(sizeof(char*) * line_count);
+    if (!lines) {
+        mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
+        mvwprintw(win, 3, 2, "Erro de memoria (scroll).");
+        mvwprintw(win, h - 2, 2, "Prima qualquer tecla para voltar.");
+        wrefresh(win);
+        wgetch(win);
+        delwin(win);
+        clear();
+        refresh();
+        return;
+    }
 
-    wgetch(win);
+    int idx = 0;
+    const char *start = text;
+    const char *p = text;
+    while (1) {
+        if (*p == '\n' || *p == '\0') {
+            size_t len = (size_t)(p - start);
+            char *line = (char*)malloc(len + 1);
+            if (!line) {
+                for (int i = 0; i < idx; i++) free(lines[i]);
+                free(lines);
+                mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
+                mvwprintw(win, 3, 2, "Erro de memoria (linhas).");
+                mvwprintw(win, h - 2, 2, "Prima qualquer tecla para voltar.");
+                wrefresh(win);
+                wgetch(win);
+                delwin(win);
+                clear();
+                refresh();
+                return;
+            }
+            memcpy(line, start, len);
+            line[len] = '\0';
+            lines[idx++] = line;
+
+            if (*p == '\0') break;
+            start = p + 1;
+        }
+        p++;
+    }
+    line_count = idx;
+
+    int content_top = 3;
+    int content_bottom = h - 3;
+    int view_rows = content_bottom - content_top + 1;
+    if (view_rows < 1) view_rows = 1;
+
+    int offset = 0;
+
+    while (1) {
+        werase(win);
+        box(win, 0, 0);
+
+        // título
+        mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
+
+        mvwprintw(win, h - 2, 2,
+                  "scroll | b volta | (%d/%d)",
+                  (line_count == 0 ? 0 : offset + 1),
+                  (line_count == 0 ? 0 : line_count));
+
+        for (int row = 0; row < view_rows; row++) {
+            int li = offset + row;
+            if (li >= line_count) break;
+
+            int maxlen = w - 4;
+            if (maxlen < 1) maxlen = 1;
+
+            mvwprintw(win, content_top + row, 2, "%.*s", maxlen, lines[li]);
+        }
+
+        wrefresh(win);
+
+        int ch = wgetch(win);
+
+        if (ch == 'b') {
+            break;
+        } else if (ch == KEY_DOWN) {
+            if (offset + view_rows < line_count) offset++;
+        } else if (ch == KEY_UP) {
+            if (offset > 0) offset--;
+        }
+    }
+
+    for (int i = 0; i < line_count; i++) free(lines[i]);
+    free(lines);
+
     delwin(win);
     clear();
     refresh();
 }
+
 
 int is_empty_result(const char *s) {
     if (!s) return 1;
@@ -337,7 +403,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                 char code_buf[32];
                 ask_and_read_input("Qual o codigo do aeroporto?", code_buf, sizeof(code_buf));
 
-                AirportManager     *airport_manager     = get_airport_manager(db);
+                AirportManager *airport_manager = get_airport_manager(db);
 
                 Airport *result_airport = NULL;
                 int arrivals   = 0;

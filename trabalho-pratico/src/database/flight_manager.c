@@ -136,10 +136,21 @@ void set_all_airlines_avg_delay(FlightManager* flight_manager, GArray* airlines_
 }
 
 void destroy_flight_manager(FlightManager* flight_manager){
-    g_hash_table_destroy(flight_manager->flight_by_id);
-    g_hash_table_destroy(flight_manager->flights_by_airport);
-    g_hash_table_destroy(flight_manager->airlines_by_total_delayed_time);
-    g_array_free(flight_manager->airlines_avg_delay, TRUE);
+    if (!flight_manager) return;
+
+    if (flight_manager->flight_by_id)
+        g_hash_table_destroy(flight_manager->flight_by_id);
+
+    if (flight_manager->flights_by_airport)
+        g_hash_table_destroy(flight_manager->flights_by_airport);
+
+    if (flight_manager->airlines_by_total_delayed_time)
+        g_hash_table_destroy(flight_manager->airlines_by_total_delayed_time);
+
+    if (flight_manager->airlines_avg_delay) {
+        g_array_free(flight_manager->airlines_avg_delay, TRUE);
+        flight_manager->airlines_avg_delay = NULL;
+    }
 
     free(flight_manager);
 }
