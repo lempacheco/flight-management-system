@@ -120,6 +120,13 @@ char* get_fail_error_expected(FailError*);
  */
 int get_fail_error_n_command(FailError*);
 
+/**
+ * @brief Frees all memory associated with a TestData structure.
+ *
+* @param test_data Pointer to the TestData structure to be destroyed.
+* @param number_of_queries Number of query entries stored in test_data.
+*/
+void destroy_test_data(TestData* test_data, int number_of_queries);
 
 
 #endif

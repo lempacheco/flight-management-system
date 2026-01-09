@@ -23,10 +23,12 @@ int main(int argc, char** argv){
     TestData* test_data = test_queries(6, "resultados", argv[2]);
 
     print_test_queries(test_data, 6);
+    
+    destroy_test_data(test_data, 6);
 
     #ifdef TESTES
-        profiler_print_totals();   // per-query
-        profiler_total_end();     // overall
+        profiler_print_totals();
+        profiler_total_end();
     #endif
     
     return 0;

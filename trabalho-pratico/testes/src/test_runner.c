@@ -70,6 +70,27 @@ FailError* get_test_data_fail_error_by_index(TestDataByQuery* test_data, int ind
     return &test_data->fails_errors[index];
 }
 
+void destroy_test_data(TestData* test_data, int number_of_queries) {
+    if (!test_data) return;
+
+    TestDataByQuery** queries = test_data->test_data_queries;
+
+    for (int i = 0; i < number_of_queries; i++) {
+        TestDataByQuery* q = queries[i];
+        if (q){
+            for (int j = 0; j < q->fails_errors_size; j++) {
+                free(q->fails_errors[j].actual);
+                free(q->fails_errors[j].expected);
+            }
+    
+            free(q);
+        }
+    }
+
+    free(queries);
+    free(test_data);
+}
+
 TestData* test_queries(int number_of_queries, char* actual_directory_path, char* expected_directory_path){
     int i, j, r=1, passed;
 
@@ -118,6 +139,10 @@ TestData* test_queries(int number_of_queries, char* actual_directory_path, char*
             n_command++;
         }
     }
-
+    
+    free(*expected);
+    free(expected);
+    free(*actual);
+    free(actual);
     return test_data;
 }
