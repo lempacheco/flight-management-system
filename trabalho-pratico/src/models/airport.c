@@ -8,6 +8,7 @@ typedef struct airport {
 	AirportTypes type;
 	int q1_arrivals;
     int q1_departures;
+    int integer_id;
 } Airport;
 
 Airport* initialize_airport(){
@@ -21,6 +22,7 @@ Airport* initialize_airport(){
 
 	airport->q1_arrivals = 0;
 	airport->q1_departures = 0;
+	airport->integer_id = -1;
 
 	return airport;
 }
@@ -41,6 +43,14 @@ Airport* create_airport(char** attributes){
 }
 
 /* GETTERS */
+
+int get_airport_integer_id(Airport* airport){
+    return airport->integer_id;
+}
+
+void set_airport_integer_id(Airport* airport, int id){
+    airport->integer_id = id;
+}
 
 char* get_airport_code(Airport* airport){
 

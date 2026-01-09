@@ -131,7 +131,12 @@ void parse_model(const char* datasets_directory,
                 }
                 if (valid){
                     Flight* new_flight = create_flight(tokens);
-                    add_flight(flight_manager, new_flight);
+                    char* origin_airport = get_flight_origin(new_flight);
+                    int airport_id = get_airport_integer_id(get_airport_by_id(airport_manager, origin_airport));
+                    char* ad = get_flight_actual_departure(new_flight);
+                    int day = 0;
+                    if (ad) day = datetime_to_day_since_epoch(ad);
+                    add_flight(flight_manager, new_flight, airport_id, day);
 
                     // construct q2_flight_count
 
@@ -183,7 +188,11 @@ void parse_model(const char* datasets_directory,
 		    write_to_errors_file(errors_file, tokens, n_tokens);
 		}
 	}
-
+			
+	if (model_type == FLIGHT){
+	    sort_flight_manager_tmp_departure_days(flight_manager);
+	}
+			
 	free(today);
 	fclose(errors_file);
 	fclose(dataset_file);

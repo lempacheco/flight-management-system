@@ -27,6 +27,25 @@ typedef struct avgDelayByAirline AvgDelayByAirline;
  * airport and departure time, and maintains airline delay statistics.
  */
 typedef struct flightManager FlightManager;
+typedef struct dayList DayList;
+int lower_bound(const int* a, int n, int value);
+
+// first index > value
+int upper_bound(const int* a, int n, int value);
+
+int count_departures_in_range(
+    const DayList* dl,
+    int start_day,
+    int end_day
+);
+
+const DayList* get_departure_days_for_airport(
+    FlightManager* flight_manager,
+    int airport_id
+);
+
+int get_departure_days_size(const DayList* dl);
+
 
 /**
  * @brief Creates and initializes a FlightManager.
@@ -37,6 +56,7 @@ typedef struct flightManager FlightManager;
  * @return Pointer to the newly created FlightManager.
  */
 FlightManager* create_flight_manager(void);
+void sort_flight_manager_tmp_departure_days(FlightManager* fm);
 
 /**
  * @brief Comparison function for string keys used in GTree.
@@ -66,7 +86,7 @@ gint compare_strings_with_data(gconstpointer a,
  * @param flight_manager Pointer to the FlightManager.
  * @param flight Pointer to the Flight to be added.
  */
-void add_flight(FlightManager* flight_manager, Flight* flight);
+void add_flight(FlightManager* flight_manager, Flight* flight, int, int);
 
 /**
  * @brief Retrieves all flights indexed by ID.

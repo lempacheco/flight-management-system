@@ -6,6 +6,8 @@
 #include <string.h>
 #include <time.h>
 
+int datetime_to_day_since_epoch(char *dt);
+
 /**
  * @brief Extracts the year from a date or datetime string.
  *

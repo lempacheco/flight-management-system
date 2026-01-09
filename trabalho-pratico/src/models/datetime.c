@@ -101,3 +101,10 @@ long long int datetime_to_minutes(char d[]){
 int datetime_diff(char d1[], char d2[]){
     return llabs(datetime_to_minutes(d1)-datetime_to_minutes(d2));
 }
+
+int datetime_to_day_since_epoch(char *dt) {
+    int y = atoi(dt);
+    int m = atoi(dt + 5);
+    int d = atoi(dt + 8);
+    return y * 10000 + m * 100 + d;
+}

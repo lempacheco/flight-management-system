@@ -16,6 +16,10 @@ typedef enum airportTypes {
 
 typedef struct airport Airport;
 
+int get_airport_integer_id(Airport* airport);
+
+void set_airport_integer_id(Airport* airport, int id);
+
 
 Airport* initialize_airport();
 Airport* create_airport(char**);
