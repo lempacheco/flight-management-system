@@ -51,17 +51,23 @@ char* create_file_path(const char*, const char*);
 char* create_results_file_path(const char*, int);
 
 /**
- * @brief Compares the contents of two text files line by line.
+ * @brief Compare two text files line by line.
  *
- * Reads both files simultaneously, comparing each line. Returns:
- *  - 1 if both files are identical
- *  - 0 if files differ
- *  - -1 if either file cannot be opened
+ * Compares the contents of two files until a difference or end-of-file
+ * is reached. On a mismatch, the differing lines are copied into the
+ * provided buffers.
  *
- * @param filename1 Path to the first file.
- * @param filename2 Path to the second file.
- * @return Comparison result as described above.
+ * @param filename1 Path to the actual output file.
+ * @param filename2 Path to the expected output file.
+ * @param actual    Output buffer for the first mismatching line from filename1.
+ * @param expected  Output buffer for the first mismatching line from filename2.
+ *
+ * @return 1 if files are identical, 0 if they differ, or -1 if a file could not be opened.
+ *
+ * @note The caller must provide writable buffers of at least 16384 bytes
+ *       for @p actual and @p expected.
  */
-int compare_files(char[], char[]);
+int compare_files(char[], char[],
+                  char**, char**);
 
 #endif

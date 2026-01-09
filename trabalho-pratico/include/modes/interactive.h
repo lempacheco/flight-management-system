@@ -1,8 +1,9 @@
 #ifndef INTERACTIVE_H
 #define INTERACTIVE_H
 
-
 #include "../../include/database/database.h"
+
+#define DEFAULT_DATASET_DIR "datasets/sem_erros"
 
 /**
  * @brief Displays and controls the main interactive menu.
@@ -32,8 +33,9 @@ void tutorial_window(void);
  * @param ask Prompt message to display.
  * @param out Buffer where the user input will be stored.
  * @param outsize Size of the output buffer.
+ * @return 1 on successful read, 0 on cancel or error.
  */
-void ask_and_read_input(const char*, char*, size_t);
+int ask_and_read_input(const char*, char*, size_t);
 
 /**
  * @brief Displays a temporary message window.

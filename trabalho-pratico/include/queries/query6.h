@@ -105,4 +105,8 @@ int airport_cmp(AirportList*, AirportList*);
  */
 void free_airport_list(gpointer);
 
+//novo
+int airport_list_insert_and_update_best(Q6* q6, const char* airport);
+
+
 #endif

@@ -66,17 +66,21 @@ void query6 (FlightManager* flight_manager, PassengerManager* passenger_manager,
 }
 
 void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer value, gpointer user_data){
+
     Reservation* r = value;
     Q6* q6 = user_data;
 
+    const char* nationality = get_reservation_passenger_nationality(r);
+    if (strcmp(nationality, q6->nationality) != 0) return;
+
     char* flight1 = get_reservation_flight_id1(r);
     char* flight2 = get_reservation_flight_id2(r);
-    const char* nationality = get_reservation_passenger_nationality(r);
 
-    if (strcmp(nationality,q6->nationality)!=0) return;
-    Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flight1);
+    if (flight1 != NULL) {
+        Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flight1);
         if (flight_1 != NULL && get_flight_status(flight_1) != CANCELLED) {
-        airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
+            airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
+        }
     }
 
     if (flight2 != NULL) {

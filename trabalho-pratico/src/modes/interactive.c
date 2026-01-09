@@ -148,8 +148,8 @@ void tutorial_window(void) {
     refresh();
 }
 
-void ask_and_read_input(const char* ask, char* out, size_t outsize) {
-    if (!ask || !out || outsize == 0) return;
+int ask_and_read_input(const char* ask, char* out, size_t outsize) {
+    if (!ask || !out || outsize == 0) return 0;
 
     int h = 10;
     int w = 60;
@@ -159,7 +159,7 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize) {
     if (x < 0) x = 0;
 
     WINDOW *win = newwin(h, w, y, x);
-    if (!win) return;
+    if (!win) return 0;
 
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
@@ -180,6 +180,12 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize) {
     delwin(win);
     clear();
     refresh();
+
+    // se utilizador escreveu apenas 'm' ou 'M' -> cancelar e voltar ao menu
+    if (out[0] == 'm' && out[1] == '\0') { out[0] = '\0'; return 0; }
+    if (out[0] == 'M' && out[1] == '\0') { out[0] = '\0'; return 0; }
+
+    return 1;
 }
 
 
@@ -302,7 +308,7 @@ void show_result_window(const char *title, const char *text) {
         mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
 
         mvwprintw(win, h - 2, 2,
-                  "scroll | b volta | (%d/%d)",
+                  "scroll | b sair | (%d/%d)",
                   (line_count == 0 ? 0 : offset + 1),
                   (line_count == 0 ? 0 : line_count));
 
@@ -353,26 +359,35 @@ int is_empty_result(const char *s) {
 
 void execute_window(Database* db, char* path, size_t path_size, int* query, char* separator) {
 
-    char buf[64];
-
     if (path && path_size > 0) {
-        // pedir caminho até o utilizador fornecer um caminho válido ou cancelar com 'q'
+        // pedir caminho até o utilizador fornecer um caminho válido,
+        // usar default se carregar só Enter, ou cancelar com 'm'
         while (1) {
-            ask_and_read_input("Introduza o caminho dos ficheiros de dados ('m' para menu):", path, path_size);
-            if (path[0] == 'm') {
+            if (!ask_and_read_input(
+                    "Introduza o caminho dos ficheiros de dados\n"
+                    " (Enter = default, 'm' para menu):",
+                    path,
+                    path_size)) {
                 show_message_window("Voltando para o menu...");
                 return;
             }
+
+            // Enter - usar diretoria default
             if (path[0] == '\0') {
-                show_message_window("Caminho vazio. Tente novamente ou prima 'q' para cancelar.");
-                continue;
+                strncpy(path, DEFAULT_DATASET_DIR, path_size - 1);
+                path[path_size - 1] = '\0';
+
+                char msg[256];
+                snprintf(msg, sizeof(msg), " A usar diretoria por omissão:\n%s", path);
+                show_message_window(msg);
             }
 
             struct stat st;
             if (stat(path, &st) == 0) {
+                // caminho válido (default ou introduzido)
                 break;
             } else {
-                show_message_window("Caminho inválido. Verifique e tente novamente.");
+                show_message_window("Caminho invalido. Verifique e tente novamente.");
             }
         }
     }
@@ -398,7 +413,12 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
     int r = 1;
     while (r) {
 
-        ask_and_read_input("Que query deseja executar? (m para menu)", buf, sizeof(buf));
+        char buf[64];
+
+        if (!ask_and_read_input("Que query deseja executar? (m para menu)", buf, sizeof(buf))) {
+            show_message_window("Voltando para o menu...");
+            return;
+        }
 
         if (buf[0] == 'm' || buf[0] == 'M') {
             r = 0;
@@ -408,7 +428,10 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
             int v_separator = 0;
             while (!v_separator) {
-                ask_and_read_input("Qual formatação deseja utilizar (';' ou '=')?", buf, sizeof(buf));
+                if (!ask_and_read_input("Qual formatação deseja utilizar (';' ou '=')?", buf, sizeof(buf))) {
+                    show_message_window("Voltando para o menu...");
+                    return;
+                }
                 if (buf[0] == ';' || buf[0] == '=') {
                     *separator = buf[0];
                     v_separator = 1;
@@ -421,7 +444,10 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
             case 1: {
                 char code_buf[32];
-                ask_and_read_input("Qual o codigo do aeroporto?", code_buf, sizeof(code_buf));
+                if (!ask_and_read_input("Qual o codigo do aeroporto?", code_buf, sizeof(code_buf))) {
+                    show_message_window("Voltando para o menu...");
+                    return;
+                }
 
                 AirportManager *airport_manager = get_airport_manager(db);
 
@@ -569,7 +595,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
             case 5: {
                 char n_buf[10];
-                ask_and_read_input("Top N companhias (ex: 10):", n_buf, sizeof(n_buf));
+                ask_and_read_input("Top N companhias:", n_buf, sizeof(n_buf));
 
                 int n = atoi(n_buf);
                 if (n <= 0) {

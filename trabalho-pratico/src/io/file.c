@@ -40,25 +40,37 @@ char* create_results_file_path(const char* directory_path, int n_command){
 	 return result;
 }
 
-int compare_files(char filename1[], char filename2[]){
-    int r=1;
+int compare_files(char filename1[], char filename2[],
+                  char** expected, char** actual)
+{
     FILE* f1 = fopen(filename1, "r");
     FILE* f2 = fopen(filename2, "r");
     if (!f1 || !f2) return -1;
 
-    char line1[16000], line2[16000];
-    char *result1 = NULL, *result2 = NULL;
-    while(r){
-        result1 = fgets(line1, 16000, f1);
-        result2 = fgets(line2, 16000, f2);
-        if ((!result1 || !result2) || strcmp(line1, line2)) r=0;
+    char line1[16384], line2[16384];
+
+    while (1) {
+        char* r1 = fgets(line1, sizeof(line1), f1);
+        char* r2 = fgets(line2, sizeof(line2), f2);
+
+        if (!r1 && !r2) {
+            // both ended → files identical
+            fclose(f1);
+            fclose(f2);
+            return 1;
+        }
+
+        if (!r1 || !r2 || strcmp(line1, line2) != 0) {
+            // mismatch
+            if (r1) snprintf(*actual,   16384, "%s", line1);
+            else    snprintf(*actual,   16384, "<EOF>");
+
+            if (r2) snprintf(*expected, 16384, "%s", line2);
+            else    snprintf(*expected, 16384, "<EOF>");
+
+            fclose(f1);
+            fclose(f2);
+            return 0;
+        }
     }
-
-    fclose(f1);
-    fclose(f2);
-
-    if (result1 == NULL)
-        if (result2 != NULL) return 0;
-        else return 1;
-    else return 0;
 }

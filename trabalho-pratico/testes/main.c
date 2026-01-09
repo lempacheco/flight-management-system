@@ -1,5 +1,6 @@
 #include "include/command_runner.h"
 #include "include/test_runner.h"
+#include "include/test_output.h"
 
 int main(int argc, char** argv){
     if (argc != 4){
@@ -14,7 +15,9 @@ int main(int argc, char** argv){
 
     run_commands(argv);
 
-    test_queries(NUMBER_OF_CMDS_PER_QUERY*6, "resultados", argv[2]);
+    TestData* test_data = test_queries(6, "resultados", argv[2]);
+
+    print_test_queries(test_data, 6);
 
     return 0;
 }

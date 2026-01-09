@@ -10,7 +10,7 @@ int main(int argc, char** argv){
     base = base ? base + 1 : prog;
 
     /* se o binário for chamado "programa-iterativo" executa modo ncurses */
-    if (strcmp(base, "programa-iterativo") == 0) {
+    if (strcmp(base, "programa-interativo") == 0) {
         interactive();
         return 0;
     }
