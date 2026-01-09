@@ -1,9 +1,8 @@
 #include "../include/test_runner.h"
 
 #include <string.h>
-#include "../../testes/include/command_runner.h"
-#include "../../testes/include/test_output.h"
-#include "../../include/modes/batch.h"
+#include <stdlib.h>
+
 #include "../../include/io/file.h"
 
 #define NUMBER_OF_CMDS_PER_QUERY 50

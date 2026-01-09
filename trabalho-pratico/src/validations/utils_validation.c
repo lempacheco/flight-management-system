@@ -1,9 +1,5 @@
 #include "../../include/validations/utils_validation.h"
 
-#include <stdlib.h>
-#include <ctype.h>
-#include <string.h>
-
 int validate_parameter_empty(char** attributes, int size_attributes) {
     if (!attributes) return 0;
 

@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "../../include/models/passenger.h"
 #include "../../include/models/flight.h"
 #include "../../include/models/reservation.h"
 
@@ -73,8 +72,8 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
     const char* nationality = get_reservation_passenger_nationality(r);
     if (strcmp(nationality, q6->nationality) != 0) return;
 
-    char* flight1 = get_reservation_flight_id1(r);
-    char* flight2 = get_reservation_flight_id2(r);
+    const char* flight1 = get_reservation_flight_id1(r);
+    const char* flight2 = get_reservation_flight_id2(r);
 
     if (flight1 != NULL) {
         Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flight1);

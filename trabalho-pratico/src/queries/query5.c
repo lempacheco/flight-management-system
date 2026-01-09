@@ -1,5 +1,4 @@
 #include "../../include/queries/query5.h"
-#include "glib.h"
 
 typedef struct avgDelayByAirline{
     char* airline;

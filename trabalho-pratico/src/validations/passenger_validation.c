@@ -2,7 +2,6 @@
 
 #include "../../include/validations/datetime_validation.h"
 #include "../../include/validations/utils_validation.h"
-#include <ctype.h>
 #include <string.h>
 
 int validate_passenger_email (const char* email){

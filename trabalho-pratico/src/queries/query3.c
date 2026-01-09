@@ -1,7 +1,6 @@
 #include "../../include/queries/query3.h"
 
 #include "../../include/models/datetime.h"
-#include "../../include/loader/loader.h"
 
 void query3(char initial_date[], char final_date[], FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
     int initial_date_as_integer = date_to_integer(initial_date);

@@ -1,4 +1,5 @@
 #include "../include/test_output.h"
+
 #include <stdio.h>
 
 void print_test_queries(TestData* test_data, int n_queries){

@@ -1,4 +1,5 @@
 #include "../../include/models/aircraft.h"
+
 #include <stdlib.h>
 #include <string.h>
 

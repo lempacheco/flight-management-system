@@ -1,4 +1,5 @@
 #include "../../include/io/output.h"
+
 #include <stdlib.h>
 #include <stdio.h>
 

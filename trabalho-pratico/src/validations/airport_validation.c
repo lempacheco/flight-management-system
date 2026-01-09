@@ -3,7 +3,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "../../include/validations/datetime_validation.h"
 #include "../../include/validations/utils_validation.h"
 
 int validate_airport_code (char code[]){

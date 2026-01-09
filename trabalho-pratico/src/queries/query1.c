@@ -1,10 +1,8 @@
 #include "../../include/queries/query1.h"
 
-#include <stdlib.h>
 #include <glib.h>
 #include <stdio.h>
 
-#include "../../include/validations/utils_validation.h"
 #include "../../include/validations/airport_validation.h"
 
 void q1_inc_from_flight(AirportManager* airport_manager, Flight* flight) {

@@ -4,7 +4,6 @@
 #include <glib.h>
 #include <stdio.h>
 
-#include "../../include/loader/loader.h"
 #include "../../include/io/parser.h"
 #include "../../include/io/file.h"
 #include "../../include/io/output.h"

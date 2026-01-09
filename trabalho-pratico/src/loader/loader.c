@@ -1,4 +1,5 @@
 #include "../../include/loader/loader.h"
+
 #include "../../include/io/parser.h"
 
 #define RESULTS_DIR "resultados"

@@ -17,7 +17,6 @@
 #include "../../include/queries/query4.h"
 #include "../../include/queries/query5.h"
 #include "../../include/queries/query6.h"
-#include "../../include/queries/query_runner.h"
 #include "../../include/io/output.h"
 
 int interactive_menu(Database* db) {

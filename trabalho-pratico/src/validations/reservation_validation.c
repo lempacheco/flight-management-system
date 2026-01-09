@@ -1,11 +1,9 @@
 #include "../../include/validations/reservation_validation.h"
 
 #include "../../include/validations/flight_validation.h"
-#include "../../include/validations/datetime_validation.h"
 #include "../../include/validations/passenger_validation.h"
 #include "../../include/validations/utils_validation.h"
 #include <glib.h>
-#include <ctype.h>
 
 int validate_reservation_id(char* reservation_id){
 	int i,r=1;

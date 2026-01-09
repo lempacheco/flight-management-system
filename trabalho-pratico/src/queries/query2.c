@@ -1,8 +1,4 @@
 #include "../../include/queries/query2.h"
-#include "glib.h"
-
-#include "../../include/models/flight.h"
-#include "../../include/database/flight_manager.h"
 
 #include <stdlib.h>
 #include <glib.h>
