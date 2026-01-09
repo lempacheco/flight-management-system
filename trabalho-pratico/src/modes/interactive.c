@@ -20,6 +20,8 @@
 #include "../../include/queries/query_runner.h"
 #include "../../include/io/output.h"
 
+#define DEFAULT_DATASET_DIR "datasets/sem_erros"
+
 int interactive_menu(Database* db) {
     int result = -1;
     int r = 1;
@@ -31,9 +33,8 @@ int interactive_menu(Database* db) {
     curs_set(0);
 
     start_color();
-
-    init_pair(1, COLOR_WHITE, COLOR_BLACK);
-    init_pair(2, COLOR_BLACK, COLOR_MAGENTA);
+    init_pair(1, COLOR_WHITE,   COLOR_BLACK);
+    init_pair(2, COLOR_BLACK,   COLOR_MAGENTA);
 
     bkgd(COLOR_PAIR(1));
     attrset(COLOR_PAIR(1));
@@ -42,15 +43,13 @@ int interactive_menu(Database* db) {
 
     int h = 9, w = 50;
     int y = (LINES - h) / 2;
-    int x = (COLS - w) / 2;
+    int x = (COLS  - w) / 2;
 
     WINDOW *win = newwin(h, w, y, x);
     keypad(win, TRUE);
-
     wbkgd(win, COLOR_PAIR(1));
-    attrset(COLOR_PAIR(1));
 
-    const char *title = "Modo Interativo";
+    const char *title     = "Modo Interativo";
     const char *btn_left  = "Tutorial";
     const char *btn_right = "Executar";
     int sel = 0;
@@ -59,49 +58,51 @@ int interactive_menu(Database* db) {
 
         werase(win);
         box(win, 0, 0);
+
         mvwprintw(win, 1, (w - (int)strlen(title)) / 2, "%s", title);
 
-        int btn_y = 4;
-        int left_x  = (w/2) - strlen(btn_left) - 3;
-        int right_x = (w/2) + 3;
+        int btn_y   = 4;
+        int left_x  = (w / 2) - (int)strlen(btn_left)  - 3;
+        int right_x = (w / 2) + 3;
 
         // Tutorial
         if (sel == 0) wattron(win, COLOR_PAIR(2));
         mvwprintw(win, btn_y, left_x, "%s", btn_left);
         if (sel == 0) wattroff(win, COLOR_PAIR(2));
 
-        // Execute
+        // Executar
         if (sel == 1) wattron(win, COLOR_PAIR(2));
         mvwprintw(win, btn_y, right_x, "%s", btn_right);
         if (sel == 1) wattroff(win, COLOR_PAIR(2));
 
-        mvwprintw(win, h-2, 2, "Enter confirma | q sai | <-- --> alterna");
+        mvwprintw(win, h - 2, 2, "Enter: confirma | q: sai | <- ->  : alterna");
+
         wrefresh(win);
 
         int ch = wgetch(win);
 
-        if (ch == KEY_LEFT || ch == 'h')          sel = 0;
-        else if (ch == KEY_RIGHT || ch == 'l')    sel = 1;
-        else if (ch == '\t')                      sel = 1 - sel;
-
-        else if (ch == '\n' || ch == KEY_ENTER) {
+        if (ch == KEY_LEFT) {
+            sel = 0;
+        } else if (ch == KEY_RIGHT) {
+            sel = 1;
+        } else if (ch == '\t') {
+            sel = 1 - sel;
+        } else if (ch == '\n' || ch == KEY_ENTER) {
 
             if (sel == 0) {
                 tutorial_window();
-            }
-            else {
+            } else {
                 char path[256] = {0};
-                int q = 0;
+                int  q   = 0;
                 char sep = ';';
 
                 execute_window(db, path, sizeof(path), &q, &sep);
 
-                clear();
+                // depois de executar, volta ao menu principal
+                erase();
                 refresh();
             }
-        }
-
-        else if (ch == 'q' || ch == 27) {
+        } else if (ch == 'q' || ch == 27) {
             r = 0;
         }
     }
@@ -123,10 +124,9 @@ void tutorial_window(void) {
 
     WINDOW *win = newwin(h, w, y, x);
     wbkgd(win, COLOR_PAIR(1));
-    attrset(COLOR_PAIR(1));
     box(win, 0, 0);
 
-    mvwprintw(win, 1, 2, "Tutorial - Queries disponíveis");
+    mvwprintw(win, 1, 2, "Tutorial - Queries disponiveis");
 
     mvwprintw(win, 3, 2, "1 - Query 1");
     mvwprintw(win, 4, 2, "2 - Query 2");
@@ -136,11 +136,10 @@ void tutorial_window(void) {
     mvwprintw(win, 8, 2, "6 - Query 6");
     mvwprintw(win,10, 2, "q - sair");
 
-    mvwprintw(win,12, 2, "Formato dos datasets: datasets/sem_erros");
-    mvwprintw(win,h-2,2, "Prima qualquer tecla para voltar ao menu");
+    mvwprintw(win,12, 2, "Diretoria por omissão: " DEFAULT_DATASET_DIR);
+    mvwprintw(win,h-2, 2, "Prima qualquer tecla para voltar ao menu");
 
     wrefresh(win);
-
     wgetch(win);
 
     delwin(win);
@@ -164,7 +163,24 @@ int ask_and_read_input(const char* ask, char* out, size_t outsize) {
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
 
-    mvwprintw(win, 2, 2, "%s", ask);
+    /* imprimir `ask` linha a linha, respeitando '\n' e alinhando na coluna 2 */
+    int row = 2;
+    const char *start = ask;
+    const char *p = ask;
+
+    while (1) {
+        if (*p == '\n' || *p == '\0') {
+            int len = (int)(p - start);
+            if (len > 0) {
+                mvwprintw(win, row, 2, "%.*s", len, start);
+            }
+            row++;
+            if (*p == '\0') break;
+            start = p + 1;
+        }
+        p++;
+    }
+
     mvwprintw(win, 4, 2, "> ");
 
     wrefresh(win);
@@ -181,19 +197,48 @@ int ask_and_read_input(const char* ask, char* out, size_t outsize) {
     clear();
     refresh();
 
-    // se utilizador escreveu apenas 'm' ou 'M' -> cancelar e voltar ao menu
-    if (out[0] == 'm' && out[1] == '\0') { out[0] = '\0'; return 0; }
-    if (out[0] == 'M' && out[1] == '\0') { out[0] = '\0'; return 0; }
-
     return 1;
 }
-
 
 void show_message_window(const char* msg){
     if (!msg) return;
 
-    int h = 5;
-    int w = (int)strlen(msg) + 8;
+    // separar msg em linhas
+    int line_count = 1;
+    int max_len = 0;
+    for (const char *p = msg; *p; p++) {
+        if (*p == '\n') line_count++;
+    }
+
+    char **lines = malloc(sizeof(char*) * line_count);
+    if (!lines) return;
+
+    int idx = 0;
+    const char *start = msg;
+    const char *p = msg;
+
+    while (1) {
+        if (*p == '\n' || *p == '\0') {
+            size_t len = (size_t)(p - start);
+            char *line = malloc(len + 1);
+            if (!line) {
+                for (int i = 0; i < idx; i++) free(lines[i]);
+                free(lines);
+                return;
+            }
+            memcpy(line, start, len);
+            line[len] = '\0';
+            lines[idx++] = line;
+            if ((int)len > max_len) max_len = (int)len;
+
+            if (*p == '\0') break;
+            start = p + 1;
+        }
+        p++;
+    }
+
+    int h = line_count + 4;
+    int w = max_len + 4;
     if (w < 40) w = 40;
 
     int y = (LINES - h) / 2;
@@ -202,14 +247,22 @@ void show_message_window(const char* msg){
     if (x < 0) x = 0;
 
     WINDOW *win = newwin(h, w, y, x);
-    if (!win) return;
+    if (!win) {
+        for (int i = 0; i < line_count; i++) free(lines[i]);
+        free(lines);
+        return;
+    }
 
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
 
-    mvwprintw(win, 2, 4, "%s", msg);
-    wrefresh(win);
+    for (int i = 0; i < line_count; i++) {
+        mvwprintw(win, 1 + i, 2, "%s", lines[i]);
+        free(lines[i]);
+    }
+    free(lines);
 
+    wrefresh(win);
     napms(1500);
 
     delwin(win);
@@ -249,7 +302,7 @@ void show_result_window(const char *title, const char *text) {
         if (*p == '\n') line_count++;
     }
 
-    char **lines = (char**)malloc(sizeof(char*) * line_count);
+    char **lines = malloc(sizeof(char*) * line_count);
     if (!lines) {
         mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
         mvwprintw(win, 3, 2, "Erro de memoria (scroll).");
@@ -268,7 +321,7 @@ void show_result_window(const char *title, const char *text) {
     while (1) {
         if (*p == '\n' || *p == '\0') {
             size_t len = (size_t)(p - start);
-            char *line = (char*)malloc(len + 1);
+            char *line = malloc(len + 1);
             if (!line) {
                 for (int i = 0; i < idx; i++) free(lines[i]);
                 free(lines);
@@ -293,9 +346,9 @@ void show_result_window(const char *title, const char *text) {
     }
     line_count = idx;
 
-    int content_top = 3;
+    int content_top    = 3;
     int content_bottom = h - 3;
-    int view_rows = content_bottom - content_top + 1;
+    int view_rows      = content_bottom - content_top + 1;
     if (view_rows < 1) view_rows = 1;
 
     int offset = 0;
@@ -304,11 +357,10 @@ void show_result_window(const char *title, const char *text) {
         werase(win);
         box(win, 0, 0);
 
-        // título
         mvwprintw(win, 1, 2, "%s", title ? title : "Resultado");
 
         mvwprintw(win, h - 2, 2,
-                  "scroll | b sair | (%d/%d)",
+                  "scroll | b: voltar | (%d/%d)",
                   (line_count == 0 ? 0 : offset + 1),
                   (line_count == 0 ? 0 : line_count));
 
@@ -359,52 +411,60 @@ int is_empty_result(const char *s) {
 
 void execute_window(Database* db, char* path, size_t path_size, int* query, char* separator) {
 
+    int rloader = 0;
     if (path && path_size > 0) {
-        // pedir caminho até o utilizador fornecer um caminho válido,
-        // usar default se carregar só Enter, ou cancelar com 'm'
-        while (1) {
+        while (!rloader) {
             if (!ask_and_read_input(
                     "Introduza o caminho dos ficheiros de dados\n"
-                    " (Enter = default, 'm' para menu):",
+                    "(Enter = default, 'm' para menu):",
                     path,
                     path_size)) {
                 show_message_window("Voltando para o menu...");
                 return;
             }
 
-            // Enter - usar diretoria default
+            // m ou M voltar ao menu
+            if ((path[0] == 'm' || path[0] == 'M') && path[1] == '\0') {
+                show_message_window("Voltando para o menu...");
+                return;
+            }
+
+            // enter: diretoria por omissão
             if (path[0] == '\0') {
                 strncpy(path, DEFAULT_DATASET_DIR, path_size - 1);
                 path[path_size - 1] = '\0';
 
                 char msg[256];
-                snprintf(msg, sizeof(msg), " A usar diretoria por omissão:\n%s", path);
+                snprintf(msg, sizeof(msg),
+                         "A usar diretoria por omissão:\n%s",
+                         path);
                 show_message_window(msg);
             }
 
             struct stat st;
             if (stat(path, &st) == 0) {
-                // caminho válido (default ou introduzido)
-                break;
-            } else {
+
+                WINDOW *win = newwin(5, 40, (LINES-5)/2, (COLS-40)/2);
+                if (!win) return;
+
+                wbkgd(win, COLOR_PAIR(1));
+                box(win, 0, 0);
+                mvwprintw(win, 2, 4, "A carregar dataset...");
+                wrefresh(win);
+
+                rloader = loader(db, path);
+
+                delwin(win);
+                clear();
+                refresh();
+
+            } else  {
                 show_message_window("Caminho invalido. Verifique e tente novamente.");
             }
+
+            if (rloader == 0) show_message_window("Caminho invalido. Verifique e tente novamente.");
         }
     }
-
-    WINDOW *win = newwin(5, 40, (LINES-5)/2, (COLS-40)/2);
-    if (!win) return;
-
-    wbkgd(win, COLOR_PAIR(1));
-    box(win, 0, 0);
-    mvwprintw(win, 2, 4, "A carregar dataset...");
-    wrefresh(win);
-
-    loader(db, path);
-
-    delwin(win);
-    clear();
-    refresh();
 
     show_message_window("Dataset carregado.");
 
@@ -415,7 +475,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
         char buf[64];
 
-        if (!ask_and_read_input("Que query deseja executar? (m para menu)", buf, sizeof(buf))) {
+        if (!ask_and_read_input("Que query deseja executar? (1-6, 'm' para menu)", buf, sizeof(buf))) {
             show_message_window("Voltando para o menu...");
             return;
         }
@@ -428,7 +488,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
             int v_separator = 0;
             while (!v_separator) {
-                if (!ask_and_read_input("Qual formatação deseja utilizar (';' ou '=')?", buf, sizeof(buf))) {
+                if (!ask_and_read_input("Qual formatacao deseja utilizar (';' ou '=')?", buf, sizeof(buf))) {
                     show_message_window("Voltando para o menu...");
                     return;
                 }
@@ -441,7 +501,6 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
             }
 
             switch (*query) {
-
             case 1: {
                 char code_buf[32];
                 if (!ask_and_read_input("Qual o codigo do aeroporto?", code_buf, sizeof(code_buf))) {
@@ -496,7 +555,7 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                 AircraftManager *aircraft_manager = get_aircraft_manager(db);
                 int len_res = 0;
                 Aircraft **result_aircrafts = NULL;
-                int *result_flight_counts = NULL;
+                int *result_flight_counts   = NULL;
 
                 query2(aircraft_manager,
                        min_flights,
@@ -558,10 +617,9 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
                 ask_and_read_input("Filtrar por intervalo de datas? (s/n)", filter_buf, sizeof(filter_buf));
 
-                char d1_buf[32];
-                char d2_buf[32];
+                char d1_buf[32] = "";
+                char d2_buf[32] = "";
                 if (filter_buf[0] == 's' || filter_buf[0] == 'S') {
-
                     ask_and_read_input("Data inicial (YYYY-MM-DD):", d1_buf, sizeof(d1_buf));
                     ask_and_read_input("Data final   (YYYY-MM-DD):", d2_buf, sizeof(d2_buf));
                 }
@@ -605,24 +663,24 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
 
                 FlightManager* flight_manager = get_flight_manager(db);
 
-                char** result_airlines = NULL;
-                int*   result_delay_count = NULL;
-                float* result_avg_delay = NULL;
+                char **result_airlines   = NULL;
+                int  *result_delay_count = NULL;
+                float* result_avg_delay  = NULL;
                 int len_res = 0;
 
                 query5(flight_manager,
-                    n,
-                    &result_airlines,
-                    &result_delay_count,
-                    &result_avg_delay,
-                    &len_res);
+                       n,
+                       &result_airlines,
+                       &result_delay_count,
+                       &result_avg_delay,
+                       &len_res);
 
-                char* out = format_output_query5(result_airlines,
-                                                result_delay_count,
-                                                result_avg_delay,
-                                                n,
-                                                len_res,
-                                                *separator);
+                char *out = format_output_query5(result_airlines,
+                                                 result_delay_count,
+                                                 result_avg_delay,
+                                                 n,
+                                                 len_res,
+                                                 *separator);
 
                 if (is_empty_result(out)) {
                     show_message_window("Sem resultado.");
@@ -631,18 +689,16 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
                     free(out);
                 }
 
-                // liberar arrays e strings
                 if (result_airlines) {
-                    int i;
-                    for (i = 0; i < n && i < len_res; i++) {
-                        free(result_airlines[i]);  // strdup em query5
+                    for (int i = 0; i < n && i < len_res; i++) {
+                        free(result_airlines[i]);
                     }
                     free(result_airlines);
                 }
                 free(result_delay_count);
                 free(result_avg_delay);
 
-            break;
+                break;
             }
 
             case 6: {
@@ -692,12 +748,13 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
             }
 
             default:
-                show_message_window("Numero de query invalido (use 1-6 ou m para menu).");
+                show_message_window("Numero de query invalido (use 1-6 ou 'm' para menu).");
                 break;
             }
         }
     }
 }
+
 
 void interactive(){
 

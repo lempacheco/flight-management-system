@@ -1,8 +1,11 @@
 #include "../../include/loader/loader.h"
 #include "../../include/io/parser.h"
 
+#include "../../include/io/file.h"
+
 #define RESULTS_DIR "resultados"
 #define MAX_LINE_SIZE 16384
+
 
 typedef struct modelInfo{
     const char* dataset_filename;
@@ -19,8 +22,17 @@ const ModelInfo model_info[] = {
     { "/reservations.csv", "/reservations_errors.csv", 8,  RESERVATION }
 };
 
-void loader(Database* db, const char* path){
+int loader(Database* db, const char* path){
     int i;
+    const char* dataset_names[5];
+    for (i=0; i<5; i++){
+        dataset_names[i] = model_info[i].dataset_filename;
+    }
+    if (!validate_dataset_path(path, dataset_names)){
+        fprintf(stderr, "Invalid dataset folder\n");
+        return 0;
+    }
+
     for (i=0; i<5; i++){
         parse_model(path,
                     RESULTS_DIR,
@@ -31,4 +43,6 @@ void loader(Database* db, const char* path){
                     model_info[i].model_type,
                     db);
     }
+
+    return 1;
 }

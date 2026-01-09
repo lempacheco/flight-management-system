@@ -19,13 +19,14 @@ void batch(char** argc){
 	Database* db = create_database();
 
 	//load hashtables
-	loader(db, argc[1]);
+
+    int r = loader(db, argc[1]);
 
     clock_gettime(CLOCK_REALTIME, &end1);
     elapsed1 = (end1.tv_sec - start1.tv_sec) + (float)(end1.tv_nsec - start1.tv_nsec) / 1000000000;
     printf("Parsing elapsed time: %.6f seconds\n", elapsed1);
 
-	execute_command(db, argc[2]);
+    if (r) execute_command(db, argc[2]);
 
 	// destroy hashtables
 	destroy_database(db);

@@ -11,6 +11,24 @@ FILE* open_file(const char* path, const char* mode) {
   return file;
 }
 
+
+int validate_dataset_path(const char *path, const char** dataset_names){
+    char fullpath[255];
+
+    for (int i = 0; i<5; i++) {
+        snprintf(fullpath, sizeof(fullpath), "%s/%s", path, dataset_names[i]);
+
+        FILE *f = fopen(fullpath, "r");
+        if (!f) {
+            fprintf(stderr, "Missing dataset file: %s\n", fullpath);
+            return 0;
+        }
+        fclose(f);
+    }
+
+    return 1;
+}
+
 void write_to_errors_file(FILE* errors_file, char** attributes, int size_attributes){
     fprintf(errors_file, "\"");
     int i;

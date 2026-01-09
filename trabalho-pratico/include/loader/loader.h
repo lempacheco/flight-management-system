@@ -23,6 +23,7 @@ typedef struct modelInfo ModelInfo;
  *
  * @param db Pointer to the Database structure where all parsed data will be stored.
  * @param path Path to the directory containing the dataset CSV files.
+ * @return 1 
  */
-void loader(Database*, const char*);
+int loader(Database*, const char*);
 #endif
