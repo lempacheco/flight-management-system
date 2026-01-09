@@ -1,9 +1,9 @@
 #ifndef QUERY4_H
 #define QUERY4_H
 
-#include <glib.h>
-#include "time.h"
-#include "../loader/loader.h"
+#include "../database/reservation_manager.h"
+#include "../database/passenger_manager.h"
+#include "../models/passenger.h"
 
 /**
  * @brief Stores the total amount spent by a passenger.
@@ -37,7 +37,7 @@ typedef struct top10 Top10;
  * @param doc Passenger document number.
  * @param total Total amount spent by the passenger.
  */
-void insert_top10(Top10* top, char* doc, float total);
+void insert_top10(Top10*, char*, float);
 
 /**
  * @brief Converts a date string to an integer key.
@@ -50,7 +50,7 @@ void insert_top10(Top10* top, char* doc, float total);
  *
  * @return Integer representation of the date (YYYYMMDD), or 0 if invalid.
  */
-int date_to_key(char d[]);
+int date_to_key(char[]);
 
 /**
  * @brief Converts a week string to an integer date key.
@@ -64,7 +64,7 @@ int date_to_key(char d[]);
  *
  * @return Integer representation of the date (YYYYMMDD), or 0 if invalid.
  */
-int week_string_to_key(const char *week);
+int week_string_to_key(const char*);
 
 /**
  * @brief Checks whether a week intersects a given date interval.
@@ -80,7 +80,7 @@ int week_string_to_key(const char *week);
  *
  * @return 1 if the week intersects the filter interval, 0 otherwise.
  */
-int cmp_week_with_filters(char* week, char filter_d1[], char filter_d2[]);
+int cmp_week_with_filters(char*, char[], char[]);
 
 /**
  * @brief Executes Query 4.
@@ -100,6 +100,6 @@ int cmp_week_with_filters(char* week, char filter_d1[], char filter_d2[]);
  * @param passenger_result Output parameter with the resulting Passenger.
  * @param count_top_10 Output parameter with the number of Top-10 appearances.
  */
-void query4 (ReservationManager* reservation_manager, PassengerManager* passenger_manager, char fd1[], char fd2[], Passenger** passenger_result, int* count_top_10);
+void query4 (ReservationManager*, PassengerManager*, char[], char[], Passenger**, int*);
 
 #endif

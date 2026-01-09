@@ -1,14 +1,7 @@
 #ifndef QUERY2_H
 #define QUERY2_H
 
-
-#include <stdlib.h>
-#include <glib.h>
-#include <stdio.h>
-
 #include "../models/aircraft.h"
-#include "../models/flight.h"
-#include "../database/flight_manager.h"
 #include "../database/aircraft_manager.h"
 
 /**
@@ -35,12 +28,7 @@ typedef struct topn TopN;
  * @param result_aircrafts Output array of pointers to Aircraft structures.
  * @param result_flight_counts Output array with the corresponding flight counts.
  */
-void query2(AircraftManager* aircraft_manager,
-            int n,
-            char* manufacturer,
-            int* len,
-            Aircraft*** result_aircrafts,
-            int** result_flight_counts);
+void query2(AircraftManager*, int, char*, int*, Aircraft***, int**);
 
 /**
  * @brief Compares two aircrafts for Query 2 ordering.
@@ -55,7 +43,7 @@ void query2(AircraftManager* aircraft_manager,
  * @return Negative value if a should come before b, positive if b should
  *         come before a, or zero if they are considered equal.
  */
-int aircraft_cmp(Aircraft* a, Aircraft* b);
+int aircraft_cmp(Aircraft*, Aircraft*);
 
 /**
  * @brief Inserts an aircraft into the Top-N structure.
@@ -68,6 +56,6 @@ int aircraft_cmp(Aircraft* a, Aircraft* b);
  * @param topn Pointer to the TopN structure.
  * @param a Pointer to the Aircraft to be inserted.
  */
-void insert_topN(TopN* topn, Aircraft* a);
+void insert_topN(TopN*, Aircraft*);
 
 #endif

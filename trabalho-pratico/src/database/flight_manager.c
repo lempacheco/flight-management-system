@@ -1,5 +1,6 @@
 #include "../../include/database/flight_manager.h"
-#include "glib.h"
+
+#include "../../include/models/datetime.h"
 
 typedef struct delayedFlightsByAirline{
     int total_delay;
@@ -20,16 +21,16 @@ typedef struct dayList {
 
 typedef struct flightManager{
     GHashTable* flight_by_id;
-    
+
     DayList *tmp_departure_days;
     int tmp_departure_days_cap;
     int tmp_departure_days_size;
-    
+
     GHashTable* airlines_by_total_delayed_time;
     GArray* airlines_avg_delay;
 }FlightManager;
 
-FlightManager* create_flight_manager(){
+FlightManager* create_flight_manager(void){
     FlightManager* flight_manager = malloc(sizeof(struct flightManager));
     GHashTable* flight_by_id = g_hash_table_new_full(
         g_str_hash,
@@ -56,35 +57,35 @@ gint compare_strings_with_data(gconstpointer a, gconstpointer b, __attribute__ (
     return strcmp((const char*)a, (const char*)b);
 }
 
-void add_flight(FlightManager* flight_manager, Flight* flight, int airport_id, int day){
+void add_flight(FlightManager* flight_manager, Flight* flight, int airport_id, int datetime_as_integer){
     char* id = g_strdup(get_flight_id(flight));
     g_hash_table_insert(flight_manager->flight_by_id, id, flight);
-    
+
     FlightStatus flight_status = get_flight_status(flight);
-    
+
     while (airport_id >= flight_manager->tmp_departure_days_cap) {
             flight_manager->tmp_departure_days_cap *= 2;
             flight_manager->tmp_departure_days = realloc(flight_manager->tmp_departure_days, flight_manager->tmp_departure_days_cap * sizeof(DayList));
         }
-    
+
         for (int i = flight_manager->tmp_departure_days_size; i <= airport_id; i++) {
             flight_manager->tmp_departure_days[i].size = 0;
             flight_manager->tmp_departure_days[i].capacity = 8;
             flight_manager->tmp_departure_days[i].days = malloc(8 * sizeof(int));
         }
-    
+
         if (airport_id >= flight_manager->tmp_departure_days_size)
             flight_manager->tmp_departure_days_size = airport_id + 1;
-    
+
         if (flight_status != CANCELLED) {
             DayList* dl = &flight_manager->tmp_departure_days[airport_id];
-    
+
             if (dl->size >= dl->capacity) {
                 dl->capacity *= 2;
                 dl->days = realloc(dl->days, dl->capacity * sizeof(int));
             }
-    
-            dl->days[dl->size++] = day;
+
+            dl->days[dl->size++] = datetime_as_integer;
         }
 
 
@@ -151,10 +152,6 @@ int get_departure_days_size(const DayList* dl){
     return dl->size;
 }
 
-int get_departure_days_airport_count(const FlightManager* fm) {
-    return fm->tmp_departure_days_size;
-}
-
 static int cmp_int(const void* a, const void* b) {
     return (*(int*)a - *(int*)b);
 }
@@ -195,21 +192,21 @@ int count_departures_in_range(const DayList* dl, int start_day, int end_day) {
     return r - l;
 }
 
-void destroy_flight_manager(FlightManager* fm){
-    if (fm->tmp_departure_days) {
+void destroy_flight_manager(FlightManager* flight_manager){
+    if (flight_manager->tmp_departure_days) {
         // you MUST store airport_count to do this safely
-        for (int i = 0; i < fm->tmp_departure_days_size; i++) {
-            free(fm->tmp_departure_days[i].days);
+        for (int i = 0; i < flight_manager->tmp_departure_days_size; i++) {
+            free(flight_manager->tmp_departure_days[i].days);
         }
-        free(fm->tmp_departure_days);
+        free(flight_manager->tmp_departure_days);
     }
 
-    g_hash_table_destroy(fm->flight_by_id);
-    g_hash_table_destroy(fm->airlines_by_total_delayed_time);
+    g_hash_table_destroy(flight_manager->flight_by_id);
+    g_hash_table_destroy(flight_manager->airlines_by_total_delayed_time);
 
-    if (fm->airlines_avg_delay)
-        g_array_free(fm->airlines_avg_delay, TRUE);
+    if (flight_manager->airlines_avg_delay)
+        g_array_free(flight_manager->airlines_avg_delay, TRUE);
 
-    free(fm);
+    free(flight_manager);
 }
 

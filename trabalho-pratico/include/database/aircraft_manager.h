@@ -1,11 +1,8 @@
 #ifndef AIRCRAFT_MANAGER_H
 #define AIRCRAFT_MANAGER_H
 
-#include <glib.h>
-#include <string.h>
-#include <stdio.h>
-
 #include "../models/aircraft.h"
+#include <glib.h>
 
 /**
  * @brief Structure that manages all aircrafts.

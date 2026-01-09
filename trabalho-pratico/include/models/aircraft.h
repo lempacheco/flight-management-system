@@ -1,9 +1,6 @@
 #ifndef AIRCRAFT_H
 #define AIRCRAFT_H
 
-#include "datetime.h"
-#include "../../include/validations/aircraft_validation.h"
-
 /**
  * @brief Structure representing an aircraft.
  *
@@ -77,7 +74,7 @@ const char* get_aircraft_model(Aircraft*);
  * @param aircraft Pointer to the Aircraft structure.
  * @return Number of flights associated with the aircraft.
  */
-int get_aircraft_q2_flight_count(Aircraft*);
+int get_aircraft_flight_count(Aircraft*);
 
 /** ----------- SETTERS -----------*/
 
@@ -117,18 +114,18 @@ void set_aircraft_model(Aircraft*, const char*);
  * Updates the internal flight counter used to compute statistics for query 2.
  *
  * @param aircraft Pointer to the Aircraft structure.
- * @param q2_flight_count New flight count value.
+ * @param flight_count New flight count value.
  */
-void set_aircraft_q2_flight_count(Aircraft*, int);
+void set_aircraft_flight_count(Aircraft*, int);
 
 /**
  * @brief Increments the aircraft flight counter by one.
  *
- * Used to increment the flights associated with said aircraft for q2 runtime optimization.
+ * Used to increment the flights associated with said aircraft.
  *
  * @param aircraft Pointer to the Aircraft structure.
  */
-void inc_q2_flight_count(Aircraft*);
+void inc_flight_count(Aircraft*);
 
 /* ----------- DESTROY -----------*/
 

@@ -1,5 +1,7 @@
 #include "../../include/database/reservation_manager.h"
 
+#include "../../include/models/datetime.h"
+
 typedef struct reservationManager{
 	GHashTable* reservation_by_reservation_id;
     GHashTable*  total_per_week;  // key:char* week, value: GHashTable (doc->float*)

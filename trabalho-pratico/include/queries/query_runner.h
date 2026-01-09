@@ -1,20 +1,8 @@
-#ifndef QUERIES_UTILS_H
-#define QUERIES_UTILS_H
+#ifndef QUERY_RUNNER_H
+#define QUERY_RUNNER_H
 
-
-#include <stdlib.h>
-#include <glib.h>
-#include <stdio.h>
-
-#include "../loader/loader.h"
-#include "../io/parser.h"
-#include "../io/output.h"
-#include "query1.h"
-#include "query2.h"
-#include "query3.h"
-#include "query4.h"
-#include "query5.h"
-#include "query6.h"
+#include "../database/database.h"
+ 
 
 /**
  * @brief Executes all commands listed in an input file.
@@ -43,11 +31,7 @@ void execute_command(Database *, const char *);
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query1(Database *,
-                    char **,
-                    char *,
-                    int,
-                    char);
+void execute_query1(Database*, char**, char*, int, char);
 
 /**
  * @brief Executes query 2 in batch mode.
@@ -62,11 +46,7 @@ void execute_query1(Database *,
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query2(Database *,
-                    char **,
-                    char *,
-                    int,
-                    char);
+void execute_query2(Database*, char**, char*, int, char);
 
 /**
  * @brief Executes query 3 in batch mode.
@@ -81,11 +61,7 @@ void execute_query2(Database *,
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query3(Database *,
-                    char **,
-                    char *,
-                    int,
-                    char);
+void execute_query3(Database*, char**, char*, int, char);
 
 /**
  * @brief Executes query 4 in batch mode.
@@ -100,11 +76,7 @@ void execute_query3(Database *,
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query4(Database *,
-                    char **,
-                    char *,
-                    int,
-                    char);
+void execute_query4(Database*, char **, char *, int, char);
 
 /**
  * @brief Executes query 5 in batch mode.
@@ -119,11 +91,7 @@ void execute_query4(Database *,
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query5(Database*,
-                    char**,
-                    char*,
-                    int,
-                    char);
+void execute_query5(Database*, char**, char*, int, char);
 
 /**
  * @brief Executes query 6 in batch mode.
@@ -139,10 +107,6 @@ void execute_query5(Database*,
  * @param count Number of tokens in the command.
  * @param separator Output field separator.
  */
-void execute_query6(Database *,
-                    char **,
-                    char *,
-                    int,
-                    char);
+void execute_query6(Database*, char**, char*, int, char);
 
 #endif

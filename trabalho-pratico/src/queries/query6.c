@@ -1,6 +1,14 @@
 #include "../../include/queries/query6.h"
 #include "glib.h"
 
+#include <stdlib.h>
+#include <stdio.h>
+
+#include "../../include/models/passenger.h"
+#include "../../include/models/flight.h"
+#include "../../include/models/reservation.h"
+
+
 typedef struct airport_list{
     char* code;
     int arrival_count;
@@ -63,26 +71,9 @@ void accumulate_arrival_for_q6(__attribute__ ((unused)) gpointer key, gpointer v
 
     char* flight1 = get_reservation_flight_id1(r);
     char* flight2 = get_reservation_flight_id2(r);
-    const char* nationality = get_q6_reservation_nationality(r);
+    const char* nationality = get_reservation_passenger_nationality(r);
 
     if (strcmp(nationality,q6->nationality)!=0) return;
-    /* Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flights[0]);
-
-    if (flight_1 == NULL || get_flight_status(flight_1)==CANCELLED) return;
-
-    airport_list_insert(q6->q6_data, get_flight_destination(flight_1));
-
-    if(flight2==NULL) return;
-
-    Flight* flight_2 =g_hash_table_lookup(q6->flight_ht, flight2);
-
-
-    if (flight_2 == NULL || get_flight_status(flight_2)==CANCELLED) return;
-
-    airport_list_insert(q6->q6_data, get_flight_destination(flight_2));
-
-    return;   */
-
     Flight* flight_1 = g_hash_table_lookup(q6->flight_ht, flight1);
         if (flight_1 != NULL && get_flight_status(flight_1) != CANCELLED) {
         airport_list_insert(q6->q6_data, get_flight_destination(flight_1));

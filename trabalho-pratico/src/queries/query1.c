@@ -1,5 +1,11 @@
 #include "../../include/queries/query1.h"
 
+#include <stdlib.h>
+#include <glib.h>
+#include <stdio.h>
+
+#include "../../include/validations/utils_validation.h"
+#include "../../include/validations/airport_validation.h"
 
 void q1_inc_from_flight(AirportManager* airport_manager, Flight* flight) {
     if (!airport_manager || !flight) return;
@@ -11,16 +17,16 @@ void q1_inc_from_flight(AirportManager* airport_manager, Flight* flight) {
     if (origin) {
         Airport* a_origin = get_airport_by_id(airport_manager, origin);
         if (a_origin) {
-            int q1_departures = get_q1_departures(a_origin);
-            set_q1_departures(a_origin, q1_departures+1);
+            int count_departures = get_airport_count_departures(a_origin);
+            set_airport_count_departures(a_origin, count_departures+1);
         }
     }
 
     if (destination) {
         Airport* a_dest = get_airport_by_id(airport_manager, destination);
         if (a_dest) {
-            int q1_arrivals = get_q1_arrivals(a_dest);
-            set_q1_arrivals(a_dest, q1_arrivals+1);
+            int count_arrivals = get_airport_count_arrivals(a_dest);
+            set_airport_count_arrivals(a_dest, count_arrivals+1);
         }
     }
 }
@@ -55,6 +61,6 @@ void query1(AirportManager* airport_manager, char code[], Airport** airport_resu
     if (!a) return;
 
     *airport_result = a;
-    *arrivals = get_q1_arrivals(a);
-    *departures = get_q1_departures(a);
+    *arrivals = get_airport_count_arrivals(a);
+    *departures = get_airport_count_departures(a);
 }

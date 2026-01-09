@@ -1,22 +1,17 @@
 #include "../../include/queries/query2.h"
 #include "glib.h"
 
-/* typedef struct aircraft_list {
-    Aircraft* aircraft;
-    int flight_count;
-} Aircraft_list;
+#include "../../include/models/flight.h"
+#include "../../include/database/flight_manager.h"
 
-typedef struct q2{
-    GHashTable* q2_data;
-    GHashTable* aircraft_ht;
-    char* manufacturer;
-} Q2;
-*/
+#include <stdlib.h>
+#include <glib.h>
+#include <stdio.h>
 
 typedef struct topn {
     Aircraft** items;
     int size;
-    int n; // N
+    int n;
 } TopN;
 
 
@@ -52,7 +47,7 @@ void query2(AircraftManager* aircraft_manager, int n, char* manufacturer, int* l
         if (!aircraft) insert_ok = 0;
 
         if(insert_ok){
-            count = get_aircraft_q2_flight_count(aircraft);
+            count = get_aircraft_flight_count(aircraft);
             if (count<=0) insert_ok = 0;
         }
         if (manufacturer != NULL && insert_ok){
@@ -76,7 +71,7 @@ void query2(AircraftManager* aircraft_manager, int n, char* manufacturer, int* l
     *result_flight_counts = malloc(topn.size*sizeof(int));
     for (int i=0;i<topn.size;i++){
         (*result_aircrafts)[i] = topn.items[i];
-        (*result_flight_counts)[i] = get_aircraft_q2_flight_count(topn.items[i]);
+        (*result_flight_counts)[i] = get_aircraft_flight_count(topn.items[i]);
     }
     g_free(topn.items);
 }
@@ -84,8 +79,8 @@ void query2(AircraftManager* aircraft_manager, int n, char* manufacturer, int* l
 int aircraft_cmp(Aircraft* a, Aircraft* b){
     if(!a || !b) return 0;
 
-    int flight_count_a = get_aircraft_q2_flight_count(a);
-    int flight_count_b = get_aircraft_q2_flight_count(b);
+    int flight_count_a = get_aircraft_flight_count(a);
+    int flight_count_b = get_aircraft_flight_count(b);
 
     if (flight_count_a>flight_count_b) return -1;
     if (flight_count_a<flight_count_b) return 1;

@@ -1,5 +1,25 @@
 #include "../../include/modes/interactive.h"
 
+#include <ncurses.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include "../../include/database/airport_manager.h"
+#include "../../include/database/reservation_manager.h"
+#include "../../include/database/flight_manager.h"
+#include "../../include/loader/loader.h"
+#include "../../include/queries/query1.h"
+#include "../../include/queries/query2.h"
+#include "../../include/queries/query3.h"
+#include "../../include/queries/query4.h"
+#include "../../include/queries/query5.h"
+#include "../../include/queries/query6.h"
+#include "../../include/queries/query_runner.h"
+#include "../../include/io/output.h"
+
 int interactive_menu(Database* db) {
     int result = -1;
     int r = 1;

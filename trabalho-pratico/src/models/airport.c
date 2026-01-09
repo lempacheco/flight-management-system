@@ -1,4 +1,7 @@
 #include "../../include/models/airport.h"
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 
 typedef struct airport {
 	char code[4]; // IATA: 3 letter code + '\0'
@@ -6,8 +9,8 @@ typedef struct airport {
 	const char* city;
 	const char* country;
 	AirportTypes type;
-	int q1_arrivals;
-    int q1_departures;
+	int count_arrivals;
+    int count_departures;
     int integer_id;
 } Airport;
 
@@ -20,8 +23,8 @@ Airport* initialize_airport(){
 	airport->city = NULL;
 	airport->country = NULL;
 
-	airport->q1_arrivals = 0;
-	airport->q1_departures = 0;
+	airport->count_arrivals = 0;
+	airport->count_departures = 0;
 	airport->integer_id = -1;
 
 	return airport;
@@ -77,14 +80,14 @@ AirportTypes get_airport_type(Airport* airport){
 	return airport->type;
 }
 
-int get_q1_arrivals(Airport* airport){
+int get_airport_count_arrivals(Airport* airport){
 
-	return airport->q1_arrivals;
+	return airport->count_arrivals;
 }
 
-int get_q1_departures(Airport* airport){
+int get_airport_count_departures(Airport* airport){
 
-	return airport->q1_departures;
+	return airport->count_departures;
 }
 
 /* SETTERS */
@@ -117,14 +120,14 @@ void set_airport_type (Airport* airport, AirportTypes new_value){
 	airport->type = new_value;
 }
 
-void set_q1_arrivals(Airport* airport, int new_value){
+void set_airport_count_arrivals(Airport* airport, int new_value){
 
-	airport->q1_arrivals = new_value;
+	airport->count_arrivals = new_value;
 }
 
-void set_q1_departures(Airport* airport, int new_value){
+void set_airport_count_departures(Airport* airport, int new_value){
 
-	airport->q1_departures = new_value;
+	airport->count_departures = new_value;
 }
 
 /* DESTROY */

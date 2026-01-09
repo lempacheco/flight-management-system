@@ -1,31 +1,13 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#include <stdlib.h>
-#include <glib.h>
-#include <stdio.h>
-#include "time.h"
 #include "../../include/database/database.h"
-#include "../../include/io/file.h"
-#include "../../include/validations/passenger_validation.h"
-#include "../../include/validations/reservation_validation.h"
-#include "../../include/queries/query1.h"
 
 #define SEPARATOR "\",\""
 
 typedef enum modelType{
     AIRCRAFT, AIRPORT, FLIGHT, PASSENGER, RESERVATION
 }ModelType;
-
-/**
- * @brief Returns today's date as an array of three integers.
- *
- * The array contains year, month, and day in that order.
- * Memory is dynamically allocated and must be freed by the caller.
- *
- * @return Pointer to an integer array of size 3: {year, month, day}.
- */
-int* get_today(void);
 
 /**
  * @brief Trims leading and trailing quotes, newlines, and whitespace from a string.

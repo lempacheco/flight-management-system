@@ -1,9 +1,10 @@
-#ifndef PASSAGEIROS_H
-#define PASSAGEIROS_H
+#ifndef PASSENGER_H
+#define PASSENGER_H
 
-#include "datetime.h"
-#include <stdio.h>
-
+/**
+ * @enum Gender
+ * @brief Enumeration of genders.
+ */
 typedef enum gender {
 	M,
 	F,

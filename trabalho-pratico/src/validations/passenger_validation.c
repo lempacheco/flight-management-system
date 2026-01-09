@@ -1,5 +1,10 @@
 #include "../../include/validations/passenger_validation.h"
 
+#include "../../include/validations/datetime_validation.h"
+#include "../../include/validations/utils_validation.h"
+#include <ctype.h>
+#include <string.h>
+
 int validate_passenger_email (const char* email){
 	if(email == NULL || strchr(email, '@') == NULL) return 0;
 
@@ -47,19 +52,6 @@ int validate_passenger_gender (const char* gender){
 			strcmp(gender, "O")==0
 		  );
 }
-
-/*
-	char documentNumber[10]; // 9 digits + '\0'
-	char* firstName;
-	char* lastName;
-	Datetime* dob;
-	char* nationality;
-	Gender gender;
-	char* email;
-	char* phone; // or static array
-	char* address;
-	char* photo; // path
-*/
 
 int validate_passenger(char **attributes, int size_attributes, int* today) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;

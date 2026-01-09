@@ -1,5 +1,11 @@
 #include "../../include/validations/airport_validation.h"
 
+#include <string.h>
+#include <stdlib.h>
+
+#include "../../include/validations/datetime_validation.h"
+#include "../../include/validations/utils_validation.h"
+
 int validate_airport_code (char code[]){
 	if (code[0] == '\0') {
 		return 0;

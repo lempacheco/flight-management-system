@@ -1,4 +1,4 @@
-#include "../../include/io/print_utils.h"
+#include "../include/test_output.h"
 
 void print_test_queries(int i, int passed, int count_passed, int count_failed, int number_of_cmds_per_query){
     if (i==1) printf("\nBEGIN QUERY 1 TESTS\n");

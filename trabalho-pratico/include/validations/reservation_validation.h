@@ -1,24 +1,9 @@
 #ifndef RESERVATION_VALIDATION_H
 #define RESERVATION_VALIDATION_H
 
-#include <ctype.h>
 #include "../database/flight_manager.h"
 #include "../database/passenger_manager.h"
-#include "../validations/flight_validation.h"
-#include "../validations/datetime_validation.h"
-#include "../validations/passenger_validation.h"
-#include "../validations/utils_validation.h"
-#include <glib.h>
 
-int validate_reservation_id(char* reservation_id);
-int validate_reservation_flight_ids(char* flight_ids);
-int validate_reservation_seat(char* seat);
-int validate_reservation_extra_luggage(char* extra_luggage);
-int validate_reservation_priority_boarding(char* priority_boarding);
-int validate_reservation_valid_flights(char* attributes, FlightManager*);
-int validate_reservation_valid_passengers(char* document_number, PassengerManager*);
-int validate_reservation(char **attributes, int size_attributes, PassengerManager*, FlightManager*);
-char** string_to_reservation_flight_ids(char* s);
 
 /**
  * @brief Valida o identificador de uma reserva.
@@ -32,7 +17,7 @@ char** string_to_reservation_flight_ids(char* s);
  * @param reservation_id String que representa o identificador da reserva.
  * @return 1 se o identificador for válido, 0 caso contrário.
  */
-int validate_reservation_id(char* reservation_id);
+int validate_reservation_id(char*);
 
 /**
  * @brief Valida o lugar atribuído a uma reserva.
@@ -47,7 +32,7 @@ int validate_reservation_id(char* reservation_id);
  * @param seat String que representa o lugar.
  * @return 1 se o lugar for válido, 0 caso contrário.
  */
-int validate_reservation_seat(char* seat);
+int validate_reservation_seat(char*);
 
 /**
  * @brief Valida a indicação de bagagem extra.
@@ -57,7 +42,7 @@ int validate_reservation_seat(char* seat);
  * @param extra_luggage String que indica a extra_luggage.
  * @return 1 se o valor for válido, 0 caso contrário.
  */
-int validate_reservation_extra_luggage(char* extra_luggage);
+int validate_reservation_extra_luggage(char*);
 
 /**
  * @brief Valida a indicação de embarque prioritário.
@@ -67,7 +52,7 @@ int validate_reservation_extra_luggage(char* extra_luggage);
  * @param priority_boarding String que indica o priority_boarding.
  * @return 1 se o valor for válido, 0 caso contrário.
  */
-int validate_reservation_priority_boarding(char* priority_boarding);
+int validate_reservation_priority_boarding(char*);
 
 /**
  * @brief Verifica se os voos associados a uma reserva são válidos.
@@ -79,7 +64,7 @@ int validate_reservation_priority_boarding(char* priority_boarding);
  * @param flight_manager Estrutura que contém a hashtable com os voos.
  * @return 1 se os voos forem válidos, 0 caso contrário.
  */
-int validate_reservation_valid_flights(char* attributes, FlightManager* flight_manager);
+int validate_reservation_valid_flights(char*, FlightManager*);
 
 /**
  * @brief Verifica se o passageiro associado à reserva é válido.
@@ -90,7 +75,7 @@ int validate_reservation_valid_flights(char* attributes, FlightManager* flight_m
  * @param passanger_manager Estrutura que contém a hashtable com os passageiros.
  * @return 1 se o passageiro existir, 0 caso contrário.
  */
-int validate_reservation_valid_passengers(char* document_number, PassengerManager* passanger_manager);
+int validate_reservation_valid_passengers(char*, PassengerManager*);
 
 /**
  * @brief Valida todos os campos de uma reserva.
@@ -109,7 +94,7 @@ int validate_reservation_valid_passengers(char* document_number, PassengerManage
  * @param flight_manager Estrutura que gere os voos.
  * @return 1 se a reserva for válida, 0 caso contrário.
  */
-int validate_reservation(char **attributes, int size_attributes, PassengerManager* passenger_manager, FlightManager* flight_manager);
+int validate_reservation(char **, int , PassengerManager*, FlightManager*);
 
 /**
  * @brief Valida a lista de identificadores de voos associados a uma reserva.
@@ -123,7 +108,7 @@ int validate_reservation(char **attributes, int size_attributes, PassengerManage
  * @param flight_ids String contendo os identificadores dos voos.
  * @return 1 se o formato e os identificadores forem válidos, 0 caso contrário.
  */
-int validate_reservation_flight_ids(char* flight_ids);
+int validate_reservation_flight_ids(char*);
 
 /**
  * @brief Extrai os identificadores de voo de uma string.
@@ -135,6 +120,6 @@ int validate_reservation_flight_ids(char* flight_ids);
  * @return Vetor de strings com os IDs dos voos ,
  *         ou NULL em caso de erro.
  */
-char** string_to_reservation_flight_ids(char* s);
+char** string_to_reservation_flight_ids(char*);
 
 #endif

@@ -7,7 +7,7 @@ typedef struct airportManager{
 	int airports_by_int_id_cap;
 } AirportManager;
 
-AirportManager* create_airport_manager(){
+AirportManager* create_airport_manager(void){
     AirportManager* airport_manager = malloc(sizeof(struct airportManager));
     GHashTable* airport_by_code = g_hash_table_new_full(
         g_str_hash,
@@ -49,11 +49,6 @@ Airport* get_airport_by_id(AirportManager* airport_manager, char code[]){
 
 Airport** get_all_airports_by_int_id(AirportManager* airport_manager){
     return airport_manager->airports_by_int_id;
-}
-
-Airport* get_airport_by_int_id(AirportManager* airport_manager, int id){
-    if (id < 0 || id >= airport_manager->next_integer_id) return NULL;
-    return airport_manager->airports_by_int_id[id];
 }
 
 int get_airports_by_int_id_size(AirportManager* airport_manager){

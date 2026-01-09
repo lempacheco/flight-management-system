@@ -8,19 +8,17 @@ WARN_ERROR_FLAGS = -Werror=discarded-qualifiers
 CFLAGS = -Wall -Wextra -pedantic $(OPT_FLAGS) $(WARN_ERROR_FLAGS)
 CFLAGS_DEBUG = -Wall -Wextra -pedantic -O2 -fsanitize=address,undefined -fno-omit-frame-pointer -g
 
-# Profile flags (gprof)
 CFLAGS_PROFILE = -pg -O2 $(WARN_ERROR_FLAGS)
 LDFLAGS_PROFILE = -pg
 
 PKG_CFLAGS := $(shell pkg-config --cflags glib-2.0)
 PKG_LIBS   := $(shell pkg-config --libs   glib-2.0)
 
-# ncurses: tenta usar pkg-config; se não houver, usa -lncurses simples
 NCURSES_CFLAGS := $(shell pkg-config --cflags ncurses 2>/dev/null || pkg-config --cflags ncursesw 2>/dev/null || echo "")
 NCURSES_LIBS   := $(shell pkg-config --libs   ncurses 2>/dev/null || pkg-config --libs   ncursesw 2>/dev/null || echo "-lncurses")
 
-SRC  := $(shell find src    -type f -name '*.c' ! -name 'main.c')
-TEST := $(shell find testes -type f -name '*.c' ! -name 'main.c')
+SRC  = src/**/*.c
+TEST = testes/**/*.c
 
 .PHONY: programa-principal
 programa-principal:

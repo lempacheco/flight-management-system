@@ -1,21 +1,8 @@
 #ifndef INTERACTIVE_H
 #define INTERACTIVE_H
 
-#include <ncurses.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/stat.h>
-#include <unistd.h>
-
 
 #include "../../include/database/database.h"
-#include "../../include/database/airport_manager.h"
-#include "../../include/database/reservation_manager.h"
-#include "../../include/database/flight_manager.h"
-#include "../../include/loader/loader.h"
-#include "../../include/queries/query1.h"
-#include "../../include/queries/queries_utils.h"
-#include "../../include/io/output.h"
 
 /**
  * @brief Displays and controls the main interactive menu.

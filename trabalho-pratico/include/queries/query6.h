@@ -2,13 +2,8 @@
 #define QUERY6_H
 
 
-#include <stdlib.h>
 #include <glib.h>
-#include <stdio.h>
 
-#include "../models/passenger.h"
-#include "../models/flight.h"
-#include "../models/reservation.h"
 #include "../database/flight_manager.h"
 #include "../database/passenger_manager.h"
 #include "../database/reservation_manager.h"
@@ -51,12 +46,7 @@ typedef struct q6 Q6;
  * @param result_code Output parameter with the airport code.
  * @param result_arrival_count Output parameter with the arrival count.
  */
-void query6(FlightManager* flight_manager,
-            PassengerManager* passenger_manager,
-            ReservationManager* reservation_manager,
-            char* nationality,
-            char** result_code,
-            int* result_arrival_count);
+void query6(FlightManager*, PassengerManager*, ReservationManager*, char*, char**, int*);
 
 /**
  * @brief Accumulates arrival counts for Query 6.
@@ -72,7 +62,7 @@ void query6(FlightManager* flight_manager,
  * @param value Pointer to a Reservation structure.
  * @param user_data Pointer to a Q6 structure.
  */
-void accumulate_arrival_for_q6(gpointer key, gpointer value, gpointer user_data);
+void accumulate_arrival_for_q6(gpointer, gpointer, gpointer);
 
 /**
  * @brief Inserts or updates an airport entry in the Query 6 hash table.
@@ -86,7 +76,7 @@ void accumulate_arrival_for_q6(gpointer key, gpointer value, gpointer user_data)
  *
  * @return 1 if a new airport was inserted, 0 otherwise.
  */
-int airport_list_insert(GHashTable* q6_data, char* airport);
+int airport_list_insert(GHashTable*, char*);
 
 /**
  * @brief Compares two AirportList entries.
@@ -102,7 +92,7 @@ int airport_list_insert(GHashTable* q6_data, char* airport);
  *         a positive value if a should come after b,
  *         or zero if they are equivalent.
  */
-int airport_cmp(AirportList* a, AirportList* b);
+int airport_cmp(AirportList*, AirportList*);
 
 /**
  * @brief Frees an AirportList structure.
@@ -113,6 +103,6 @@ int airport_cmp(AirportList* a, AirportList* b);
  *
  * @param data Pointer to an AirportList structure.
  */
-void free_airport_list(gpointer data);
+void free_airport_list(gpointer);
 
 #endif

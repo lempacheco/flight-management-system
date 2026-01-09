@@ -1,11 +1,10 @@
 #ifndef AIRPORT_H
 #define AIRPORT_H
 
-#include <string.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include "../../include/validations/airport_validation.h"
-
+/**
+ * @enum AirportTypes
+ * @brief Enumeration of supported airport types.
+ */
 typedef enum airportTypes {
 	small_airport,
 	medium_airport,
@@ -13,44 +12,6 @@ typedef enum airportTypes {
 	heliport,
 	seaplane_base
 } AirportTypes;
-
-typedef struct airport Airport;
-
-int get_airport_integer_id(Airport* airport);
-
-void set_airport_integer_id(Airport* airport, int id);
-
-
-Airport* initialize_airport();
-Airport* create_airport(char**);
-
-/* GETTERS */
-
-char* get_airport_code(Airport*);
-const char* get_airport_name(Airport*);
-const char* get_airport_city(Airport*);
-const char* get_airport_country(Airport*);
-AirportTypes get_airport_type(Airport*);
-int get_q1_arrivals(Airport*);
-int get_q1_departures(Airport*);
-
-/* SETTERS */
-
-void set_airport_code (Airport*, char newValue[]);
-void set_airport_name (Airport*, const char* newValue);
-void set_airport_city (Airport*, const char* newValue);
-void set_airport_country (Airport*, const char* newValue);
-void set_airport_type (Airport*, AirportTypes);
-void set_q1_arrivals(Airport*, int);
-void set_q1_departures(Airport*, int);
-
-/* DESTROY */
-
-void destroy_airport (Airport*);
-
-/* HELPERS */
-
-AirportTypes string_to_airport_type (char*);
 
 /**
  * @brief Structure representing an airport.
@@ -84,13 +45,8 @@ Airport* initialize_airport(void);
  * @param attributes Array of strings containing the airport attributes.
  * @return Pointer to the created Airport structure, or NULL if allocation fails.
  */
-Airport* create_airport(char** attributes);
+Airport* create_airport(char**);
 
-char* get_airport_code(Airport*);
-const char* get_airport_name(Airport*);
-const char* get_airport_city(Airport*);
-const char* get_airport_country(Airport*);
-AirportTypes get_airport_type(Airport*);
 /**
  * @brief Retrieves the airport IATA code.
  *
@@ -99,7 +55,7 @@ AirportTypes get_airport_type(Airport*);
  * @param airport Pointer to the Airport structure.
  * @return Pointer to the airport IATA code string.
  */
-char* get_airport_code(Airport* airport);
+char* get_airport_code(Airport*);
 
 /**
  * @brief Retrieves the airport name.
@@ -109,7 +65,7 @@ char* get_airport_code(Airport* airport);
  * @param airport Pointer to the Airport structure.
  * @return Airport name string.
  */
-const char* get_airport_name(Airport* airport);
+const char* get_airport_name(Airport*);
 
 /**
  * @brief Retrieves the airport city.
@@ -119,7 +75,7 @@ const char* get_airport_name(Airport* airport);
  * @param airport Pointer to the Airport structure.
  * @return Airport city string.
  */
-const char* get_airport_city(Airport* airport);
+const char* get_airport_city(Airport*);
 
 /**
  * @brief Retrieves the airport country.
@@ -129,7 +85,7 @@ const char* get_airport_city(Airport* airport);
  * @param airport Pointer to the Airport structure.
  * @return Airport country string.
  */
-const char* get_airport_country(Airport* airport);
+const char* get_airport_country(Airport*);
 
 /**
  * @brief Retrieves the airport type.
@@ -139,7 +95,22 @@ const char* get_airport_country(Airport* airport);
  * @param airport Pointer to the Airport structure.
  * @return Airport type.
  */
-AirportTypes get_airport_type(Airport* airport);
+AirportTypes get_airport_type(Airport*);
+
+/**
+ * @brief Returns the internal numeric identifier of the airport.
+ */
+int get_airport_integer_id(Airport*);
+
+/**
+ * @brief Returns the number of arrivals recorded for this airport.
+ */
+int get_airport_count_arrivals(Airport* airport);
+
+/**
+ * @brief Returns the number of departures recorded for this airport.
+ */
+int get_airport_count_departures(Airport* airport);
 
 /* HELPERS */
 /**
@@ -192,6 +163,22 @@ void set_airport_country(Airport* airport, const char* new_value);
  * @param new_value New airport type.
  */
 void set_airport_type(Airport* airport, AirportTypes new_value);
+
+/**
+ * @brief Sets the internal numeric identifier of the airport.
+ */
+void set_airport_integer_id(Airport* airport, int id);
+
+/**
+ * @brief Sets the arrival counter.
+ */
+void set_airport_count_arrivals(Airport* airport, int new_value);
+
+/**
+ * @brief Sets the departure counter.
+ */
+void set_airport_count_departures(Airport* airport, int new_value);
+
 
 /**
  * @brief Frees all memory associated with an Airport.

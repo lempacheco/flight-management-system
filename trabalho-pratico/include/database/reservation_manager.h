@@ -2,7 +2,7 @@
 #define RESERVATION_MANAGER_H
 
 #include <glib.h>
-#include <string.h>
+#include <stdio.h>
 #include "../models/reservation.h"
 
 /**
@@ -93,7 +93,7 @@ void destroy_reservation_manager(ReservationManager*);
 /**
  * @brief Returns the ISO week (starting Sunday) for a given datetime string.
  *
- *  Auxiliar function that constructs a string representing the Sunday of the week for a given
+ * Auxiliar function that constructs a string representing the Sunday of the week for a given
  * datetime in "YYYY-MM-DD" format.
  *
  * @param departure Datetime string in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM" format.
@@ -103,9 +103,9 @@ void destroy_reservation_manager(ReservationManager*);
 char* get_week_by_datetime(char departure[]);
 
 /**
- * @brief Updates the weekly total revenue for a passenger.
+ * @brief Updates the weekly total cost for a passenger.
  *
- * Auxiliar function tah if the week table does not exist, it is created. Then the total for
+ * Auxiliar function that ensures that if the week table does not exist, it is created. Then the total for
  * the passenger (identified by `doc`) is updated or initialized.
  *
  * @param reservation_manager Pointer to the ReservationManager.

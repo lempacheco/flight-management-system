@@ -1,15 +1,17 @@
 #include "../../include/validations/utils_validation.h"
 
-/* Functions return 1 when de parameter is valid, and 0 when the parameter is invalid */
+#include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
 
 int validate_parameter_empty(char** attributes, int size_attributes) {
-    if (!attributes) return 0; // empty list -> invalid
+    if (!attributes) return 0;
 
 	int r=1;
     for (int i = 0; r==1 && i<size_attributes; i++) {
         const char* param = attributes[i];
         if (!param || param[0] == '\0') {
-            r = 0; // param null -> invalid
+            r = 0;
         }
     }
 

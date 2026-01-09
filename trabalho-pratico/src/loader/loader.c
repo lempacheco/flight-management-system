@@ -1,4 +1,8 @@
 #include "../../include/loader/loader.h"
+#include "../../include/io/parser.h"
+
+#define RESULTS_DIR "resultados"
+#define MAX_LINE_SIZE 16384
 
 typedef struct modelInfo{
     const char* dataset_filename;

@@ -1,14 +1,6 @@
 #ifndef AIRPORT_VALIDATION_H
 #define AIRPORT_VALIDATION_H
 
-#include "../validations/datetime_validation.h"
-#include "../validations/utils_validation.h"
-
-int validate_airport_code (char code[]);
-int validate_icao (char icao[]);
-int validate_latitude_longitude (const char* value);
-int validate_airport_type (const char* type);
-int validate_airport(char **attributes, int size_attributes);
 
 /**
  * @brief Validates an airport IATA code.
@@ -21,7 +13,7 @@ int validate_airport(char **attributes, int size_attributes);
  * @param code String representing the airport code.
  * @return 1 if the code is valid, 0 otherwise.
  */
-int validate_airport_code(char code[]);
+int validate_airport_code(char []);
 
 /**
  * @brief Validates an airport ICAO code.
@@ -33,7 +25,7 @@ int validate_airport_code(char code[]);
  * @param icao String representing the ICAO code.
  * @return 1 if the code is valid, 0 otherwise.
  */
-int validate_icao(char icao[]);
+int validate_icao(char []);
 
 /**
  * @brief Syntactically validates a latitude/longitude.
@@ -44,7 +36,7 @@ int validate_icao(char icao[]);
  * @param value String representing the latutude/longitude.
  * @return 1 if the syntax is valid, 0 otherwise.
  */
-int validate_latitude_longitude_syntactic(const char* value);
+int validate_latitude_longitude_syntactic(const char*);
 
 /**
  * @brief Validates the latitude of an airport.
@@ -55,7 +47,7 @@ int validate_latitude_longitude_syntactic(const char* value);
  * @param value String representing the latitude.
  * @return 1 if the latitude is valid, 0 otherwise.
  */
-int validate_latitude(const char *value);
+int validate_latitude(const char *);
 
 /**
  * @brief Validates the longitude of an airport.
@@ -66,7 +58,7 @@ int validate_latitude(const char *value);
  * @param value String representing the longitude.
  * @return 1 if the longitude is valid, 0 otherwise.
  */
-int validate_longitude(const char *value);
+int validate_longitude(const char *);
 
 /**
  * @brief Validates the type of an airport.
@@ -81,7 +73,7 @@ int validate_longitude(const char *value);
  * @param type String representing the airport type.
  * @return 1 if the type is valid, 0 otherwise.
  */
-int validate_airport_type(const char* type);
+int validate_airport_type(const char*);
 
 /**
  * @brief Validates all relevant airport attributes.
@@ -97,6 +89,6 @@ int validate_airport_type(const char* type);
  * @param size_attributes Number of attributes in the array.
  * @return 1 if the airport is valid, 0 otherwise.
  */
-int validate_airport(char **attributes, int size_attributes);
+int validate_airport(char **, int);
 
 #endif

@@ -1,8 +1,10 @@
 #include "../../include/models/aircraft.h"
+#include <stdlib.h>
+#include <string.h>
 
 typedef struct aircraft {
 	const char* identifier;
-    int q2_flight_count;
+    int flight_count;
 	const char* manufacturer;
 	const char* model;
 } Aircraft;
@@ -25,7 +27,7 @@ Aircraft* create_aircraft(char** attributes){
         return NULL;
     }
 
-    new_aircraft->q2_flight_count = 0;
+    new_aircraft->flight_count = 0;
 
     set_aircraft_identifier(new_aircraft, attributes[0]);
     set_aircraft_manufacturer(new_aircraft, attributes[1]);
@@ -48,8 +50,8 @@ const char* get_aircraft_model(Aircraft* aircraft){
     return aircraft->model;
 }
 
-int get_aircraft_q2_flight_count(Aircraft* aircraft){
-    return aircraft->q2_flight_count;
+int get_aircraft_flight_count(Aircraft* aircraft){
+    return aircraft->flight_count;
 }
 /* SETTERS */
 
@@ -68,12 +70,12 @@ void set_aircraft_model(Aircraft* aircraft, const char* model){
 	aircraft->model = strdup(model);
 }
 
-void set_aircraft_q2_flight_count(Aircraft* aircraft, int q2_flight_count){
-    aircraft->q2_flight_count=q2_flight_count;
+void set_aircraft_flight_count(Aircraft* aircraft, int flight_count){
+    aircraft->flight_count=flight_count;
 }
 
-void inc_q2_flight_count(Aircraft* aircraft){
-    aircraft->q2_flight_count++;
+void inc_flight_count(Aircraft* aircraft){
+    aircraft->flight_count++;
 }
 
 /* DESTROY */

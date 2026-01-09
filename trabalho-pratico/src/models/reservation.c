@@ -1,10 +1,13 @@
 #include "../../include/models/reservation.h"
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 typedef struct reservation{
     char flight_id1[9];
     char flight_id2[9];
     char document_number[10]; 
-    const char* q6_nationality;
+    const char* passenger_nationality;
     float price;
     char reservation_id[11]; // 'R' followed by 9 digits
 }Reservation;
@@ -18,7 +21,7 @@ Reservation* initialize_reservation(){
     reservation->flight_id2[0] = '\0';
     reservation->document_number[0]='\0';
 
-    reservation->q6_nationality = NULL;
+    reservation->passenger_nationality = NULL;
 
     return reservation;
 }
@@ -71,8 +74,8 @@ float get_reservation_price(Reservation* reservation){
     return reservation->price;
 }
 
-const char* get_q6_reservation_nationality(Reservation* reservation){
-    return reservation->q6_nationality;
+const char* get_reservation_passenger_nationality(Reservation* reservation){
+    return reservation->passenger_nationality;
 }
 
 /* SETTERS */
@@ -103,16 +106,16 @@ void set_reservation_price(Reservation* reservation, float price){
     reservation->price=price;
 }
 
-void set_q6_reservation_nationality(Reservation* reservation, const char* nationality){
-    free((void*)reservation->q6_nationality);
-    reservation->q6_nationality = strdup(nationality);
+void set_reservation_passenger_nationality(Reservation* reservation, const char* nationality){
+    free((void*)reservation->passenger_nationality);
+    reservation->passenger_nationality = strdup(nationality);
 }
 
 /* DESTROY */
 
 void destroy_reservation(Reservation* reservation){
     if (!reservation) return;
-    free((void*)reservation->q6_nationality);
+    free((void*)reservation->passenger_nationality);
 
     free(reservation);
 }

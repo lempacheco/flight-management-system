@@ -1,5 +1,9 @@
 #include "../../include/validations/aircraft_validation.h"
 
+#include <string.h>
+#include "../../include/validations/datetime_validation.h"
+#include "../../include/validations/utils_validation.h"
+
 int validate_aircraft_id(char* id){
     int len = strlen(id), i, r=1;
 

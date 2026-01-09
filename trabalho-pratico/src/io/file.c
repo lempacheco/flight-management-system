@@ -1,4 +1,6 @@
 #include "../../include/io/file.h"
+#include <stdlib.h>
+#include <string.h>
 
 FILE* open_file(const char* path, const char* mode) {
     FILE* file = fopen(path, mode);

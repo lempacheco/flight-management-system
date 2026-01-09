@@ -70,11 +70,6 @@ int compare_airline_avg_delay(const void* x, const void* y);
  * @param result_avg_delay Output array of average delay values.
  * @param len Output parameter with the total number of available results.
  */
-void query5(FlightManager* fm,
-            int n,
-            char*** result_airlines,
-            int** result_delay_count,
-            float** result_avg_delay,
-            int* len);
+void query5(FlightManager*, int, char***, int**, float**, int*);
 
 #endif

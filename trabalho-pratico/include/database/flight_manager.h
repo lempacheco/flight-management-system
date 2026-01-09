@@ -21,31 +21,19 @@ typedef struct delayedFlightsByAirline DelayedFlightsByAirline;
 typedef struct avgDelayByAirline AvgDelayByAirline;
 
 /**
+ * @brief Dynamic list of departure days for one airport.
+ *
+ * This structure stores all departure dates (as integers) for a given airport.
+ */
+typedef struct dayList DayList;
+
+/**
  * @brief Manages all flight-related data.
  *
  * The FlightManager stores flights indexed by ID, groups flights by
  * airport and departure time, and maintains airline delay statistics.
  */
 typedef struct flightManager FlightManager;
-typedef struct dayList DayList;
-int lower_bound(const int* a, int n, int value);
-
-// first index > value
-int upper_bound(const int* a, int n, int value);
-
-int count_departures_in_range(
-    const DayList* dl,
-    int start_day,
-    int end_day
-);
-
-const DayList* get_departure_days_for_airport(
-    FlightManager* flight_manager,
-    int airport_id
-);
-
-int get_departure_days_size(const DayList* dl);
-
 
 /**
  * @brief Creates and initializes a FlightManager.
@@ -56,7 +44,6 @@ int get_departure_days_size(const DayList* dl);
  * @return Pointer to the newly created FlightManager.
  */
 FlightManager* create_flight_manager(void);
-void sort_flight_manager_tmp_departure_days(FlightManager* fm);
 
 /**
  * @brief Comparison function for string keys used in GTree.
@@ -71,9 +58,7 @@ void sort_flight_manager_tmp_departure_days(FlightManager* fm);
  *         the first string is found to be less than, equal to, or
  *         greater than the second string.
  */
-gint compare_strings_with_data(gconstpointer a,
-                               gconstpointer b,
-                               gpointer user_data);
+gint compare_strings_with_data(gconstpointer, gconstpointer, gpointer);
 
 /**
  * @brief Adds a flight to the FlightManager.
@@ -86,7 +71,7 @@ gint compare_strings_with_data(gconstpointer a,
  * @param flight_manager Pointer to the FlightManager.
  * @param flight Pointer to the Flight to be added.
  */
-void add_flight(FlightManager* flight_manager, Flight* flight, int, int);
+void add_flight(FlightManager*, Flight*, int, int);
 
 /**
  * @brief Retrieves all flights indexed by ID.
@@ -97,7 +82,7 @@ void add_flight(FlightManager* flight_manager, Flight* flight, int, int);
  * @param flight_manager Pointer to the FlightManager.
  * @return GHashTable mapping flight IDs to Flight objects.
  */
-GHashTable* get_all_flights_by_id(FlightManager* flight_manager);
+GHashTable* get_all_flights_by_id(FlightManager*);
 
 /**
  * @brief Retrieves a flight by its identifier.
@@ -109,7 +94,7 @@ GHashTable* get_all_flights_by_id(FlightManager* flight_manager);
  * @param id Flight identifier.
  * @return Pointer to the Flight if found, NULL otherwise.
  */
-Flight* get_flight_by_id(FlightManager* flight_manager, char* id);
+Flight* get_flight_by_id(FlightManager*, char*);
 
 /**
  * @brief Retrieves all flights grouped by airport.
@@ -120,7 +105,7 @@ Flight* get_flight_by_id(FlightManager* flight_manager, char* id);
  * @param flight_manager Pointer to the FlightManager.
  * @return GHashTable mapping airport codes to GTree structures.
  */
-GHashTable* get_all_flights_by_airport(FlightManager* flight_manager);
+GHashTable* get_all_flights_by_airport(FlightManager*);
 
 /**
  * @brief Retrieves flights associated with a specific airport.
@@ -132,7 +117,7 @@ GHashTable* get_all_flights_by_airport(FlightManager* flight_manager);
  * @param code Airport code.
  * @return GTree containing flights indexed by actual departure datetime.
  */
-GTree* get_flights_by_airport(FlightManager* flight_manager, char* code);
+GTree* get_flights_by_airport(FlightManager*, char*);
 
 /**
  * @brief Retrieves all delayed flight statistics by airline.
@@ -143,7 +128,7 @@ GTree* get_flights_by_airport(FlightManager* flight_manager, char* code);
  * @param flight_manager Pointer to the FlightManager.
  * @return GHashTable mapping airline identifiers to delay statistics.
  */
-GHashTable* get_all_delayed_flights_by_airline(FlightManager* flight_manager);
+GHashTable* get_all_delayed_flights_by_airline(FlightManager*);
 
 /**
  * @brief Retrieves delay statistics for a specific airline.
@@ -155,8 +140,7 @@ GHashTable* get_all_delayed_flights_by_airline(FlightManager* flight_manager);
  * @param airline Airline identifier.
  * @return Pointer to DelayedFlightsByAirline structure or NULL if not found.
  */
-DelayedFlightsByAirline* get_delayed_flight_by_airline(FlightManager* flight_manager,
-                                                       char* airline);
+DelayedFlightsByAirline* get_delayed_flight_by_airline(FlightManager*, char*);
 
 /**
  * @brief Retrieves the total accumulated delay time for an airline.
@@ -167,7 +151,7 @@ DelayedFlightsByAirline* get_delayed_flight_by_airline(FlightManager* flight_man
  * @param r Pointer to a DelayedFlightsByAirline structure.
  * @return Total delay time.
  */
-int get_delayed_flight_by_airline_total_delay(DelayedFlightsByAirline* r);
+int get_delayed_flight_by_airline_total_delay(DelayedFlightsByAirline*);
 
 /**
  * @brief Retrieves the number of delayed flights for an airline.
@@ -178,7 +162,7 @@ int get_delayed_flight_by_airline_total_delay(DelayedFlightsByAirline* r);
  * @param r Pointer to a DelayedFlightsByAirline structure.
  * @return Number of delayed flights.
  */
-int get_delayed_flight_by_airline_delayed_flights(DelayedFlightsByAirline* r);
+int get_delayed_flight_by_airline_delayed_flights(DelayedFlightsByAirline*);
 
 /**
  * @brief Retrieves the array containing average delay statistics per airline.
@@ -189,7 +173,7 @@ int get_delayed_flight_by_airline_delayed_flights(DelayedFlightsByAirline* r);
  * @param flight_manager Pointer to the FlightManager.
  * @return GArray containing AvgDelayByAirline structures.
  */
-GArray* get_all_airlines_avg_delay(FlightManager* flight_manager);
+GArray* get_all_airlines_avg_delay(FlightManager*);
 
 /**
  * @brief Sets the array containing average delay statistics per airline.
@@ -199,8 +183,7 @@ GArray* get_all_airlines_avg_delay(FlightManager* flight_manager);
  * @param flight_manager Pointer to the FlightManager.
  * @param airlines_avg_delay GArray containing average delay statistics.
  */
-void set_all_airlines_avg_delay(FlightManager* flight_manager,
-                                GArray* airlines_avg_delay);
+void set_all_airlines_avg_delay(FlightManager*, GArray*);
 
 /**
  * @brief Destroys a FlightManager and frees all associated resources.
@@ -210,6 +193,35 @@ void set_all_airlines_avg_delay(FlightManager* flight_manager,
  *
  * @param flight_manager Pointer to the FlightManager to be destroyed.
  */
-void destroy_flight_manager(FlightManager* flight_manager);
+void destroy_flight_manager(FlightManager*);
+
+/**
+ * @brief Get the list of departure days for an airport.
+ *
+ * @param fm FlightManager instance
+ * @param airport_id Airport index
+ * @return Pointer to DayList, or NULL if airport_id is invalid
+ */
+const DayList* get_departure_days_for_airport(FlightManager*, int);
+
+/**
+ * @brief Get number of departure days stored in a DayList.
+ */
+int get_departure_days_size(const DayList*);
+
+/**
+ * @brief Sort all departure-day lists.
+ */
+void sort_flight_manager_tmp_departure_days(FlightManager*);
+
+/**
+ * @brief Count departures between two days (inclusive).
+ *
+ * @param dl DayList (must be sorted)
+ * @param start_day Start day
+ * @param end_day End day
+ * @return Number of departures in the range
+ */
+int count_departures_in_range(const DayList*, int, int);
 
 #endif

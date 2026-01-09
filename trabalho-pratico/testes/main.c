@@ -1,4 +1,5 @@
-#include "include/queries/tests_queries.h"
+#include "include/command_runner.h"
+#include "include/test_runner.h"
 
 int main(int argc, char** argv){
     if (argc != 4){

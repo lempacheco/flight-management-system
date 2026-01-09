@@ -1,4 +1,8 @@
 #include "../../include/models/datetime.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 
 /* HELPERS */
 
@@ -102,9 +106,23 @@ int datetime_diff(char d1[], char d2[]){
     return llabs(datetime_to_minutes(d1)-datetime_to_minutes(d2));
 }
 
-int datetime_to_day_since_epoch(char *dt) {
+int date_to_integer(char *dt) {
     int y = atoi(dt);
     int m = atoi(dt + 5);
     int d = atoi(dt + 8);
     return y * 10000 + m * 100 + d;
+}
+
+int* get_today() {
+    time_t t = time(NULL);
+    struct tm tm;
+    localtime_r(&t, &tm);
+
+    int* today = malloc(sizeof(int)*3);
+
+    today[0] = tm.tm_year + 1900;
+    today[1] = tm.tm_mon + 1;
+    today[2] =    tm.tm_mday;
+
+    return today;
 }

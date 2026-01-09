@@ -1,8 +1,6 @@
 #ifndef DATABASE_H
 #define DATABASE_H
 
-#include <glib.h>
-#include <stdio.h>
 #include "aircraft_manager.h"
 #include "airport_manager.h"
 #include "flight_manager.h"

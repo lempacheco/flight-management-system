@@ -2,10 +2,12 @@
 #define QUERY3_H
 
 #include <glib.h>
+
 #include "../models/flight.h"
 #include "../models/airport.h"
-#include "../models/datetime.h"
-#include "../loader/loader.h"
+#include "../database/flight_manager.h"
+#include "../database/airport_manager.h"
+
 
 /**
  * @brief Auxiliary structure used to count flights within a date range.
@@ -53,6 +55,6 @@ void count_origins(gpointer, gpointer, gpointer);
  * @param result_airport Output parameter with the resulting Airport.
  * @param result_count Output parameter with the total number of flights.
  */
-void query3(char initial_date[], char final_date[], FlightManager* flight_manager, AirportManager* airport_manager, Airport** result_airport, int* result_count);
+void query3(char[], char[], FlightManager*, AirportManager*, Airport**, int*);
 
 #endif

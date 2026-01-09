@@ -1,4 +1,10 @@
-#include "../../include/queries/tests_queries.h"
+#include "../include/test_runner.h"
+
+#include <string.h>
+#include "../../testes/include/command_runner.h"
+#include "../../testes/include/test_output.h"
+#include "../../include/modes/batch.h"
+#include "../../include/io/file.h"
 
 void test_queries(int number_of_cmds, char* actual_directory_path, char* expected_directory_path){
     int i, count_passed=0, count_failed=0, r=1, passed;

@@ -1,5 +1,13 @@
 #include "../../include/validations/flight_validation.h"
 
+#include <glib.h>
+#include "../../include/validations/utils_validation.h"
+#include "../../include/validations/datetime_validation.h"
+#include "../../include/validations/aircraft_validation.h"
+#include "../../include/validations/airport_validation.h"
+#include "../../include/validations/utils_validation.h"
+#include "../../include/models/datetime.h"
+
 int validate_flight(char **attributes, int size_attributes, AircraftManager* aircraft_manager, int* today){
     return (validate_flight_syntactic(attributes, size_attributes, today) && validate_flight_logic(attributes, aircraft_manager));
 }
@@ -66,8 +74,15 @@ int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager){
         if (strcmp(actual_arrival, "N/A") != 0) return 0;
     }
 
+    //if status is not CANCELLED, actual departure and actual arrival should not be "N/A"
+    if (strcmp(status, "Cancelled") != 0) {
+        if (strcmp(actual_departure, "N/A") == 0 || strcmp(actual_arrival, "N/A") == 0) {
+            return 0;
+        }
+    }
+
     //arrival and actual arrival can't be older than departure and actual departure, respectively
-    if (datetime_cmp(departure, arrival) >= 0) return 0; //PROBLEMA AQUI
+    if (datetime_cmp(departure, arrival) >= 0) return 0;
     if ((strcmp(actual_departure, "N/A") != 0) && (strcmp(actual_arrival, "N/A") != 0))
         if (datetime_cmp(actual_departure, actual_arrival) >= 0) return 0;
 

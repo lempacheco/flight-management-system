@@ -2,7 +2,6 @@
 #define PASSENGER_MANAGER_H
 
 #include <glib.h>
-#include <string.h>
 #include "../models/passenger.h"
 
 /**

@@ -1,13 +1,7 @@
 #ifndef LOADER_H
 #define LOADER_H
 
-#include <glib.h>
-#include <stdio.h>
-#include "../io/parser.h"
 #include "../database/database.h"
-
-#define RESULTS_DIR "resultados"
-#define MAX_LINE_SIZE 16384
 
 /**
  * @brief Structure containing metadata about a dataset model.

@@ -1,9 +1,10 @@
-#ifndef VOOS_H
-#define VOOS_H
+#ifndef FLIGHTS_H
+#define FLIGHTS_H
 
-#include "datetime.h"
-#include "../../include/validations/flight_validation.h"
-
+/**
+ * @enum FlightStatus
+ * @brief Enumeration of supported flight status.
+ */
 typedef enum flightStatus{
     ON_TIME,
     DELAYED,

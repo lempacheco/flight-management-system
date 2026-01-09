@@ -1,21 +1,8 @@
 #ifndef FLIGHT_VALIDATION_H
 #define FLIGHT_VALIDATION_H
 
-#include <glib.h>
-#include "../validations/utils_validation.h"
-#include "../validations/datetime_validation.h"
-#include "../validations/aircraft_validation.h"
-#include "../validations/airport_validation.h"
-#include "../validations/utils_validation.h"
 #include "../database/aircraft_manager.h"
 
-int validate_flight(char**, int, AircraftManager*, int*);
-int validate_flight_syntactic(char **, int, int*);
-int validate_flight_id(char*);
-int validate_flight_datetime_value(char [],char*, int, int*);
-int validate_flight_gate(char*);
-int validate_flight_status(char*);
-int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager);
 
 /**
  * @brief Validates a complete flight record.
@@ -29,8 +16,8 @@ int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager);
  * @param today Pointer to an integer array representing the current date.
  * @return 1 if the flight is valid, 0 otherwise.
  */
-int validate_flight(char **attributes, int size_attributes,
-                    AircraftManager* aircraft_manager, int* today);
+int validate_flight(char **, int,
+                    AircraftManager*, int*);
 
 /**
  * @brief Performs syntactic validation of flight attributes.
@@ -44,7 +31,7 @@ int validate_flight(char **attributes, int size_attributes,
  * @param today Pointer to an integer array representing the current date.
  * @return 1 if all syntactic checks pass, 0 otherwise.
  */
-int validate_flight_syntactic(char **attributes, int size_attributes, int* today);
+int validate_flight_syntactic(char **, int, int*);
 
 /**
  * @brief Validates the format of a flight identifier.
@@ -57,7 +44,7 @@ int validate_flight_syntactic(char **attributes, int size_attributes, int* today
  * @param id String representing the flight identifier.
  * @return 1 if the identifier is valid, 0 otherwise.
  */
-int validate_flight_id(char* id);
+int validate_flight_id(char*);
 
 /**
  * @brief Validates a flight datetime field.
@@ -73,7 +60,7 @@ int validate_flight_id(char* id);
  * @param today Pointer to an integer array representing the current date.
  * @return 1 if the datetime value is valid, 0 otherwise.
  */
-int validate_flight_datetime_value(char value[], char* status, int isActual, int* today);
+int validate_flight_datetime_value(char [], char*, int, int*);
 
 /**
  * @brief Validates the flight status.
@@ -86,7 +73,7 @@ int validate_flight_datetime_value(char value[], char* status, int isActual, int
  * @param status String representing the flight status.
  * @return 1 if the status is valid, 0 otherwise.
  */
-int validate_flight_status(char* status);
+int validate_flight_status(char*);
 
 /**
  * @brief Performs logical validation of flight attributes.
@@ -102,6 +89,6 @@ int validate_flight_status(char* status);
  * @param aircraft_manager Pointer to the AircraftManager.
  * @return 1 if all the rules are followed, 0 otherwise.
  */
-int validate_flight_logic(char** attributes, AircraftManager* aircraft_manager);
+int validate_flight_logic(char**, AircraftManager*);
 
 #endif

@@ -1,12 +1,7 @@
 #ifndef DATETIME_VALIDATION_H
 #define DATETIME_VALIDATION_H
 
-#include <time.h>
-#include <string.h>
-#include <stdlib.h>
-#include "../../include/models/datetime.h"
-
-int validate_datetime(const char *s, int* today);
+int validate_datetime(const char *, int*);
 
 /**
  * @brief Validates a string that represents a date or date and hour.
@@ -25,7 +20,7 @@ int validate_datetime(const char *s, int* today);
  * @param value Integer that represents the current date.
  * @return 1 if valid, 0 otherwise.
  */
-int validate_datetime(const char *s, int* today);
+int validate_datetime(const char *, int*);
 
 
 #endif

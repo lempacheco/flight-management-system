@@ -2,8 +2,6 @@
 #define FILE_H
 
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 /**
  * @brief Opens a file at the given path with the specified mode.

@@ -1,10 +1,7 @@
 #ifndef UTILS_VALIDATION_H
 #define UTILS_VALIDATION_H
 
-#include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
-#include <ctype.h>
 
 /**
  * @brief Valida se todos os parâmetros de um vetor de strings estão preenchidos.
@@ -26,7 +23,7 @@ int validate_parameter_empty(char** attributes, int size_attributes);
  *
  * Esta função escreve no ficheiro de erros uma linha contendo todos os
  * parâmetros de um dado recebidos, formatados entre aspas e separados por vírgulas.
- * 
+ *
  *
  * @param errors_file Ponteiro para o ficheiro onde os erros serão escritos.
  * @param attributes Vetor de strings que contém os parâmetros a escrever.

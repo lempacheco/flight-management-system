@@ -1,4 +1,4 @@
-#include "../../include/queries/tests_utils.h"
+#include "../include/command_runner.h"
 #include <stdio.h>
 
 void run_commands(char** argv){

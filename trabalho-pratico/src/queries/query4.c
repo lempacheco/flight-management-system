@@ -1,5 +1,10 @@
 #include "../../include/queries/query4.h"
 
+#include <glib.h>
+#include <stdio.h>
+#include "time.h"
+#include "../../include/loader/loader.h"
+#include "../../include/models/datetime.h"
 
 typedef struct passengerspent{
     char* doc;

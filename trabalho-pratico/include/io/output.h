@@ -4,8 +4,6 @@
 #include "../../include/models/airport.h"
 #include "../../include/models/aircraft.h"
 #include "../../include/models/passenger.h"
-#include <stdlib.h>
-#include <glib.h>
 
 /**
  * @brief Formats the output for Query 1.

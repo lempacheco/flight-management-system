@@ -1,10 +1,5 @@
-#ifndef RESERVAS_H
-#define RESERVAS_H
-
-#include <string.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include "flight.h"
+#ifndef RESERVATION_H
+#define RESERVATION_H
 
 /**
  * @struct reservation
@@ -100,7 +95,7 @@ float get_reservation_price(Reservation* reservation);
  * @param reservation Pointer to the Reservation.
  * @return Nationality string.
  */
-const char* get_q6_reservation_nationality(Reservation* reservation);
+const char* get_reservation_passenger_nationality(Reservation* reservation);
 
 /**
  * @brief Sets the reservation identifier.
@@ -164,7 +159,7 @@ void set_reservation_price(Reservation* reservation, float price);
  * @param reservation Pointer to the Reservation.
  * @param nationality Nationality string.
  */
-void set_q6_reservation_nationality(Reservation* reservation, const char* nationality);
+void set_reservation_passenger_nationality(Reservation* reservation, const char* nationality);
 
 /**
  * @brief Frees all memory associated with a Reservation.

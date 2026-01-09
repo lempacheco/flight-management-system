@@ -2,19 +2,22 @@
 #define AIRPORT_MANAGER_H
 
 #include <glib.h>
-#include <string.h>
 #include "../models/airport.h"
 
 /**
- * @brief Structure that manages all airports.
+ * @brief Central index and storage for all airports.
  *
- * The AirportManager keeps a hash table of airports keyed by code,
- * as well as additional statistics (q1_stats) and a flag indicating
- * whether q1_stats has been built.
+ * The AirportManager provides two complementary indexing mechanisms:
+ *
+ * 1. A hash table that maps airport codes to Airport objects.
+ * 2. A dense integer-indexed array that maps a unique integer ID to each Airport.
+ *
+ * Each airport inserted into the manager is assigned a unique integer ID in
+ * insertion order. This integer ID allows airports to be used as array indexes
+ * in other modules to achieve fast, cache-friendly access.
  */
 typedef struct airportManager AirportManager;
-Airport** get_all_airports_by_int_id(AirportManager* airport_manager);
-int get_airports_by_int_id_size(AirportManager* airport_manager);
+
 /**
  * @brief Creates and initializes a new AirportManager.
  *
@@ -22,7 +25,7 @@ int get_airports_by_int_id_size(AirportManager* airport_manager);
  *
  * @return Pointer to the created AirportManager.
  */
-AirportManager* create_airport_manager();
+AirportManager* create_airport_manager(void);
 
 /**
  * @brief Adds an airport to the manager.
@@ -33,7 +36,7 @@ AirportManager* create_airport_manager();
  * @param airport_manager Pointer to the AirportManager.
  * @param airport Pointer to the Airport to add.
  */
-void add_airport(AirportManager* airport_manager, Airport* airport);
+void add_airport(AirportManager*, Airport*);
 
 /**
  * @brief Returns the internal hash table with all the airports.
@@ -43,7 +46,7 @@ void add_airport(AirportManager* airport_manager, Airport* airport);
  * @param airport_manager Pointer to the AirportManager.
  * @return GHashTable* containing all airports keyed by their code.
  */
-GHashTable* get_all_airports_by_id(AirportManager* airport_manager);
+GHashTable* get_all_airports_by_id(AirportManager*);
 
 /**
  * @brief Encounters an airport by its IATA code.
@@ -54,7 +57,24 @@ GHashTable* get_all_airports_by_id(AirportManager* airport_manager);
  * @param code String representing the IATA code of the airport.
  * @return Pointer to the Airport if found, NULL otherwise.
  */
-Airport* get_airport_by_id(AirportManager* airport_manager, char code[]);
+Airport* get_airport_by_id(AirportManager*, char[]);
+
+/**
+ * @brief Get the array of all airports indexed by integer ID.
+ *
+ *
+ * @param airport_manager AirportManager instance
+ * @return Array of Airport pointers
+ */
+Airport** get_all_airports_by_int_id(AirportManager*);
+
+/**
+ * @brief Get the number of airports stored.
+ *
+ * @param airport_manager AirportManager instance
+ * @return Number of airports
+ */
+int get_airports_by_int_id_size(AirportManager*);
 
 /**
  * @brief Destroys an AirportManager and frees all associated memory.
@@ -63,6 +83,6 @@ Airport* get_airport_by_id(AirportManager* airport_manager, char code[]);
  *
  * @param airport_manager Pointer to the AirportManager to destroy.
  */
-void destroy_airport_manager(AirportManager* airport_manager);
+void destroy_airport_manager(AirportManager*);
 
 #endif

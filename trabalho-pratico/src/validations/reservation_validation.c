@@ -1,5 +1,11 @@
 #include "../../include/validations/reservation_validation.h"
 
+#include "../../include/validations/flight_validation.h"
+#include "../../include/validations/datetime_validation.h"
+#include "../../include/validations/passenger_validation.h"
+#include "../../include/validations/utils_validation.h"
+#include <glib.h>
+#include <ctype.h>
 
 int validate_reservation_id(char* reservation_id){
 	int i,r=1;
@@ -77,44 +83,6 @@ int validate_reservation_extra_luggage(char* extra_luggage){
 int validate_reservation_priority_boarding(char* priority_boarding){
 	return (strcmp(priority_boarding, "true")==0 || strcmp(priority_boarding, "false")==0);
 }
-
-/* int validate_reservation_valid_flights(char* attributes, GHashTable* flight_ht){
-    int valid = 1;
-	char** flight_ids = string_to_reservation_flight_ids(attributes);
-
-	if(flight_ids[0] == NULL) {
-		if (flight_ids[1]!=NULL) free(flight_ids[1]);
-		free(flight_ids);
-		return 0;
-	}
-
-    Flight* f1 = g_hash_table_lookup(flight_ht, flight_ids[0]);
-
-    if(f1==NULL) {
-		free(flight_ids[0]);
-		if (flight_ids[1]!=NULL) free(flight_ids[1]);
-		free(flight_ids);
-		return 0;
-	}
-
-    Flight* f2;
-
-    if (flight_ids[1]!=NULL) {
-		f2 = g_hash_table_lookup(flight_ht, flight_ids[1]);
-        if(f2==NULL) valid=0;
-        else {
-			if (strcmp(get_flight_destination(f1), get_flight_origin(f2))==0) valid=1;
-			else valid = 0;
-		}
-    }
-
-	free(flight_ids[0]);
-	if (flight_ids[1]!=NULL) free(flight_ids[1]);
-	free(flight_ids);
-    return valid;
-
-} */
-
 
 char** string_to_reservation_flight_ids(char* s){
     int n_ids;
@@ -196,17 +164,6 @@ int validate_reservation_valid_passengers(char* document_number, PassengerManage
     Passenger* p = g_hash_table_lookup(passenger_ht, document_number);
     return (p != NULL);
 }
-
-/*
-    char reservation_id[11]; // 'R' followed by 9 digits
-    char* flight_ids[8]; //max of 2 flight ids
-    char document_number[10]; // 9 digits
-    char seat[4]; // 2 digits folowed by 1 char
-    float price;
-    int extra_luggage; // 1 or 0
-    int priority_boarding; //1 ou 0;
-    const char* qr_code;
-*/
 
 int validate_reservation(char **attributes, int size_attributes, PassengerManager* passenger_manager, FlightManager* flight_manager) {
     if (validate_parameter_empty(attributes, size_attributes) == 0) return 0;

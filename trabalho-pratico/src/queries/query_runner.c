@@ -1,5 +1,19 @@
-#include "../../include/queries/queries_utils.h"
+#include "../../include/queries/query_runner.h"
 
+#include <stdlib.h>
+#include <glib.h>
+#include <stdio.h>
+
+#include "../../include/loader/loader.h"
+#include "../../include/io/parser.h"
+#include "../../include/io/file.h"
+#include "../../include/io/output.h"
+#include "../../include/queries/query1.h"
+#include "../../include/queries/query2.h"
+#include "../../include/queries/query3.h"
+#include "../../include/queries/query4.h"
+#include "../../include/queries/query5.h"
+#include "../../include/queries/query6.h"
 
 void execute_command(Database *db, const char *input_path)
 {
@@ -12,16 +26,16 @@ void execute_command(Database *db, const char *input_path)
 
     FILE *input_file = open_file(input_path, "r");
 
-    char line[300];
-    char *tokens[300];
+    char line[4096];
+    char *tokens[4096];
 
     char *result;
-    for (i = 1; (result = fgets(line, 300, input_file)) != NULL; i++)
+    for (i = 1; (result = fgets(line, 4096, input_file)) != NULL; i++)
     {
         if (result[strlen(result) - 1] == '\n')
             result[strlen(result) - 1] = '\0';
 
-        int count = parse_command(line, tokens, 300);
+        int count = parse_command(line, tokens, 4096);
         result_filename = create_results_file_path("resultados/", i);
 
         FILE *result_file = open_file(result_filename, "w");
