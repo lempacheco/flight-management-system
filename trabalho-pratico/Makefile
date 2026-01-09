@@ -36,7 +36,7 @@ programa-interativo:
 
 .PHONY: programa-testes
 programa-testes:
-	$(CC) $(CFLAGS) $(SRC) $(TEST) testes/main.c \
+	$(CC) $(CFLAGS) $(SRC) $(TEST) -DTESTES testes/main.c \
 	    $(PKG_CFLAGS) $(NCURSES_CFLAGS) \
 	    -o programa-testes \
 	    $(PKG_LIBS) $(NCURSES_LIBS)

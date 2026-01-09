@@ -162,7 +162,6 @@ int ask_and_read_input(const char* ask, char* out, size_t outsize) {
     wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
 
-    /* imprimir `ask` linha a linha, respeitando '\n' e alinhando na coluna 2 */
     int row = 2;
     const char *start = ask;
     const char *p = ask;

@@ -4,122 +4,138 @@
 #include "../database/flight_manager.h"
 #include "../database/passenger_manager.h"
 
+/**
+ * @file reservation_validation.h
+ * @brief Validation functions for reservation records.
+ *
+ * This module provides all semantic and syntactic validation
+ * functions related to reservations. These include checks for:
+ *  - Reservation identifiers
+ *  - Flight identifiers
+ *  - Seat formats
+ *  - Boolean attributes
+ *  - Referential integrity against flights and passengers
+ */
 
 /**
- * @brief Valida o identificador de uma reserva.
+ * @brief Validates the format of a reservation ID.
  *
- * Valida um identificador de reserva sendo este válido se:
- * - Não for NULL;
- * - Tiver exatamente 10 caracteres;
- * - Começar pelo carácter 'R';
- * - Os restantes 9 caracteres forem dígitos numéricos.
+ * A valid reservation ID must:
+ *  - Have exactly 10 characters
+ *  - Start with the letter 'R'
+ *  - Be followed by 9 digits
  *
- * @param reservation_id String que representa o identificador da reserva.
- * @return 1 se o identificador for válido, 0 caso contrário.
+ * @param reservation_id String containing the reservation ID.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation_id(char*);
+int validate_reservation_id(char *);
 
 /**
- * @brief Valida o lugar atribuído a uma reserva.
+ * @brief Validates the format of a reservation's flight ID list.
  *
- * Valida um lugar sendo este válido se:
- * - Tiver 2 ou 3 caracteres;
- * - Começar por um ou dois dígitos;
- * - Terminar com uma letra maiúscula (A–Z).
+ * The expected format is:
+ *  - "['FLIGHT1']"
+ *  - "['FLIGHT1', 'FLIGHT2']"
  *
- * Exemplos válidos: "1A", "12C".
+ * Each flight ID must follow the flight ID format rules.
  *
- * @param seat String que representa o lugar.
- * @return 1 se o lugar for válido, 0 caso contrário.
+ * @param flight_ids String representing the flight ID list.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation_seat(char*);
+int validate_reservation_flight_ids(char *);
 
 /**
- * @brief Valida a indicação de bagagem extra.
+ * @brief Validates the seat format of a reservation.
  *
- * Valida a indicação de bagagem extra sendo esta considerada válida apenas se for a string "true" ou "false".
+ * A valid seat is:
+ *  - 2 or 3 characters long
+ *  - Starts with one or two digits
+ *  - Ends with an uppercase letter (A–Z)
  *
- * @param extra_luggage String que indica a extra_luggage.
- * @return 1 se o valor for válido, 0 caso contrário.
+ * Examples: "12A", "3F", "23C"
+ *
+ * @param seat Seat string.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation_extra_luggage(char*);
+int validate_reservation_seat(char *);
 
 /**
- * @brief Valida a indicação de embarque prioritário.
+ * @brief Validates the "extra luggage" boolean field.
  *
- * Valida a indicação de embarque prioritário sendo esta considerada válida apenas se for a string "true" ou "false".
+ * Accepts only the strings "true" or "false".
  *
- * @param priority_boarding String que indica o priority_boarding.
- * @return 1 se o valor for válido, 0 caso contrário.
+ * @param extra_luggage Boolean string.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation_priority_boarding(char*);
+int validate_reservation_extra_luggage(char *);
 
 /**
- * @brief Verifica se os voos associados a uma reserva são válidos.
+ * @brief Validates the "priority boarding" boolean field.
  *
- * Confirma se os voos existem na hashtable e, no caso de dois voos,
- * verifica se o destino do primeiro coincide com a origem do segundo.
+ * Accepts only the strings "true" or "false".
  *
- * @param attributes String contendo os identificadores dos voos.
- * @param flight_manager Estrutura que contém a hashtable com os voos.
- * @return 1 se os voos forem válidos, 0 caso contrário.
+ * @param priority_boarding Boolean string.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation_valid_flights(char*, FlightManager*);
+int validate_reservation_priority_boarding(char *);
 
 /**
- * @brief Verifica se o passageiro associado à reserva é válido.
+ * @brief Converts a reservation flight ID list into individual IDs.
  *
- * Confirma se existe um passageiro na hashtable registado com o número de documento fornecido.
+ * Parses a string of the form:
+ *   "['F1']" or "['F1', 'F2']"
  *
- * @param document_number Número de documento do passageiro.
- * @param passanger_manager Estrutura que contém a hashtable com os passageiros.
- * @return 1 se o passageiro existir, 0 caso contrário.
+ * and returns a dynamically allocated array with:
+ *   - r[0] = first flight ID
+ *   - r[1] = second flight ID (or NULL if not present)
+ *
+ * The caller is responsible for freeing the returned strings.
+ *
+ * @param s Flight ID list string.
+ * @return Array of strings, or NULL on error.
  */
-int validate_reservation_valid_passengers(char*, PassengerManager*);
+char **string_to_reservation_flight_ids(char *);
 
 /**
- * @brief Valida todos os campos de uma reserva.
+ * @brief Checks whether the reservation's flights exist and are consistent.
  *
- * Esta função agrega todas as validações individuais necessárias para
- * confirmar se uma reserva é válida, incluindo:
- * - Identificador da reserva;
- * - Voos;
- * - Passageiro;
- * - Lugar;
- * - Serviços adicionais.
+ * If two flights are provided, the destination of the first flight
+ * must match the origin of the second.
  *
- * @param attributes Vetor de strings com os atributos da reserva.
- * @param size_attributes Número de atributos no vetor.
- * @param passenger_manager Estrutura que gere os passageiros.
- * @param flight_manager Estrutura que gere os voos.
- * @return 1 se a reserva for válida, 0 caso contrário.
+ * @param attributes Flight ID list string.
+ * @param flight_manager Flight manager used to look up flights.
+ * @return 1 if valid, 0 otherwise.
  */
-int validate_reservation(char **, int , PassengerManager*, FlightManager*);
+int validate_reservation_valid_flights(char *, FlightManager *);
 
 /**
- * @brief Valida a lista de identificadores de voos associados a uma reserva.
+ * @brief Checks whether the passenger exists in the system.
  *
- * Valida a lista de voos devendo esta estar no formato:
- * - ['FLIGHTID']
- * - ['FLIGHTID1', 'FLIGHTID2']
- *
- * Apenas são permitidos no máximo dois voos.
- *
- * @param flight_ids String contendo os identificadores dos voos.
- * @return 1 se o formato e os identificadores forem válidos, 0 caso contrário.
+ * @param document_number Passenger document number.
+ * @param passenger_manager Passenger manager.
+ * @return 1 if the passenger exists, 0 otherwise.
  */
-int validate_reservation_flight_ids(char*);
+int validate_reservation_valid_passengers(char *, PassengerManager *);
 
 /**
- * @brief Extrai os identificadores de voo de uma string.
+ * @brief Validates a full reservation record.
  *
- * Converte uma string no formato ['flightid'] ou ['flightid', 'flightid'] num vetor
- * de strings contendo os identificadores dos voos.
+ * This performs:
+ *  - Field presence checks
+ *  - Reservation ID validation
+ *  - Flight ID format validation
+ *  - Passenger document validation
+ *  - Referential integrity against flights and passengers
  *
- * @param s String com os identificadores dos voos.
- * @return Vetor de strings com os IDs dos voos ,
- *         ou NULL em caso de erro.
+ * @param attributes Array of reservation fields.
+ * @param size_attributes Number of fields.
+ * @param passenger_manager Passenger manager.
+ * @param flight_manager Flight manager.
+ * @return 1 if the reservation is valid, 0 otherwise.
  */
-char** string_to_reservation_flight_ids(char*);
+int validate_reservation(char **,
+                         int,
+                         PassengerManager *,
+                         FlightManager *);
 
 #endif

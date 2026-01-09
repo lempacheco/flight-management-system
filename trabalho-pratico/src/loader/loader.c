@@ -30,7 +30,6 @@ int loader(Database* db, const char* path){
         dataset_names[i] = model_info[i].dataset_filename;
     }
     if (!validate_dataset_path(path, dataset_names)){
-        fprintf(stderr, "Invalid dataset folder\n");
         return 0;
     }
 

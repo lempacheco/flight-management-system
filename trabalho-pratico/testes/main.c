@@ -1,8 +1,13 @@
 #include "include/command_runner.h"
 #include "include/test_runner.h"
 #include "include/test_output.h"
+#include "../include/io/profiler.h"
 
 int main(int argc, char** argv){
+    #ifdef TESTES
+        profiler_total_start();
+    #endif
+    
     if (argc != 4){
         printf("Wrong number of arguments\nExiting...\n");
         return 1;
@@ -19,5 +24,10 @@ int main(int argc, char** argv){
 
     print_test_queries(test_data, 6);
 
+    #ifdef TESTES
+        profiler_print_totals();   // per-query
+        profiler_total_end();     // overall
+    #endif
+    
     return 0;
 }

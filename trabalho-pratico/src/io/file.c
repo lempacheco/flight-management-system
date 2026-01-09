@@ -20,7 +20,6 @@ int validate_dataset_path(const char *path, const char** dataset_names){
 
         FILE *f = fopen(fullpath, "r");
         if (!f) {
-            fprintf(stderr, "Missing dataset file: %s\n", fullpath);
             return 0;
         }
         fclose(f);
