@@ -1,59 +1,44 @@
 #include "../../include/queries/query3.h"
-#include "glib.h"
-
-typedef struct {
-    const char* start;
-    const char* end;
-    int total;
-} DateRangeCounter;
-
-gboolean count_in_range(gpointer key, gpointer value, gpointer user_data){
-    const char* date = (const char*)key;
-    int count = GPOINTER_TO_INT(value);
-    DateRangeCounter* drc = (DateRangeCounter*)user_data;
-
-    if (strncmp(date, drc->start, 10) >= 0 && strncmp(date, drc->end, 10) <= 0) {
-        drc->total += count;
-    }
-    return FALSE; // continue iteration
-}
 
 void query3(char initial_date[], char final_date[], FlightManager* flight_manager, AirportManager* airport_manager, __attribute__ ((unused)) Airport** result_airport, int* result_count){
-    GHashTable* flights_by_airport = get_all_flights_by_airport(flight_manager);
-    GHashTable* airport_ht = get_all_airports_by_id(airport_manager);
-
-    // g_hash_table_foreach(flights_by_airport, );
-
-    // if (*result_count) *result_airport = g_hash_table_lookup(airport_ht, max_code);
-    // else *result_airport = NULL;
-
-
-    GHashTableIter iter;
-    gpointer key, value;
-
-    char* best_airport = NULL;
-    int max_count = 0;
-
-    g_hash_table_iter_init(&iter, flights_by_airport);
-    while (g_hash_table_iter_next(&iter, &key, &value)) {
-        const char* airport = (const char*)key;
-        GTree* tree = (GTree*)value;
-
-        DateRangeCounter drc = {
-            .start = initial_date,
-            .end = final_date,
-            .total = 0
-        };
-        g_tree_foreach(tree, count_in_range, &drc);
-
-        if (drc.total > max_count ||
-            (drc.total == max_count && (!best_airport || strcmp(airport, best_airport) < 0))) {
-            max_count = drc.total;
-            best_airport = (char*)airport;
+    int initial_day = datetime_to_day_since_epoch(initial_date);
+    int final_day = datetime_to_day_since_epoch(final_date);
+    
+        int airport_count = get_airports_by_int_id_size(airport_manager);
+    
+        Airport** airports = get_all_airports_by_int_id(airport_manager);
+    
+        int max_airport_id = -1;
+        int max_count = 0;
+    
+        for (int airport_id = 0; airport_id < airport_count; airport_id++) {
+            const DayList* dl = get_departure_days_for_airport(flight_manager, airport_id);
+    
+            if (dl && get_departure_days_size(dl) != 0){
+                int count = count_departures_in_range(dl, initial_day, final_day);
+        
+                if (count != 0){
+                    if (max_airport_id == -1 || count > max_count) {
+                        max_airport_id = airport_id;
+                        max_count = count;
+                    }
+                    else if (count == max_count) {
+                        const char* curr_code = get_airport_code(airports[airport_id]);
+                        const char* best_code = get_airport_code(airports[max_airport_id]);
+            
+                        if (strcmp(curr_code, best_code) < 0) max_airport_id = airport_id;
+                    }
+                }
+            }            
         }
-    }
+    
 
-    *result_count = max_count;
-    if (*result_count) *result_airport = g_hash_table_lookup(airport_ht, best_airport);
-    else *result_airport = NULL;
+        if (max_airport_id == -1) {
+            *result_airport = NULL;
+            *result_count = 0;
+            return;
+        }
+    
+        *result_airport = airports[max_airport_id];
+        *result_count = max_count;
 }

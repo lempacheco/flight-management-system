@@ -13,7 +13,8 @@
  * whether q1_stats has been built.
  */
 typedef struct airportManager AirportManager;
-
+Airport** get_all_airports_by_int_id(AirportManager* airport_manager);
+int get_airports_by_int_id_size(AirportManager* airport_manager);
 /**
  * @brief Creates and initializes a new AirportManager.
  *
