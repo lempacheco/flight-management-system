@@ -15,6 +15,8 @@
  */
 FILE* open_file(const char*, const char*);
 
+int validate_dataset_path(const char *, const char**);
+
 /**
  * @brief Writes a set of attributes to an errors file in CSV format.
  *

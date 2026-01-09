@@ -3,8 +3,6 @@
 
 #include "../../include/database/database.h"
 
-#define DEFAULT_DATASET_DIR "datasets/sem_erros"
-
 /**
  * @brief Displays and controls the main interactive menu.
  *
