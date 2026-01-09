@@ -35,7 +35,7 @@ ReservationManager* create_reservation_manager(void);
  * @param reservation_manager Pointer to the ReservationManager.
  * @param reservation Pointer to the Reservation to add.
  */
-void add_reservation(ReservationManager* reservation_manager, Reservation* reservation);
+void add_reservation(ReservationManager*, Reservation*);
 
 /**
  * @brief Retrieves all reservations indexed by reservation ID.
@@ -45,7 +45,7 @@ void add_reservation(ReservationManager* reservation_manager, Reservation* reser
  * @param reservation_manager Pointer to the ReservationManager.
  * @return Hash table of all reservations.
  */
-GHashTable* get_all_reservations_by_id(ReservationManager* reservation_manager);
+GHashTable* get_all_reservations_by_id(ReservationManager*);
 
 /**
  * @brief Retrieves the hash table of totals per week.
@@ -56,7 +56,7 @@ GHashTable* get_all_reservations_by_id(ReservationManager* reservation_manager);
  * @param reservation_manager Pointer to the ReservationManager.
  * @return Hash table of totals per week.
  */
-GHashTable* get_total_per_week(ReservationManager* reservation_manager);
+GHashTable* get_total_per_week(ReservationManager*);
 
 /**
  * @brief Retrieves the per-week hash table for a specific week.
@@ -67,7 +67,7 @@ GHashTable* get_total_per_week(ReservationManager* reservation_manager);
  * @param week_key String identifier of the week.
  * @return Pointer to the nested hash table for the week, or NULL if not found.
  */
-GHashTable* get_week_table(ReservationManager* reservation_manager, const char* week_key);
+GHashTable* get_week_table(ReservationManager*, const char*);
 
 /**
  * @brief Retrieves a reservation by its ID.
@@ -78,7 +78,7 @@ GHashTable* get_week_table(ReservationManager* reservation_manager, const char* 
  * @param id Reservation ID string.
  * @return Pointer to the Reservation if found, NULL otherwise.
  */
-Reservation* get_reservation_by_id(ReservationManager* reservation_manager, char* id);
+Reservation* get_reservation_by_id(ReservationManager*, char*);
 
 /**
  * @brief Destroys a ReservationManager.
@@ -88,6 +88,32 @@ Reservation* get_reservation_by_id(ReservationManager* reservation_manager, char
  *
  * @param reservation_manager Pointer to the ReservationManager to destroy.
  */
-void destroy_reservation_manager(ReservationManager* reservation_manager);
+void destroy_reservation_manager(ReservationManager*);
+
+/**
+ * @brief Returns the ISO week (starting Sunday) for a given datetime string.
+ *
+ *  Auxiliar function that constructs a string representing the Sunday of the week for a given
+ * datetime in "YYYY-MM-DD" format.
+ *
+ * @param departure Datetime string in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM" format.
+ * @return Pointer to a string representing the week's Sunday ("YYYY-MM-DD").
+ *         Memory must be freed by the caller.
+ */
+char* get_week_by_datetime(char departure[]);
+
+/**
+ * @brief Updates the weekly total revenue for a passenger.
+ *
+ * Auxiliar function tah if the week table does not exist, it is created. Then the total for
+ * the passenger (identified by `doc`) is updated or initialized.
+ *
+ * @param reservation_manager Pointer to the ReservationManager.
+ * @param doc Passenger document number.
+ * @param price Price of the reservation to add.
+ * @param week_key String representing the week (e.g., "2026-01-04").
+ */
+void update_week(ReservationManager* reservation_manager, const char* doc, float price, char* week_key);
+
 
 #endif

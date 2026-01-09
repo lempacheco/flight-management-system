@@ -1,6 +1,6 @@
 #include "../../include/queries/queries_utils.h"
 
-// why is the string length 300
+
 void execute_command(Database *db, const char *input_path)
 {
     int i, len;
@@ -276,10 +276,8 @@ void execute_query6(Database *db, char **tokens, char *result_path, int count, c
     char *result = NULL;
     if (result_code != NULL)
     {
-        // output com dados, format_output_query6 já termina com '\n'
         result = format_output_query6(result_code, &result_arrival_count, separator);
     }
-    // mesmo que result seja NULL, write_to_result_file tem de escrever "\n"
     write_to_result_file(result, result_path);
 
     free(result);

@@ -35,7 +35,7 @@ Aircraft* initialize_aircraft(void);
  * @param attributes Array of strings containing the aircraft attributes.
  * @return Pointer to the created Aircraft structure, or NULL if allocation fails.
  */
-Aircraft* create_aircraft(char** attributes);
+Aircraft* create_aircraft(char**);
 
 /** ----------- GETTERS -------------*/
 
@@ -47,7 +47,7 @@ Aircraft* create_aircraft(char** attributes);
  * @param aircraft Pointer to the Aircraft structure.
  * @return Aircraft identifier string.
  */
-const char* get_aircraft_identifier(Aircraft* aircraft);
+const char* get_aircraft_identifier(Aircraft*);
 
 /**
  * @brief Retrieves the aircraft manufacturer.
@@ -57,7 +57,7 @@ const char* get_aircraft_identifier(Aircraft* aircraft);
  * @param aircraft Pointer to the Aircraft structure.
  * @return Aircraft manufacturer string.
  */
-const char* get_aircraft_manufacturer(Aircraft* aircraft);
+const char* get_aircraft_manufacturer(Aircraft*);
 
 /**
  * @brief Retrieves the aircraft model.
@@ -67,7 +67,7 @@ const char* get_aircraft_manufacturer(Aircraft* aircraft);
  * @param aircraft Pointer to the Aircraft structure.
  * @return Aircraft model string.
  */
-const char* get_aircraft_model(Aircraft* aircraft);
+const char* get_aircraft_model(Aircraft*);
 
 /**
  * @brief Retrieves the number of flights associated with the aircraft.
@@ -77,7 +77,7 @@ const char* get_aircraft_model(Aircraft* aircraft);
  * @param aircraft Pointer to the Aircraft structure.
  * @return Number of flights associated with the aircraft.
  */
-int get_aircraft_q2_flight_count(Aircraft* aircraft);
+int get_aircraft_q2_flight_count(Aircraft*);
 
 /** ----------- SETTERS -----------*/
 
@@ -89,7 +89,7 @@ int get_aircraft_q2_flight_count(Aircraft* aircraft);
  * @param aircraft Pointer to the Aircraft structure.
  * @param identifier New identifier string.
  */
-void set_aircraft_identifier(Aircraft* aircraft, const char* identifier);
+void set_aircraft_identifier(Aircraft*, const char*);
 
 /**
  * @brief Sets the aircraft manufacturer.
@@ -99,7 +99,7 @@ void set_aircraft_identifier(Aircraft* aircraft, const char* identifier);
  * @param aircraft Pointer to the Aircraft structure.
  * @param manufacterer Manufacturer name.
  */
-void set_aircraft_manufacturer(Aircraft* aircraft, const char* manufacterer);
+void set_aircraft_manufacturer(Aircraft*, const char*);
 
 /**
  * @brief Sets the aircraft model.
@@ -109,7 +109,7 @@ void set_aircraft_manufacturer(Aircraft* aircraft, const char* manufacterer);
  * @param aircraft Pointer to the Aircraft structure.
  * @param model Model name.
  */
-void set_aircraft_model(Aircraft* aircraft, const char* model);
+void set_aircraft_model(Aircraft*, const char*);
 
 /**
  * @brief Sets the flight counter for query 2.
@@ -119,7 +119,7 @@ void set_aircraft_model(Aircraft* aircraft, const char* model);
  * @param aircraft Pointer to the Aircraft structure.
  * @param q2_flight_count New flight count value.
  */
-void set_aircraft_q2_flight_count(Aircraft* aircraft, int q2_flight_count);
+void set_aircraft_q2_flight_count(Aircraft*, int);
 
 /**
  * @brief Increments the aircraft flight counter by one.
@@ -128,7 +128,7 @@ void set_aircraft_q2_flight_count(Aircraft* aircraft, int q2_flight_count);
  *
  * @param aircraft Pointer to the Aircraft structure.
  */
-void inc_q2_flight_count(Aircraft* aircraft);
+void inc_q2_flight_count(Aircraft*);
 
 /* ----------- DESTROY -----------*/
 
@@ -140,6 +140,6 @@ void inc_q2_flight_count(Aircraft* aircraft);
  *
  * @param aircraft Pointer to the Aircraft structure to destroy.
  */
-void destroy_aircraft(Aircraft* aircraft);
+void destroy_aircraft(Aircraft*);
 
 #endif

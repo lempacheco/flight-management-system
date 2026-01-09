@@ -2,7 +2,7 @@
 
 
 typedef struct passenger {
-	char document_number[10]; // 9 digits + '\0'
+	char document_number[10]; 
 	const char* first_name;
 	const char* last_name;
 	char dob[11];

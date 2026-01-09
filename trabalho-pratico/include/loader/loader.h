@@ -3,7 +3,7 @@
 
 #include <glib.h>
 #include <stdio.h>
-#include "../io/parser/parser.h"
+#include "../io/parser.h"
 #include "../database/database.h"
 
 #define RESULTS_DIR "resultados"
@@ -30,5 +30,5 @@ typedef struct modelInfo ModelInfo;
  * @param db Pointer to the Database structure where all parsed data will be stored.
  * @param path Path to the directory containing the dataset CSV files.
  */
-void loader(Database* db, const char* path);
+void loader(Database*, const char*);
 #endif

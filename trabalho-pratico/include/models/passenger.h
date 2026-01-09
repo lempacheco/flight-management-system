@@ -29,7 +29,7 @@ typedef struct passenger Passenger;
  *
  * @return Pointer to the newly initialized Passenger.
  */
-Passenger* initialize_passenger();
+Passenger* initialize_passenger(void);
 
 /**
  * @brief Creates a Passenger from dataset attributes.
@@ -41,7 +41,7 @@ Passenger* initialize_passenger();
  *                   the order defined by the dataset.
  * @return Pointer to the newly created Passenger.
  */
-Passenger* create_passenger(char** attributes);
+Passenger* create_passenger(char**);
 
 /**
  * @brief Retrieves the passenger document number.
@@ -51,7 +51,7 @@ Passenger* create_passenger(char** attributes);
  * @param passenger Pointer to the Passenger.
  * @return Passenger document number string.
  */
-char* get_passenger_doc_number(Passenger* passenger);
+char* get_passenger_doc_number(Passenger*);
 
 /**
  * @brief Retrieves the passenger first name.
@@ -61,7 +61,7 @@ char* get_passenger_doc_number(Passenger* passenger);
  * @param passenger Pointer to the Passenger.
  * @return Passenger first name.
  */
-const char* get_passenger_first_name(Passenger* passenger);
+const char* get_passenger_first_name(Passenger*);
 
 /**
  * @brief Retrieves the passenger last name.
@@ -71,7 +71,7 @@ const char* get_passenger_first_name(Passenger* passenger);
  * @param passenger Pointer to the Passenger.
  * @return Passenger last name.
  */
-const char* get_passenger_last_name(Passenger* passenger);
+const char* get_passenger_last_name(Passenger*);
 
 /**
  * @brief Retrieves the passenger date of birth.
@@ -81,7 +81,7 @@ const char* get_passenger_last_name(Passenger* passenger);
  * @param passenger Pointer to the Passenger.
  * @return Date of birth string (YYYY-MM-DD).
  */
-char* get_passenger_dob(Passenger* passenger);
+char* get_passenger_dob(Passenger*);
 
 /**
  * @brief Retrieves the passenger nationality.
@@ -91,7 +91,7 @@ char* get_passenger_dob(Passenger* passenger);
  * @param passenger Pointer to the Passenger.
  * @return Passenger nationality.
  */
-const char* get_passenger_nationality(Passenger* passenger);
+const char* get_passenger_nationality(Passenger*);
 
 /**
  * @brief Sets the passenger document number.
@@ -102,7 +102,7 @@ const char* get_passenger_nationality(Passenger* passenger);
  * @param passenger Pointer to the Passenger.
  * @param new_value Document number string.
  */
-void set_passenger_doc_number(Passenger* passenger, char new_value[]);
+void set_passenger_doc_number(Passenger*, char[]);
 
 /**
  * @brief Sets the passenger first name.
@@ -113,7 +113,7 @@ void set_passenger_doc_number(Passenger* passenger, char new_value[]);
  * @param passenger Pointer to the Passenger.
  * @param new_value Passenger first name.
  */
-void set_passenger_first_name(Passenger* passenger, const char* new_value);
+void set_passenger_first_name(Passenger*, const char*);
 
 /**
  * @brief Sets the passenger last name.
@@ -124,7 +124,7 @@ void set_passenger_first_name(Passenger* passenger, const char* new_value);
  * @param passenger Pointer to the Passenger.
  * @param new_value Passenger last name.
  */
-void set_passenger_last_name(Passenger* passenger, const char* new_value);
+void set_passenger_last_name(Passenger*, const char*);
 
 /**
  * @brief Sets the passenger date of birth.
@@ -135,7 +135,7 @@ void set_passenger_last_name(Passenger* passenger, const char* new_value);
  * @param passenger Pointer to the Passenger.
  * @param new_value Date of birth string (YYYY-MM-DD).
  */
-void set_passenger_dob(Passenger* passenger, char new_value[]);
+void set_passenger_dob(Passenger*, char[]);
 
 /**
  * @brief Sets the passenger nationality.
@@ -146,7 +146,7 @@ void set_passenger_dob(Passenger* passenger, char new_value[]);
  * @param passenger Pointer to the Passenger.
  * @param new_value Passenger nationality.
  */
-void set_passenger_nationality(Passenger* passenger, const char* new_value);
+void set_passenger_nationality(Passenger*, const char*);
 
 /**
  * @brief Frees all memory associated with a Passenger.
@@ -157,6 +157,6 @@ void set_passenger_nationality(Passenger* passenger, const char* new_value);
  *
  * @param passenger Pointer to the Passenger to be destroyed.
  */
-void destroy_passenger(Passenger* passenger);
+void destroy_passenger(Passenger*);
 
 #endif

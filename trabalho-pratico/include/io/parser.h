@@ -5,11 +5,11 @@
 #include <glib.h>
 #include <stdio.h>
 #include "time.h"
-#include "../../../include/database/database.h"
-#include "../../../include/io/file.h"
-#include "../../../include/validations/passenger_validation.h"
-#include "../../../include/validations/reservation_validation.h"
-#include "../../../include/queries/query1.h"
+#include "../../include/database/database.h"
+#include "../../include/io/file.h"
+#include "../../include/validations/passenger_validation.h"
+#include "../../include/validations/reservation_validation.h"
+#include "../../include/queries/query1.h"
 
 #define SEPARATOR "\",\""
 
@@ -93,37 +93,12 @@ void parse_model(const char* datasets_directory,
  * This function splits a command line into individual words, using spaces
  * as delimiters.  The original string is
  * modified in-place by replacing the spaces with null terminators.
- * 
+ *
  * @param line Input command line string.
  * @param tokens Array to store token pointers.
  * @param num_tokens Maximum number of tokens.
  * @return Number of tokens parsed.
  */
 int parse_command(char* line, char* tokens[], int num_tokens);
-
-/**
- * @brief Returns the ISO week (starting Sunday) for a given datetime string.
- *
- *  Auxiliar function that constructs a string representing the Sunday of the week for a given
- * datetime in "YYYY-MM-DD" format.
- *
- * @param departure Datetime string in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM" format.
- * @return Pointer to a string representing the week's Sunday ("YYYY-MM-DD").
- *         Memory must be freed by the caller.
- */
-char* get_week_by_datetime(char departure[]);
-
-/**
- * @brief Updates the weekly total revenue for a passenger.
- *
- * Auxiliar function tah if the week table does not exist, it is created. Then the total for
- * the passenger (identified by `doc`) is updated or initialized.
- *
- * @param reservation_manager Pointer to the ReservationManager.
- * @param doc Passenger document number.
- * @param price Price of the reservation to add.
- * @param week_key String representing the week (e.g., "2026-01-04").
- */
-void update_week(ReservationManager* reservation_manager, const char* doc, float price, char* week_key);
 
 #endif

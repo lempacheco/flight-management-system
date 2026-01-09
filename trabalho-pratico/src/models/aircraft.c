@@ -7,7 +7,7 @@ typedef struct aircraft {
 	const char* model;
 } Aircraft;
 
-Aircraft* initialize_aircraft(){
+Aircraft* initialize_aircraft(void){
     Aircraft* aircraft= malloc(sizeof(Aircraft));
     if (!aircraft) return NULL;
 

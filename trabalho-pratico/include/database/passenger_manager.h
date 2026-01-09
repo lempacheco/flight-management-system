@@ -36,7 +36,7 @@ PassengerManager* create_passenger_manager(void);
  * @param passenger_manager Pointer to the PassengerManager.
  * @param passenger Pointer to the Passenger to be added.
  */
-void add_passenger(PassengerManager* passenger_manager, Passenger* passenger);
+void add_passenger(PassengerManager*, Passenger*);
 
 /**
  * @brief Retrieves all passengers indexed by document number.
@@ -47,7 +47,7 @@ void add_passenger(PassengerManager* passenger_manager, Passenger* passenger);
  * @param passenger_manager Pointer to the PassengerManager.
  * @return Hash table mapping document numbers to Passenger objects.
  */
-GHashTable* get_all_passengers_by_id(PassengerManager* passenger_manager);
+GHashTable* get_all_passengers_by_id(PassengerManager*);
 
 /**
  * @brief Retrieves a passenger by document number.
@@ -59,8 +59,8 @@ GHashTable* get_all_passengers_by_id(PassengerManager* passenger_manager);
  * @param document_number Passenger document number.
  * @return Pointer to the Passenger if found, NULL otherwise.
  */
-Passenger* get_passenger_by_id(PassengerManager* passenger_manager,
-                               char* document_number);
+Passenger* get_passenger_by_id(PassengerManager*,
+                               char*);
 
 /**
  * @brief Destroys a PassengerManager.
@@ -70,6 +70,6 @@ Passenger* get_passenger_by_id(PassengerManager* passenger_manager,
  *
  * @param passenger_manager Pointer to the PassengerManager to be destroyed.
  */
-void destroy_passenger_manager(PassengerManager* passenger_manager);
+void destroy_passenger_manager(PassengerManager*);
 
 #endif

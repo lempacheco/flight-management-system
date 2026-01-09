@@ -8,9 +8,9 @@ typedef struct database {
 	FlightManager* flight_manager;
 } Database;
 
-Database* create_database(){
+Database* create_database(void){
     Database* database = malloc(sizeof (struct database));
-    database->airport_manager = create_airport_manager();   // <- inicializa aqui
+    database->airport_manager = create_airport_manager();
 	database->passenger_manager = create_passenger_manager();
 	database->aircraft_manager = create_aircraft_manager();
 	database->reservation_manager = create_reservation_manager();

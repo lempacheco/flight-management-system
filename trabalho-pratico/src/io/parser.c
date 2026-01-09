@@ -1,4 +1,4 @@
-#include "../../../include/io/parser/parser.h"
+#include "../../include/io/parser.h"
 
 int* get_today() {
     time_t t = time(NULL);
@@ -183,7 +183,7 @@ void parse_model(const char* datasets_directory,
 		    write_to_errors_file(errors_file, tokens, n_tokens);
 		}
 	}
-			
+
 	free(today);
 	fclose(errors_file);
 	fclose(dataset_file);
@@ -203,67 +203,4 @@ int parse_command(char* line, char* tokens[], int num_tokens){
 	}
 
 	return token_count;
-}
-
-char* get_week_by_datetime(char departure[]){
-  if (departure[0] == '\0') return NULL;
-
-  int year  = get_year(departure);
-  int month = get_month(departure);
-  int day   = get_day(departure);
-
-  struct tm TM;
-  memset(&TM, 0, sizeof(struct tm));
-
-  TM.tm_year = year - 1900;
-	TM.tm_mon  = month - 1;
-  TM.tm_mday = day;
-  TM.tm_hour = 12;
-
-  if (mktime(&TM) == (time_t)-1) {
-      return NULL;
-  }
-
-  int wday = TM.tm_wday; // 0 = sunday
-
-  TM.tm_mday -= wday;
-
-  if (mktime(&TM) == (time_t)-1) {
-    return NULL;
-  }
-
-  char *sunday = malloc(20);
-  if (!sunday) return NULL;
-
-  snprintf(sunday, 20, "%04d-%02d-%02d",
-           TM.tm_year + 1900,
-           TM.tm_mon + 1,
-           TM.tm_mday);
-
-  return sunday;
-
-}
-
-void update_week(ReservationManager* reservation_manager, const char* doc, float price, char* week_key){
-  if (!reservation_manager || !doc || !week_key) return;
-
-  GHashTable* totalPerWeek = get_total_per_week(reservation_manager);
-  GHashTable* weekTable = get_week_table(reservation_manager, week_key);
-
-  if(!weekTable){
-    weekTable = g_hash_table_new_full(g_str_hash,
-                g_str_equal,
-                g_free,
-                free);
-    g_hash_table_insert(totalPerWeek, week_key, weekTable);
-  } else free(week_key);
-
-  float* total = g_hash_table_lookup(weekTable, doc);
-  if(!total){
-    total = malloc(sizeof(float));
-    *total = price;
-    g_hash_table_insert(weekTable, g_strdup(doc), total);
-  } else {
-    *total += price;
-  }
 }

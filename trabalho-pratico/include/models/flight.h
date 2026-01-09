@@ -29,7 +29,7 @@ typedef struct flight Flight;
  * @return Pointer to the newly initialized Flight, or NULL if memory
  *         allocation fails.
  */
-Flight* initialize_flight();
+Flight* initialize_flight(void);
 
 /**
  * @brief Creates and initializes a Flight from dataset attributes.
@@ -41,7 +41,7 @@ Flight* initialize_flight();
  *                   order defined by the dataset.
  * @return Pointer to the newly created Flight.
  */
-Flight* create_flight(char **attributes);
+Flight* create_flight(char **);
 
 /**
  * @brief Sets the flight identifier.
@@ -52,7 +52,7 @@ Flight* create_flight(char **attributes);
  * @param flight Pointer to the Flight.
  * @param id Flight identifier string.
  */
-void set_flight_id(Flight* flight, char id[]);
+void set_flight_id(Flight*, char[]);
 
 /**
  * @brief Sets the scheduled departure datetime.
@@ -63,7 +63,7 @@ void set_flight_id(Flight* flight, char id[]);
  * @param flight Pointer to the Flight.
  * @param departure Scheduled departure datetime string.
  */
-void set_flight_departure(Flight* flight, char departure[]);
+void set_flight_departure(Flight*, char[]);
 
 /**
  * @brief Sets the actual departure datetime.
@@ -74,7 +74,7 @@ void set_flight_departure(Flight* flight, char departure[]);
  * @param flight Pointer to the Flight.
  * @param actual_departure Actual departure datetime string.
  */
-void set_flight_actual_departure(Flight* flight, char actual_departure[]);
+void set_flight_actual_departure(Flight*, char[]);
 
 /**
  * @brief Sets the flight status.
@@ -85,7 +85,7 @@ void set_flight_actual_departure(Flight* flight, char actual_departure[]);
  * @param flight Pointer to the Flight.
  * @param status New flight status.
  */
-void set_flight_status(Flight* flight, FlightStatus status);
+void set_flight_status(Flight*, FlightStatus);
 
 /**
  * @brief Sets the origin airport code.
@@ -96,7 +96,7 @@ void set_flight_status(Flight* flight, FlightStatus status);
  * @param flight Pointer to the Flight.
  * @param origin IATA airport code.
  */
-void set_flight_origin(Flight* flight, char origin[]);
+void set_flight_origin(Flight*, char[]);
 
 /**
  * @brief Sets the destination airport code.
@@ -107,7 +107,7 @@ void set_flight_origin(Flight* flight, char origin[]);
  * @param flight Pointer to the Flight.
  * @param destination IATA airport code.
  */
-void set_flight_destination(Flight* flight, char destination[]);
+void set_flight_destination(Flight*, char[]);
 
 /**
  * @brief Sets the aircraft identifier.
@@ -118,7 +118,7 @@ void set_flight_destination(Flight* flight, char destination[]);
  * @param flight Pointer to the Flight.
  * @param aircraft Aircraft identifier.
  */
-void set_flight_aircraft(Flight* flight, char aircraft[]);
+void set_flight_aircraft(Flight*, char[]);
 
 /**
  * @brief Sets the airline operating the flight.
@@ -129,7 +129,7 @@ void set_flight_aircraft(Flight* flight, char aircraft[]);
  * @param flight Pointer to the Flight.
  * @param airline Airline code.
  */
-void set_flight_airline(Flight* flight, const char* airline);
+void set_flight_airline(Flight*, const char*);
 
 /**
  * @brief Retrieves the flight identifier.
@@ -139,7 +139,7 @@ void set_flight_airline(Flight* flight, const char* airline);
  * @param flight Pointer to the Flight.
  * @return Flight identifier string.
  */
-char* get_flight_id(Flight* flight);
+char* get_flight_id(Flight*);
 
 /**
  * @brief Retrieves the scheduled departure datetime.
@@ -149,7 +149,7 @@ char* get_flight_id(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Scheduled departure datetime string.
  */
-char* get_flight_departure(Flight* flight);
+char* get_flight_departure(Flight*);
 
 /**
  * @brief Retrieves the actual departure datetime.
@@ -160,7 +160,7 @@ char* get_flight_departure(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Actual departure datetime string.
  */
-char* get_flight_actual_departure(Flight* flight);
+char* get_flight_actual_departure(Flight*);
 
 /**
  * @brief Retrieves the flight status.
@@ -170,7 +170,7 @@ char* get_flight_actual_departure(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Flight status.
  */
-FlightStatus get_flight_status(Flight* flight);
+FlightStatus get_flight_status(Flight*);
 
 /**
  * @brief Retrieves the origin airport code.
@@ -180,7 +180,7 @@ FlightStatus get_flight_status(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Origin airport code.
  */
-char* get_flight_origin(Flight* flight);
+char* get_flight_origin(Flight*);
 
 /**
  * @brief Retrieves the destination airport code.
@@ -190,7 +190,7 @@ char* get_flight_origin(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Destination airport code.
  */
-char* get_flight_destination(Flight* flight);
+char* get_flight_destination(Flight*);
 
 /**
  * @brief Retrieves the aircraft identifier.
@@ -200,7 +200,7 @@ char* get_flight_destination(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Aircraft identifier.
  */
-const char* get_flight_aircraft(Flight* flight);
+const char* get_flight_aircraft(Flight*);
 
 /**
  * @brief Retrieves the airline code.
@@ -210,7 +210,7 @@ const char* get_flight_aircraft(Flight* flight);
  * @param flight Pointer to the Flight.
  * @return Airline code.
  */
-const char* get_flight_airline(Flight* flight);
+const char* get_flight_airline(Flight*);
 
 /**
  * @brief Frees all memory associated with a Flight.
@@ -220,6 +220,6 @@ const char* get_flight_airline(Flight* flight);
  *
  * @param flight Pointer to the Flight to be destroyed.
  */
-void destroy_flight(Flight* flight);
+void destroy_flight(Flight*);
 
 #endif

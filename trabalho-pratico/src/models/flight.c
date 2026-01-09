@@ -14,7 +14,7 @@ typedef struct flight{
 Flight* initialize_flight() {
     Flight *f = malloc(sizeof(Flight));
     if (!f) return NULL;
-    memset(f, 0, sizeof(Flight));   // todos os ponteiros viram NULL
+    memset(f, 0, sizeof(Flight));
     return f;
 }
 
@@ -81,15 +81,6 @@ void set_flight_airline(Flight* flight, const char* airline){
     free((void*)temp);
 }
 
-/* void set_flight_tracking_url(Flight* flight, const char* tracking_url){
-    const char* temp = flight->tracking_url;
-    if (tracking_url){
-        flight->tracking_url = strdup(tracking_url);
-    }
-    else flight->tracking_url = NULL;
-    free((void*)temp);
-}
- */
 /* GETTERS */
 
 char* get_flight_id(Flight* flight){
@@ -124,15 +115,11 @@ const char* get_flight_airline(Flight* flight){
     return flight->airline;
 }
 
-/* const char* get_flight_tracking_url(Flight* flight){
-    return flight->tracking_url;
-}
- */
 /* DESTROY */
+
 void destroy_flight(Flight* flight){
 
 	free((void*)flight->airline);
-
 
 	free(flight);
 }

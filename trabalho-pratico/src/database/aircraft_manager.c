@@ -4,7 +4,7 @@ typedef struct aircraftManager{
     GHashTable* aircraft_by_id;
 }AircraftManager;
 
-AircraftManager* create_aircraft_manager(){
+AircraftManager* create_aircraft_manager(void){
     AircraftManager* aircraft_manager = malloc(sizeof(struct aircraftManager));
     GHashTable* aircraft_by_id = g_hash_table_new_full(
         g_str_hash,

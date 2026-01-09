@@ -653,7 +653,6 @@ void execute_window(Database* db, char* path, size_t path_size, int* query, char
     }
 }
 
-
 void interactive(){
 
     Database* db = create_database();

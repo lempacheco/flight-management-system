@@ -25,62 +25,62 @@ typedef struct database Database;
  *
  * @return Pointer to the newly created Database.
  */
-Database* create_database();
+Database* create_database(void);
 
 /**
  * @brief Returns the flight manager.
  *
  * This function provides access to the manager responsible
  * for handling flight entities.
- * 
+ *
  * @param database Pointer to the Database.
  * @return Pointer to the FlightManager.
  */
-FlightManager* get_flight_manager(Database* database);
+FlightManager* get_flight_manager(Database*);
 
 /**
  * @brief Returns the airport manager.
  *
  * This function provides access to the manager responsible for handling
  * airport entities.
- * 
+ *
  * @param database Pointer to the Database.
  * @return Pointer to the AirportManager.
  */
-AirportManager* get_airport_manager(Database* database);
+AirportManager* get_airport_manager(Database*);
 
 /**
  * @brief Returns the passenger manager.
  *
  * This function provides access to the manager responsible for handling
  * passenger entities.
- * 
+ *
  * @param database Pointer to the Database.
  * @return Pointer to the PassengerManager.
  */
-PassengerManager* get_passenger_manager(Database* database);
+PassengerManager* get_passenger_manager(Database*);
 
 /**
  * @brief Returns the aircraft manager.
  *
  * This function provides access to the manager responsible for handling
  * aircraft entities.
- * 
+ *
  * @param database Pointer to the Database.
  * @return Pointer to the AircraftManager.
  */
-AircraftManager* get_aircraft_manager(Database* database);
+AircraftManager* get_aircraft_manager(Database*);
 
 /**
  * @brief Returns the reservation manager.
- * 
+ *
  * This function provides access to the manager responsible for handling
  * reservation entities.
  *
  * @param database Pointer to the Database.
  * @return Pointer to the ReservationManager.
  */
-ReservationManager* get_reservation_manager(Database* database);
+ReservationManager* get_reservation_manager(Database*);
 
 /**
  * @brief Replaces the flight manager.
@@ -90,7 +90,7 @@ ReservationManager* get_reservation_manager(Database* database);
  * @param database Pointer to the Database.
  * @param new_value Pointer to the new FlightManager.
  */
-void set_flight_manager(Database* database, FlightManager* new_value);
+void set_flight_manager(Database*, FlightManager*);
 
 /**
  * @brief Replaces the airport manager.
@@ -100,7 +100,7 @@ void set_flight_manager(Database* database, FlightManager* new_value);
  * @param database Pointer to the Database.
  * @param new_value Pointer to the new AirportManager.
  */
-void set_airport_manager(Database* database, AirportManager* new_value);
+void set_airport_manager(Database*, AirportManager*);
 
 /**
  * @brief Replaces the passenger manager.
@@ -110,7 +110,7 @@ void set_airport_manager(Database* database, AirportManager* new_value);
  * @param database Pointer to the Database.
  * @param new_value Pointer to the new PassengerManager.
  */
-void set_passenger_manager(Database* database, PassengerManager* new_value);
+void set_passenger_manager(Database*, PassengerManager*);
 
 /**
  * @brief Replaces the aircraft manager.
@@ -120,7 +120,7 @@ void set_passenger_manager(Database* database, PassengerManager* new_value);
  * @param database Pointer to the Database.
  * @param new_value Pointer to the new AircraftManager.
  */
-void set_aircraft_manager(Database* database, AircraftManager* new_value);
+void set_aircraft_manager(Database*, AircraftManager*);
 
 /**
  * @brief Replaces the reservation manager.
@@ -130,7 +130,7 @@ void set_aircraft_manager(Database* database, AircraftManager* new_value);
  * @param database Pointer to the Database.
  * @param new_value Pointer to the new ReservationManager.
  */
-void set_reservation_manager(Database* database, ReservationManager* new_value);
+void set_reservation_manager(Database*, ReservationManager*);
 
 /**
  * @brief Destroys the database and frees all associated memory.
@@ -140,6 +140,6 @@ void set_reservation_manager(Database* database, ReservationManager* new_value);
  *
  * @param database Pointer to a Database.
  */
-void destroy_database(Database* database);
+void destroy_database(Database*);
 
 #endif

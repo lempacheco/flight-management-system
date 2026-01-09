@@ -3,7 +3,7 @@
 typedef struct reservation{
     char flight_id1[9];
     char flight_id2[9];
-    char document_number[10]; // 9 digits
+    char document_number[10]; 
     const char* q6_nationality;
     float price;
     char reservation_id[11]; // 'R' followed by 9 digits

@@ -12,7 +12,7 @@
  *
  * The AircraftManager keeps a hash table mapping aircraft identifiers
  * to their corresponding Aircraft objects.
- * 
+ *
  * @param aircraft_by_id Hash table of aircrafts by identifier
  */
 typedef struct aircraftManager AircraftManager;
@@ -25,7 +25,7 @@ typedef struct aircraftManager AircraftManager;
  *
  * @return Pointer to the created AircraftManager.
  */
-AircraftManager* create_aircraft_manager();
+AircraftManager* create_aircraft_manager(void);
 
 /**
  * @brief Adds an aircraft to the manager.
@@ -36,17 +36,17 @@ AircraftManager* create_aircraft_manager();
  * @param aircraft_manager Pointer to the AircraftManager.
  * @param aircraft Pointer to the Aircraft to add.
  */
-void add_aircraft(AircraftManager* aircraft_manager, Aircraft* aircraft);
+void add_aircraft(AircraftManager*, Aircraft*);
 
 /**
  * @brief Returns the internal hash table of all aircrafts keyed by their id.
- * 
- * 
+ *
+ *
  *
  * @param aircraft_manager Pointer to the AircraftManager.
  * @return GHashTable* containing all aircrafts keyed by their identifier.
  */
-GHashTable* get_all_aircrafts_by_id(AircraftManager* aircraft_manager);
+GHashTable* get_all_aircrafts_by_id(AircraftManager*);
 
 /**
  * @brief Returns an aircraft acording to the given identifier.
@@ -57,7 +57,7 @@ GHashTable* get_all_aircrafts_by_id(AircraftManager* aircraft_manager);
  * @param id String representing the aircraft identifier.
  * @return Pointer to the Aircraft if found, NULL otherwise.
  */
-Aircraft* get_aircraft_by_id(AircraftManager* aircraft_manager, const char* id);
+Aircraft* get_aircraft_by_id(AircraftManager*, const char*);
 
 /**
  * @brief Frees all the associated memory with the given aircraft manager.
@@ -66,6 +66,6 @@ Aircraft* get_aircraft_by_id(AircraftManager* aircraft_manager, const char* id);
  *
  * @param aircraft_manager Pointer to the AircraftManager to destroy.
  */
-void destroy_aircraft_manager(AircraftManager* aircraft_manager);
+void destroy_aircraft_manager(AircraftManager*);
 
 #endif

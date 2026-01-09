@@ -19,7 +19,7 @@
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query1(Airport** airport, int* arrivals, int* departures, char separator);
+char* format_output_query1(Airport**, int*, int*, char);
 
 /**
  * @brief Formats the output for Query 2 (aircraft flight counts).
@@ -33,7 +33,7 @@ char* format_output_query1(Airport** airport, int* arrivals, int* departures, ch
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query2(int* len, Aircraft*** result_aircrafts, int** result_flight_counts, char separator);
+char* format_output_query2(int*, Aircraft***, int**, char);
 
 /**
  * @brief Formats the output for Query 3 (airport passenger count or other metric).
@@ -43,7 +43,7 @@ char* format_output_query2(int* len, Aircraft*** result_aircrafts, int** result_
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query3(Airport** airport, int* count, char separator);
+char* format_output_query3(Airport**, int*, char);
 
 /**
  * @brief Formats the output for Query 4 (passenger top N statistics).
@@ -56,7 +56,7 @@ char* format_output_query3(Airport** airport, int* count, char separator);
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query4 (Passenger** passenger, int* count_top_10, char separator);
+char* format_output_query4 (Passenger**, int*, char);
 
 /**
  * @brief Formats the output for Query 5 (airline delays and average delays).
@@ -72,20 +72,20 @@ char* format_output_query4 (Passenger** passenger, int* count_top_10, char separ
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query5(char** result_airlines, int* result_delays_count, float* result_avg_delays, int n, int len, char separator);
+char* format_output_query5(char**, int*, float*, int, int, char);
 
 /**
  * @brief Formats the output for Query 6 (weekly arrivals per airport).
  *
  * creates a string with the
  * Format: "code<sep>arrival_count\n"
- * 
+ *
  * @param code Airport code string.
  * @param arrival_count Pointer to an integer representing the number of arrivals.
  * @param separator Character used as the separator in the output.
  * @return Newly allocated string containing the formatted output. Must be freed by caller.
  */
-char* format_output_query6(char* code, int* arrival_count, char separator);
+char* format_output_query6(char*, int*, char);
 
 /**
  * @brief Writes a formatted result string to a file.
@@ -96,6 +96,6 @@ char* format_output_query6(char* code, int* arrival_count, char separator);
  * @param result String containing the formatted result.
  * @param result_path Path to the output file.
  */
-void write_to_result_file(char* result, const char* result_path);
+void write_to_result_file(char*, const char*);
 
 #endif

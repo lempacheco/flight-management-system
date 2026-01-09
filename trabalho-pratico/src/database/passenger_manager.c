@@ -4,7 +4,7 @@ typedef struct passengerManager{
 	GHashTable* passenger_by_document_number;
 } PassengerManager;
 
-PassengerManager* create_passenger_manager(){
+PassengerManager* create_passenger_manager(void){
     PassengerManager* passenger_manager = malloc(sizeof(struct passengerManager));
     GHashTable* passenger_by_document_number = g_hash_table_new_full(
         g_str_hash,

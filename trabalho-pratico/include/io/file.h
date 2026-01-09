@@ -15,7 +15,7 @@
  * @param mode File open mode (e.g., "r" for read, "w" for write).
  * @return Pointer to the opened FILE object.
  */
-FILE* open_file(const char* path, const char* mode);
+FILE* open_file(const char*, const char*);
 
 /**
  * @brief Writes a set of attributes to an errors file in CSV format.
@@ -27,7 +27,7 @@ FILE* open_file(const char* path, const char* mode);
  * @param attributes Array of strings representing the attributes.
  * @param size_attributes Number of attributes in the array.
  */
-void write_to_errors_file(FILE* errors_file, char** attributes, int size_attributes);
+void write_to_errors_file(FILE*, char**, int);
 
 /**
  * @brief Concatenates a directory path and filename to create a full file path.
@@ -38,7 +38,7 @@ void write_to_errors_file(FILE* errors_file, char** attributes, int size_attribu
  * @param filename Name of the file.
  * @return Newly allocated string containing the full path, or NULL if input is invalid.
  */
-char* create_file_path(const char* directory_path, const char* filename);
+char* create_file_path(const char*, const char*);
 
 /**
  * @brief Creates a results file path for a specific command number.
@@ -50,7 +50,7 @@ char* create_file_path(const char* directory_path, const char* filename);
  * @param n_command Command number used to generate the filename.
  * @return Newly allocated string containing the file path.
  */
-char* create_results_file_path(const char* directory_path, int n_command);
+char* create_results_file_path(const char*, int);
 
 /**
  * @brief Compares the contents of two text files line by line.
@@ -64,6 +64,6 @@ char* create_results_file_path(const char* directory_path, int n_command);
  * @param filename2 Path to the second file.
  * @return Comparison result as described above.
  */
-int compare_files(char filename1[], char filename2[]);
+int compare_files(char[], char[]);
 
 #endif

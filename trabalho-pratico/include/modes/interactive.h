@@ -28,7 +28,7 @@
  * @param db Pointer to the Database structure.
  * @return -1.
  */
-int interactive_menu(Database* db);
+int interactive_menu(Database*);
 
 /**
  * @brief Displays the tutorial window.
@@ -46,7 +46,7 @@ void tutorial_window(void);
  * @param out Buffer where the user input will be stored.
  * @param outsize Size of the output buffer.
  */
-void ask_and_read_input(const char* ask, char* out, size_t outsize);
+void ask_and_read_input(const char*, char*, size_t);
 
 /**
  * @brief Displays a temporary message window.
@@ -56,7 +56,7 @@ void ask_and_read_input(const char* ask, char* out, size_t outsize);
  *
  * @param msg Message to display.
  */
-void show_message_window(const char* msg);
+void show_message_window(const char*);
 
 /**
  * @brief Displays a window with query results.
@@ -68,7 +68,7 @@ void show_message_window(const char* msg);
  * @param title Title displayed at the top of the window.
  * @param text Text containing the query results.
  */
-void show_result_window(const char *title, const char *text);
+void show_result_window(const char *, const char *);
 
 /**
  * @brief Checks if a result string is empty or whitespace-only.
@@ -79,7 +79,7 @@ void show_result_window(const char *title, const char *text);
  * @param s String to analyze.
  * @return 1 if the string is empty or NULL, 0 otherwise.
  */
-int is_empty_result(const char *s);
+int is_empty_result(const char *);
 
 /**
  * @brief Executes the interactive query workflow.
@@ -95,11 +95,11 @@ int is_empty_result(const char *s);
  * @param query Pointer to store the selected query number.
  * @param separator Pointer to store the chosen output separator.
  */
-void execute_window(Database* db,
-                    char* path,
-                    size_t path_size,
-                    int* query,
-                    char* separator);
+void execute_window(Database*,
+                    char*,
+                    size_t,
+                    int*,
+                    char*);
 
 /**
  * @brief Entry point for interactive mode.
